@@ -4,9 +4,22 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TAQDEER | Gaming</title>
+<title>TAQDEER — Play Different</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
+:root {
+    --bg: #08090c;
+    --panel: #111318;
+    --lime: #c7ff37;
+    --purple: #a77bff;
+    --white: #f5f5f2;
+    --muted: #777b87;
+    --line: rgba(255,255,255,.09);
+}
+
 * {
     margin: 0;
     padding: 0;
@@ -14,183 +27,525 @@
 }
 
 body {
-    background: #090b10;
-    color: #fff;
-    font-family: Arial, sans-serif;
-    padding: 20px;
+    background: var(--bg);
+    color: var(--white);
+    font-family: 'Space Grotesk', sans-serif;
+    overflow-x: hidden;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: .16;
+    background-image: radial-gradient(#ffffff 0.6px, transparent .6px);
+    background-size: 5px 5px;
+    z-index: -1;
 }
 
 .container {
-    max-width: 1100px;
+    width: min(1180px, 92%);
     margin: auto;
 }
 
+/* TOP BRAND */
+
+.topline {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 25px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.brand {
+    font-family: 'Syne', sans-serif;
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: -2px;
+}
+
+.brand span {
+    color: var(--lime);
+}
+
+.live-status {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: #b5bac4;
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: 700;
+}
+
+.live-dot {
+    height: 8px;
+    width: 8px;
+    border-radius: 50%;
+    background: var(--lime);
+    box-shadow: 0 0 15px var(--lime);
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    50% { opacity: .35; }
+}
+
+/* COMMON */
+
 .section {
-    background: #11151e;
-    border: 1px solid #242b39;
-    border-radius: 14px;
-    padding: 22px;
-    margin-bottom: 22px;
+    margin-top: 65px;
+}
+
+.eyebrow {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: var(--lime);
+    margin-bottom: 13px;
 }
 
 .heading {
-    font-size: 21px;
-    font-weight: 700;
-    margin-bottom: 20px;
-    color: #f2c75c;
-    letter-spacing: .5px;
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(29px, 5vw, 49px);
+    font-weight: 800;
+    letter-spacing: -2px;
+    line-height: 1.05;
+}
+
+.heading .outline {
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(255,255,255,.65);
 }
 
 /* LUCKY ANK */
 
-.lucky-box {
+.lucky-section {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(115deg, #171b17, #111318 65%);
+    border: 1px solid rgba(199,255,55,.2);
+    border-radius: 25px;
+    padding: 34px;
+}
+
+.lucky-section::after {
+    content: "LUCKY";
+    position: absolute;
+    right: -12px;
+    top: 0;
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(90px, 16vw, 190px);
+    font-weight: 800;
+    color: rgba(199,255,55,.035);
+    pointer-events: none;
+}
+
+.lucky-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+}
+
+.today-tag {
+    border: 1px solid rgba(199,255,55,.4);
+    padding: 8px 13px;
+    border-radius: 30px;
+    color: var(--lime);
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.number-grid {
+    position: relative;
+    z-index: 1;
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 12px;
+    gap: 15px;
+    margin-top: 35px;
 }
 
 .lucky-number {
-    background: linear-gradient(145deg,#202838,#141923);
-    border: 1px solid #a98737;
-    border-radius: 12px;
-    padding: 22px 5px;
-    text-align: center;
-    font-size: 30px;
-    font-weight: bold;
-    color: #f4ce69;
+    min-height: 135px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--lime);
+    color: #10120c;
+    border-radius: 16px;
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(43px, 7vw, 68px);
+    font-weight: 800;
+    position: relative;
+    overflow: hidden;
+    transition: .3s;
+}
+
+.lucky-number:nth-child(even) {
+    background: #22252d;
+    color: var(--white);
+    border: 1px solid #383d49;
+}
+
+.lucky-number:hover {
+    transform: translateY(-7px) rotate(-2deg);
+    box-shadow: 0 12px 35px rgba(199,255,55,.15);
+}
+
+.lucky-number small {
+    position: absolute;
+    top: 12px;
+    left: 14px;
+    font-family: 'Space Grotesk';
+    font-size: 9px;
+    letter-spacing: 2px;
+    opacity: .5;
 }
 
 /* LIVE SCREEN */
 
-.video-box {
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    background: #050608;
-    border: 1px solid #303746;
-    border-radius: 12px;
-    overflow: hidden;
+.live-header {
     display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 23px;
+}
+
+.live-label {
+    color: #ff536a;
+    font-size: 10px;
+    letter-spacing: 2px;
+    font-weight: 700;
+}
+
+.video-wrap {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 8.2;
+    background: #111318;
+    border-radius: 23px;
+    border: 1px solid #343746;
+    overflow: hidden;
+}
+
+.video-wrap video {
+    height: 100%;
+    width: 100%;
+    object-fit: contain;
+    display: none;
+    background: black;
+}
+
+.video-empty {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
+    background:
+      radial-gradient(ellipse at center, rgba(167,123,255,.15), transparent 55%),
+      #101117;
 }
 
-.video-box video {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
+.video-symbol {
+    width: 78px;
+    height: 78px;
+    border: 1px solid rgba(199,255,55,.55);
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    color: var(--lime);
+    font-size: 25px;
+    margin-bottom: 18px;
+    box-shadow: 0 0 40px rgba(199,255,55,.09);
 }
 
-.video-placeholder {
-    text-align: center;
-    color: #818b9d;
+.video-empty strong {
+    font-family: 'Syne';
+    font-size: clamp(17px, 3vw, 25px);
 }
 
-.play-icon {
-    font-size: 48px;
-    color: #d8b454;
-    margin-bottom: 12px;
+.video-empty p {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 8px;
+}
+
+.video-bottom {
+    position: absolute;
+    bottom: 17px;
+    left: 18px;
+    right: 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    pointer-events: none;
+}
+
+.video-bottom span {
+    background: rgba(0,0,0,.55);
+    padding: 7px 12px;
+    border-radius: 6px;
+    font-size: 10px;
+    letter-spacing: 1px;
 }
 
 /* TIME */
 
-.time-boxes {
+.time-section {
+    background: #111318;
+    border: 1px solid var(--line);
+    border-radius: 23px;
+    padding: 30px;
+}
+
+.time-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 23px;
+}
+
+.time-caption {
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.time-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 14px;
+    gap: 15px;
 }
 
-.time-btn {
-    background: #191f2b;
-    color: #fff;
-    border: 1px solid #343d4e;
-    border-radius: 10px;
-    padding: 18px 10px;
-    font-size: 17px;
-    font-weight: bold;
+.time-card {
     cursor: pointer;
-    transition: .2s;
+    text-align: left;
+    background: #191c24;
+    color: var(--white);
+    border: 1px solid #303441;
+    border-radius: 15px;
+    padding: 23px;
+    transition: .25s;
+    position: relative;
+    overflow: hidden;
 }
 
-.time-btn:hover,
-.time-btn.active {
-    background: #c49b3d;
-    color: #090b10;
-    border-color: #e4bd5e;
+.time-card::after {
+    content: "↗";
+    position: absolute;
+    right: 22px;
+    top: 21px;
+    color: var(--muted);
+    font-size: 21px;
+}
+
+.time-card.active {
+    background: var(--lime);
+    border-color: var(--lime);
+    color: #10120c;
+    transform: translateY(-3px);
+}
+
+.time-card.active::after {
+    color: #10120c;
+}
+
+.time-card small {
+    display: block;
+    font-size: 9px;
+    letter-spacing: 2px;
+    margin-bottom: 13px;
+    opacity: .65;
+}
+
+.time-card strong {
+    font-family: 'Syne';
+    font-size: clamp(17px, 3vw, 25px);
+    font-weight: 800;
 }
 
 /* CHART */
 
-.days {
+.chart-section {
+    background: #111318;
+    border: 1px solid var(--line);
+    border-radius: 23px;
+    padding: 30px;
+    margin-bottom: 70px;
+}
+
+.chart-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    margin-bottom: 26px;
+    gap: 12px;
+}
+
+.chart-count {
+    color: var(--lime);
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.day-list {
     display: grid;
     grid-template-columns: repeat(7, 1fr);
     gap: 8px;
-    margin-bottom: 20px;
+    margin-bottom: 25px;
 }
 
 .day-btn {
-    background: #1b2230;
-    color: #aeb7c6;
-    border: 1px solid #30394a;
-    border-radius: 8px;
-    padding: 12px 5px;
-    font-size: 13px;
+    border: 1px solid #303441;
+    background: #191c24;
+    color: #a7aab5;
+    border-radius: 9px;
+    min-height: 48px;
+    font-family: 'Space Grotesk';
+    font-size: 11px;
+    font-weight: 700;
     cursor: pointer;
-    font-weight: bold;
+    transition: .2s;
 }
 
-.day-btn.active,
 .day-btn:hover {
-    background: #c49b3d;
-    color: #080a0e;
-    border-color: #e4bd5e;
+    border-color: var(--lime);
+    color: var(--white);
+}
+
+.day-btn.active {
+    background: var(--lime);
+    color: #11130d;
+    border-color: var(--lime);
+}
+
+.chart-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    font-size: 12px;
+    color: #a8adba;
+}
+
+.chart-info strong {
+    color: var(--white);
+    font-family: 'Syne';
+    font-size: 17px;
 }
 
 .chart-grid {
     display: grid;
     grid-template-columns: repeat(10, minmax(0, 1fr));
-    gap: 8px;
+    gap: 9px;
 }
 
 .chart-cell {
-    background: #1a202c;
-    border: 1px solid #30394a;
-    border-radius: 7px;
-    padding: 15px 2px;
-    text-align: center;
-    font-size: 15px;
-    font-weight: bold;
-    color: #f0c65e;
+    min-width: 0;
+    aspect-ratio: 1 / 1.05;
+    background: #1b1f29;
+    border: 1px solid #303644;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--lime);
+    font-family: 'Syne';
+    font-size: clamp(12px, 2vw, 19px);
+    font-weight: 800;
+    transition: .2s;
 }
 
-.chart-day-title {
-    color: #aeb7c6;
-    font-size: 13px;
-    margin-bottom: 12px;
+.chart-cell:hover {
+    background: var(--lime);
+    color: #10120c;
+    transform: scale(1.06);
 }
-
-/* MOBILE */
 
 @media(max-width: 650px) {
-    body {
-        padding: 12px;
+    .topline {
+        padding: 19px 0;
+    }
+
+    .brand {
+        font-size: 25px;
     }
 
     .section {
-        padding: 16px;
-        margin-bottom: 16px;
+        margin-top: 38px;
     }
 
-    .heading {
-        font-size: 18px;
+    .lucky-section {
+        padding: 22px 17px;
+        border-radius: 19px;
+    }
+
+    .number-grid {
+        gap: 8px;
+        margin-top: 25px;
     }
 
     .lucky-number {
-        font-size: 25px;
-        padding: 18px 5px;
+        min-height: 94px;
+        border-radius: 12px;
     }
 
-    .days {
+    .lucky-number small {
+        top: 8px;
+        left: 8px;
+        font-size: 7px;
+    }
+
+    .live-header {
+        align-items: start;
+        flex-direction: column;
+    }
+
+    .video-wrap {
+        aspect-ratio: 16 / 10;
+        border-radius: 16px;
+    }
+
+    .video-symbol {
+        height: 57px;
+        width: 57px;
+        font-size: 19px;
+    }
+
+    .time-section,
+    .chart-section {
+        padding: 19px 15px;
+        border-radius: 17px;
+    }
+
+    .time-grid {
+        gap: 9px;
+    }
+
+    .time-card {
+        padding: 18px 13px;
+        border-radius: 11px;
+    }
+
+    .time-card::after {
+        right: 12px;
+        top: 14px;
+    }
+
+    .day-list {
         grid-template-columns: repeat(4, 1fr);
+        gap: 7px;
+    }
+
+    .day-btn {
+        min-height: 42px;
+        font-size: 10px;
     }
 
     .chart-grid {
@@ -198,13 +553,26 @@ body {
     }
 
     .chart-cell {
-        font-size: 12px;
-        padding: 12px 1px;
+        border-radius: 6px;
+        aspect-ratio: 1 / 1.12;
+    }
+}
+
+@media(max-width: 370px) {
+    .container {
+        width: 94%;
     }
 
-    .time-btn {
-        font-size: 14px;
-        padding: 15px 5px;
+    .chart-section {
+        padding: 15px 10px;
+    }
+
+    .chart-grid {
+        gap: 3px;
+    }
+
+    .chart-cell {
+        font-size: 11px;
     }
 }
 </style>
@@ -214,67 +582,124 @@ body {
 
 <div class="container">
 
-    <!-- SECTION 1: TODAY'S LUCKY ANK -->
-
-    <section class="section">
-        <h2 class="heading">Today's Lucky Ank</h2>
-
-        <div class="lucky-box">
-            <div class="lucky-number">2</div>
-            <div class="lucky-number">5</div>
-            <div class="lucky-number">8</div>
-            <div class="lucky-number">9</div>
+    <header class="topline">
+        <div class="brand">TAQ<span>DEER.</span></div>
+        <div class="live-status">
+            <span class="live-dot"></span>
+            LIVE EXPERIENCE
         </div>
-    </section>
+    </header>
 
 
-    <!-- SECTION 2: LIVE SCREEN -->
+    <!-- SECTION 1 -->
 
-    <section class="section">
-        <h2 class="heading">Live Screen</h2>
+    <section class="section lucky-section">
 
-        <div class="video-box" id="videoBox">
-            <div class="video-placeholder">
-                <div class="play-icon">▶</div>
-                <p>Video will appear here</p>
+        <div class="lucky-top">
+            <div>
+                <div class="eyebrow">01 / DAILY SPECIAL</div>
+                <h1 class="heading">Today's <span class="outline">Lucky</span><br>Ank.</h1>
             </div>
+
+            <div class="today-tag">✦ TODAY'S PICK</div>
         </div>
+
+        <div class="number-grid">
+            <div class="lucky-number"><small>01</small>2</div>
+            <div class="lucky-number"><small>02</small>5</div>
+            <div class="lucky-number"><small>03</small>8</div>
+            <div class="lucky-number"><small>04</small>9</div>
+        </div>
+
     </section>
 
 
-    <!-- SECTION 3: TIME -->
+    <!-- SECTION 2 -->
 
     <section class="section">
-        <h2 class="heading">Time</h2>
 
-        <div class="time-boxes">
+        <div class="live-header">
+            <div>
+                <div class="eyebrow">02 / WATCH NOW</div>
+                <h2 class="heading">Live <span class="outline">Screen.</span></h2>
+            </div>
 
-            <button class="time-btn active"
+            <div class="live-label">● LIVE SCREEN</div>
+        </div>
+
+        <div class="video-wrap">
+
+            <video id="mainVideo" controls playsinline></video>
+
+            <div class="video-empty" id="videoEmpty">
+                <div class="video-symbol">▶</div>
+                <strong>THE SCREEN IS YOURS.</strong>
+                <p>Video content will appear here</p>
+            </div>
+
+            <div class="video-bottom">
+                <span>TAQDEER ORIGINAL</span>
+                <span>LIVE PLAYER</span>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- SECTION 3 -->
+
+    <section class="section time-section">
+
+        <div class="time-heading">
+            <div>
+                <div class="eyebrow">03 / SELECT YOUR SLOT</div>
+                <h2 class="heading">Time.</h2>
+            </div>
+            <div class="time-caption">CHOOSE A SCREEN</div>
+        </div>
+
+        <div class="time-grid">
+
+            <button class="time-card active"
                 onclick="selectTime(this, '11:00 - 12:00')">
-                11:00 - 12:00
+                <small>SLOT 01</small>
+                <strong>11:00 – 12:00</strong>
             </button>
 
-            <button class="time-btn"
+            <button class="time-card"
                 onclick="selectTime(this, '12:00 - 01:00')">
-                12:00 - 01:00
+                <small>SLOT 02</small>
+                <strong>12:00 – 01:00</strong>
             </button>
 
         </div>
+
     </section>
 
 
-    <!-- SECTION 4: CHART -->
+    <!-- SECTION 4 -->
 
-    <section class="section">
-        <h2 class="heading">Chart</h2>
+    <section class="section chart-section">
 
-        <div class="days" id="days"></div>
+        <div class="chart-head">
+            <div>
+                <div class="eyebrow">04 / WEEKLY RECORD</div>
+                <h2 class="heading">The <span class="outline">Chart.</span></h2>
+            </div>
 
-        <div class="chart-day-title" id="chartTitle">
-            Monday Results
+            <div class="chart-count">07 DAYS / 10 RESULTS</div>
+        </div>
+
+        <div class="day-list" id="dayList"></div>
+
+        <div class="chart-info">
+            <strong id="chartTitle">Monday</strong>
+            <span>10 ENTRIES</span>
         </div>
 
         <div class="chart-grid" id="chartGrid"></div>
+
     </section>
 
 </div>
@@ -286,18 +711,19 @@ body {
 
 function selectTime(button, time) {
 
-    document.querySelectorAll('.time-btn').forEach(btn => {
-        btn.classList.remove('active');
+    document.querySelectorAll(".time-card").forEach(card => {
+        card.classList.remove("active");
     });
 
-    button.classList.add('active');
+    button.classList.add("active");
+
+    console.log("Selected time:", time);
 
     // Firebase video connection will be added later.
-    console.log("Selected time:", time);
 }
 
 
-// CHART DAYS
+// WEEKLY CHART
 
 const weekDays = [
     "Monday",
@@ -309,38 +735,14 @@ const weekDays = [
     "Sunday"
 ];
 
-const daysContainer = document.getElementById("days");
+const dayList = document.getElementById("dayList");
 const chartGrid = document.getElementById("chartGrid");
 const chartTitle = document.getElementById("chartTitle");
 
-weekDays.forEach((day, index) => {
-
-    const button = document.createElement("button");
-
-    button.className = "day-btn" + (index === 0 ? " active" : "");
-    button.textContent = day;
-
-    button.onclick = function() {
-
-        document.querySelectorAll(".day-btn").forEach(btn => {
-            btn.classList.remove("active");
-        });
-
-        button.classList.add("active");
-
-        showChart(day);
-    };
-
-    daysContainer.appendChild(button);
-});
-
-
-// SHOW 10 RESULTS FOR SELECTED DAY
 
 function showChart(day) {
 
-    chartTitle.textContent = day + " Results";
-
+    chartTitle.textContent = day;
     chartGrid.innerHTML = "";
 
     for (let i = 0; i < 10; i++) {
@@ -353,6 +755,34 @@ function showChart(day) {
         chartGrid.appendChild(cell);
     }
 }
+
+
+weekDays.forEach((day, index) => {
+
+    const button = document.createElement("button");
+
+    button.className = "day-btn";
+    button.textContent = day;
+
+    if (index === 0) {
+        button.classList.add("active");
+    }
+
+    button.addEventListener("click", () => {
+
+        document.querySelectorAll(".day-btn").forEach(btn => {
+            btn.classList.remove("active");
+        });
+
+        button.classList.add("active");
+
+        showChart(day);
+    });
+
+    dayList.appendChild(button);
+
+});
+
 
 showChart("Monday");
 
