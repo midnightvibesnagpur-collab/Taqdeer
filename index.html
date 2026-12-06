@@ -5,10 +5,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#100e0d">
+
 <title>TAQDEER | Premium Experience</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
 <style>
 :root {
@@ -31,15 +32,16 @@
 
 body {
     background:
-        radial-gradient(ellipse at 50% 0%, rgba(112,65,48,.15), transparent 45%),
+        radial-gradient(ellipse at 50% 0%, rgba(112,65,48,.13), transparent 45%),
         var(--bg);
     color: var(--text);
-    font-family: 'DM Sans', sans-serif;
+    font-family: 'Roboto', Arial, sans-serif;
     min-height: 100vh;
 }
 
 button {
     font-family: inherit;
+    cursor: pointer;
 }
 
 .container {
@@ -50,7 +52,7 @@ button {
 /* HEADER */
 
 .header {
-    height: 82px;
+    height: 72px;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -58,10 +60,9 @@ button {
 }
 
 .logo {
-    font-family: 'Playfair Display', serif;
-    font-size: 31px;
-    font-weight: 700;
-    letter-spacing: 2px;
+    font-size: 27px;
+    font-weight: 900;
+    letter-spacing: 1.5px;
 }
 
 .logo span {
@@ -71,29 +72,29 @@ button {
 .header-status {
     display: flex;
     align-items: center;
-    gap: 9px;
+    gap: 8px;
     color: var(--gold-light);
     font-size: 10px;
-    letter-spacing: 1.5px;
+    letter-spacing: 1px;
     font-weight: 700;
 }
 
 .status-dot {
-    height: 7px;
     width: 7px;
+    height: 7px;
     border-radius: 50%;
-    background: #d9b779;
-    box-shadow: 0 0 10px #c9a66b;
+    background: var(--gold);
+    box-shadow: 0 0 9px var(--gold);
 }
 
 /* COMMON */
 
 .section {
-    margin-top: 27px;
-    padding: 25px;
+    margin-top: 22px;
+    padding: 21px;
     background: linear-gradient(145deg, #1d1815, #151210);
     border: 1px solid var(--border);
-    border-radius: 15px;
+    border-radius: 13px;
 }
 
 .section-head {
@@ -101,98 +102,57 @@ button {
     justify-content: space-between;
     align-items: center;
     gap: 12px;
-    margin-bottom: 21px;
-}
-
-.section-number {
-    color: var(--gold);
-    font-size: 9px;
-    letter-spacing: 2.3px;
-    font-weight: 700;
-    margin-bottom: 7px;
+    margin-bottom: 17px;
 }
 
 .heading {
-    font-family: 'Playfair Display', serif;
-    font-size: 27px;
-    font-weight: 600;
-    letter-spacing: .2px;
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: -.5px;
 }
 
 .tag {
     color: var(--gold-light);
     border: 1px solid var(--border);
     background: rgba(201,166,107,.07);
-    padding: 7px 11px;
-    border-radius: 4px;
+    padding: 6px 10px;
+    border-radius: 5px;
     font-size: 9px;
-    letter-spacing: 1px;
-    white-space: nowrap;
+    font-weight: 700;
 }
 
-/* LUCKY NUMBERS */
+/* LUCKY ANK */
 
 .lucky-panel {
-    position: relative;
-    overflow: hidden;
-    padding: 23px;
-    border-radius: 10px;
-    background:
-        linear-gradient(110deg, rgba(105,49,49,.28), transparent 75%),
-        #211a17;
-    border: 1px solid rgba(201,166,107,.25);
-}
-
-.lucky-panel::after {
-    content: "T";
-    position: absolute;
-    right: 15px;
-    top: -70px;
-    font-family: 'Playfair Display', serif;
-    font-size: 230px;
-    color: rgba(201,166,107,.035);
-    pointer-events: none;
+    padding: 15px;
+    border-radius: 9px;
+    background: linear-gradient(110deg, rgba(105,49,49,.2), transparent 75%), #211a17;
+    border: 1px solid rgba(201,166,107,.22);
 }
 
 .lucky-subtitle {
-    position: relative;
-    z-index: 1;
-    font-size: 10px;
-    letter-spacing: 2px;
+    font-size: 9px;
+    letter-spacing: 1.5px;
     color: var(--muted);
-    margin-bottom: 19px;
+    margin-bottom: 12px;
 }
 
 .lucky-grid {
-    position: relative;
-    z-index: 1;
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 13px;
+    gap: 9px;
 }
 
 .lucky-number {
-    height: 102px;
+    height: 57px;
     display: grid;
     place-items: center;
-    border-radius: 8px;
-    font-family: 'Playfair Display', serif;
-    font-size: 43px;
-    font-weight: 700;
+    border-radius: 7px;
+    font-size: 26px;
+    font-weight: 800;
     color: var(--gold-light);
     background: linear-gradient(145deg, #382921, #241a17);
-    border: 1px solid rgba(201,166,107,.3);
-    transition: .25s;
-}
-
-.lucky-number:nth-child(even) {
-    background: linear-gradient(145deg, #603539, #381f23);
-    border-color: rgba(201,166,107,.25);
-}
-
-.lucky-number:hover {
-    transform: translateY(-4px);
-    border-color: var(--gold);
+    border: 1px solid rgba(201,166,107,.25);
 }
 
 /* VIDEO */
@@ -203,8 +163,8 @@ button {
     position: relative;
     background: #080706;
     overflow: hidden;
-    border-radius: 10px;
-    border: 1px solid rgba(201,166,107,.22);
+    border-radius: 9px;
+    border: 1px solid rgba(201,166,107,.2);
 }
 
 .video-frame video {
@@ -223,167 +183,176 @@ button {
     justify-content: center;
     flex-direction: column;
     background:
-        radial-gradient(ellipse, rgba(111,55,47,.18), transparent 60%),
+        radial-gradient(ellipse, rgba(111,55,47,.15), transparent 60%),
         #0c0a09;
 }
 
 .play-icon {
-    width: 58px;
-    height: 58px;
+    width: 49px;
+    height: 49px;
     display: grid;
     place-items: center;
     border-radius: 50%;
     border: 1px solid var(--gold);
     color: var(--gold-light);
-    font-size: 20px;
-    margin-bottom: 15px;
+    font-size: 18px;
+    margin-bottom: 12px;
 }
 
 .video-placeholder strong {
-    font-family: 'Playfair Display', serif;
-    font-size: 17px;
+    font-size: 15px;
+    font-weight: 800;
     letter-spacing: 1px;
 }
 
 .video-placeholder p {
     font-size: 11px;
     color: var(--muted);
-    margin-top: 7px;
+    margin-top: 6px;
 }
 
-/* TIME */
+/* VIDEO TIME BUTTONS */
 
-.time-grid {
+.video-times {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 13px;
+    gap: 11px;
+    margin-top: 13px;
 }
 
-.time-card {
-    position: relative;
-    text-align: left;
-    padding: 21px;
-    border-radius: 8px;
+.time-btn {
+    min-height: 49px;
+    border: 1px solid var(--border);
+    background: #211a17;
     color: var(--text);
-    cursor: pointer;
-    background: #211a17;
-    border: 1px solid var(--border);
-    transition: .25s;
-}
-
-.time-card:hover {
-    border-color: var(--gold);
-}
-
-.time-card.active {
-    background: linear-gradient(115deg, #49302a, #291d19);
-    border-color: var(--gold);
-}
-
-.time-card small {
-    display: block;
-    color: var(--gold);
-    font-size: 9px;
-    letter-spacing: 1.5px;
-    margin-bottom: 10px;
-}
-
-.time-card strong {
-    font-family: 'Playfair Display', serif;
-    font-size: 21px;
-    font-weight: 600;
-}
-
-.time-arrow {
-    position: absolute;
-    right: 18px;
-    top: 50%;
-    transform: translateY(-50%);
-    color: var(--gold);
-    font-size: 20px;
-}
-
-/* CHART */
-
-.day-grid {
-    display: grid;
-    grid-template-columns: repeat(7, 1fr);
-    gap: 7px;
-    margin-bottom: 22px;
-}
-
-.day-btn {
-    min-height: 43px;
-    border-radius: 6px;
-    background: #211a17;
-    border: 1px solid var(--border);
-    color: var(--muted);
-    font-size: 11px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: .2s;
-}
-
-.day-btn:hover {
-    color: var(--gold-light);
-    border-color: var(--gold);
-}
-
-.day-btn.active {
-    background: linear-gradient(135deg, #75503a, #512d2c);
-    color: #fff1d5;
-    border-color: var(--gold);
-}
-
-.chart-info {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 13px;
-}
-
-.chart-info strong {
-    font-family: 'Playfair Display', serif;
-    font-size: 18px;
-}
-
-.chart-info span {
-    font-size: 9px;
-    color: var(--gold);
-    letter-spacing: 1px;
-}
-
-.chart-grid {
-    display: grid;
-    grid-template-columns: repeat(10, minmax(0, 1fr));
-    gap: 8px;
-}
-
-.chart-cell {
-    aspect-ratio: 1 / 1;
-    display: grid;
-    place-items: center;
-    min-width: 0;
-    background: linear-gradient(145deg, #2a211d, #1e1815);
-    border: 1px solid rgba(201,166,107,.18);
-    border-radius: 6px;
-    color: var(--gold-light);
-    font-family: 'Playfair Display', serif;
-    font-size: 16px;
+    border-radius: 7px;
+    font-size: 14px;
     font-weight: 700;
     transition: .2s;
 }
 
-.chart-cell:hover {
-    background: #603539;
+.time-btn:hover {
     border-color: var(--gold);
+}
+
+.time-btn.active {
+    background: linear-gradient(110deg, #674136, #422a27);
+    color: #fff0d4;
+    border-color: var(--gold);
+    box-shadow: inset 0 -2px 0 var(--gold);
+}
+
+/* CHART */
+
+.chart-section {
+    margin-bottom: 35px;
+}
+
+.chart-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 17px;
+}
+
+.chart-heading p {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 5px;
+}
+
+.chart-heading .tag {
+    white-space: nowrap;
+}
+
+.table-scroll {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--gold) #211a17;
+}
+
+.chart-table {
+    width: 100%;
+    min-width: 760px;
+    border-collapse: collapse;
+    table-layout: fixed;
+    background: #191513;
+}
+
+.chart-table th {
+    background: #624334;
+    color: #fff0d3;
+    padding: 12px 5px;
+    font-size: 11px;
+    font-weight: 800;
+    border-right: 1px solid rgba(255,255,255,.09);
+    text-align: center;
+}
+
+.chart-table th:first-child {
+    width: 110px;
+    background: #80603b;
+}
+
+.chart-table td {
+    padding: 8px 4px;
+    text-align: center;
+    border-right: 1px solid rgba(201,166,107,.12);
+    border-bottom: 1px solid rgba(201,166,107,.13);
+}
+
+.chart-table tr:last-child td {
+    border-bottom: none;
+}
+
+.chart-table td:first-child {
+    background: #2a211b;
+    color: var(--gold-light);
+    font-size: 10px;
+    line-height: 1.6;
+    font-weight: 700;
+}
+
+.chart-table td:not(:first-child) {
+    background: #211a17;
+}
+
+.chart-result {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 3px;
+    flex-wrap: wrap;
+    min-height: 33px;
+    color: #f0dfc1;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: .4px;
+}
+
+.chart-result span {
+    display: inline-block;
+    min-width: 8px;
+}
+
+.chart-result .highlight {
+    color: #d9796c;
+}
+
+.chart-empty {
+    color: #786c61;
+    font-size: 15px;
+    font-weight: 500;
 }
 
 /* FOOTER */
 
 .footer {
-    margin: 35px 0 25px;
-    padding: 20px 0;
+    margin: 25px 0;
+    padding: 17px 0;
     border-top: 1px solid var(--border);
     text-align: center;
     color: var(--muted);
@@ -404,39 +373,38 @@ button {
     }
 
     .header {
-        height: 68px;
+        height: 62px;
     }
 
     .logo {
-        font-size: 25px;
+        font-size: 23px;
     }
 
     .header-status {
         font-size: 8px;
-        letter-spacing: .8px;
     }
 
     .section {
-        margin-top: 17px;
-        padding: 16px;
-        border-radius: 11px;
+        margin-top: 15px;
+        padding: 14px;
+        border-radius: 10px;
     }
 
     .heading {
-        font-size: 22px;
+        font-size: 19px;
     }
 
     .lucky-panel {
-        padding: 16px;
-    }
-
-    .lucky-grid {
-        gap: 8px;
+        padding: 12px;
     }
 
     .lucky-number {
-        height: 80px;
-        font-size: 33px;
+        height: 48px;
+        font-size: 22px;
+    }
+
+    .lucky-grid {
+        gap: 7px;
     }
 
     .video-frame {
@@ -444,58 +412,27 @@ button {
     }
 
     .play-icon {
-        width: 49px;
-        height: 49px;
+        height: 43px;
+        width: 43px;
+        font-size: 16px;
     }
 
-    .time-grid {
+    .video-times {
         gap: 8px;
+        margin-top: 10px;
     }
 
-    .time-card {
-        padding: 16px 11px;
-    }
-
-    .time-card strong {
-        font-size: 15px;
-    }
-
-    .time-arrow {
-        right: 10px;
-        font-size: 15px;
-    }
-
-    .day-grid {
-        grid-template-columns: repeat(4, 1fr);
-        gap: 7px;
-    }
-
-    .day-btn {
-        min-height: 40px;
-        font-size: 10px;
-    }
-
-    .chart-grid {
-        gap: 4px;
-    }
-
-    .chart-cell {
+    .time-btn {
+        min-height: 44px;
         font-size: 12px;
-        border-radius: 4px;
-    }
-}
-
-@media(max-width: 350px) {
-    .chart-grid {
-        gap: 3px;
     }
 
-    .chart-cell {
-        font-size: 10px;
+    .chart-heading {
+        margin-bottom: 13px;
     }
 
-    .time-card strong {
-        font-size: 13px;
+    .chart-table {
+        min-width: 700px;
     }
 }
 </style>
@@ -509,6 +446,7 @@ button {
 
     <header class="header">
         <div class="logo">TAQ<span>DEER</span></div>
+
         <div class="header-status">
             <span class="status-dot"></span>
             PREMIUM EXPERIENCE
@@ -516,20 +454,20 @@ button {
     </header>
 
 
-    <!-- SECTION 1 -->
+    <!-- LUCKY ANK -->
 
     <section class="section">
 
         <div class="section-head">
-            <div>
-                <div class="section-number">01 / DAILY SELECTION</div>
-                <h1 class="heading">Today's Lucky Ank</h1>
-            </div>
+            <h1 class="heading">Today's Lucky Ank</h1>
             <span class="tag">TODAY</span>
         </div>
 
         <div class="lucky-panel">
-            <div class="lucky-subtitle">FOUR SELECTED NUMBERS</div>
+
+            <div class="lucky-subtitle">
+                FOUR SELECTED NUMBERS
+            </div>
 
             <div class="lucky-grid">
                 <div class="lucky-number">2</div>
@@ -537,20 +475,18 @@ button {
                 <div class="lucky-number">8</div>
                 <div class="lucky-number">9</div>
             </div>
+
         </div>
 
     </section>
 
 
-    <!-- SECTION 2 -->
+    <!-- LIVE SCREEN + TIME -->
 
     <section class="section">
 
         <div class="section-head">
-            <div>
-                <div class="section-number">02 / VIDEO EXPERIENCE</div>
-                <h2 class="heading">Live Screen</h2>
-            </div>
+            <h2 class="heading">Live Screen</h2>
             <span class="tag">SCREEN</span>
         </div>
 
@@ -566,39 +502,16 @@ button {
 
         </div>
 
-    </section>
+        <div class="video-times">
 
-
-    <!-- SECTION 3 -->
-
-    <section class="section">
-
-        <div class="section-head">
-            <div>
-                <div class="section-number">03 / VIDEO SCHEDULE</div>
-                <h2 class="heading">Time</h2>
-            </div>
-            <span class="tag">SLOTS</span>
-        </div>
-
-        <div class="time-grid">
-
-            <button class="time-card active"
-                onclick="selectTime(this, '11:00 - 12:00')">
-
-                <small>VIDEO SLOT 01</small>
-                <strong>11:00 - 12:00</strong>
-                <span class="time-arrow">›</span>
-
+            <button class="time-btn active"
+                onclick="selectTime(this, '11:00 AM')">
+                11:00 AM
             </button>
 
-            <button class="time-card"
-                onclick="selectTime(this, '12:00 - 01:00')">
-
-                <small>VIDEO SLOT 02</small>
-                <strong>12:00 - 01:00</strong>
-                <span class="time-arrow">›</span>
-
+            <button class="time-btn"
+                onclick="selectTime(this, '12:00 PM')">
+                12:00 PM
             </button>
 
         </div>
@@ -606,32 +519,47 @@ button {
     </section>
 
 
-    <!-- SECTION 4 -->
+    <!-- WEEKLY CHART -->
 
-    <section class="section">
+    <section class="section chart-section">
 
-        <div class="section-head">
+        <div class="chart-heading">
             <div>
-                <div class="section-number">04 / WEEKLY RECORDS</div>
-                <h2 class="heading">Chart</h2>
+                <h2 class="heading">Weekly Chart</h2>
+                <p>Daily results &amp; records</p>
             </div>
-            <span class="tag">7 DAYS</span>
+
+            <span class="tag">CHART</span>
         </div>
 
-        <div class="day-grid" id="dayGrid"></div>
+        <div class="table-scroll">
 
-        <div class="chart-info">
-            <strong id="chartDay">Monday</strong>
-            <span>10 RESULTS</span>
+            <table class="chart-table">
+
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Mon</th>
+                        <th>Tue</th>
+                        <th>Wed</th>
+                        <th>Thu</th>
+                        <th>Fri</th>
+                        <th>Sat</th>
+                        <th>Sun</th>
+                    </tr>
+                </thead>
+
+                <tbody id="chartBody"></tbody>
+
+            </table>
+
         </div>
-
-        <div class="chart-grid" id="chartGrid"></div>
 
     </section>
 
 
     <footer class="footer">
-        TAQDEER <span>✦</span> A PREMIUM EXPERIENCE
+        TAQDEER <span>✦</span> PREMIUM EXPERIENCE
     </footer>
 
 </div>
@@ -639,83 +567,80 @@ button {
 
 <script>
 
-// TIME SELECTION
+// VIDEO TIME SELECTION
 
 function selectTime(button, time) {
 
-    document.querySelectorAll(".time-card").forEach(card => {
-        card.classList.remove("active");
+    document.querySelectorAll(".time-btn").forEach(btn => {
+        btn.classList.remove("active");
     });
 
     button.classList.add("active");
 
-    console.log("Selected slot:", time);
+    console.log("Selected video time:", time);
 
     // Firebase video connection will be added later.
 }
 
 
-// WEEKLY CHART
+// WEEKLY CHART STRUCTURE
 
-const days = [
-    "Monday",
-    "Tuesday",
-    "Wednesday",
-    "Thursday",
-    "Friday",
-    "Saturday",
-    "Sunday"
-];
+const chartBody = document.getElementById("chartBody");
 
-const dayGrid = document.getElementById("dayGrid");
-const chartGrid = document.getElementById("chartGrid");
-const chartDay = document.getElementById("chartDay");
+function formatDate(date) {
+    return String(date.getDate()).padStart(2, "0") + "/" +
+           String(date.getMonth() + 1).padStart(2, "0") + "/" +
+           date.getFullYear();
+}
 
+function generateChartRows() {
 
-function showChart(day) {
+    chartBody.innerHTML = "";
 
-    chartDay.textContent = day;
-    chartGrid.innerHTML = "";
+    const today = new Date();
 
-    for (let i = 0; i < 10; i++) {
+    // Current week starts on Monday
+    const currentDay = (today.getDay() + 6) % 7;
 
-        const cell = document.createElement("div");
+    const monday = new Date(today);
+    monday.setDate(today.getDate() - currentDay);
 
-        cell.className = "chart-cell";
-        cell.textContent = "—";
+    // Display last 6 weekly date ranges
+    for (let week = 5; week >= 0; week--) {
 
-        chartGrid.appendChild(cell);
+        const start = new Date(monday);
+        start.setDate(monday.getDate() - (week * 7));
+
+        const end = new Date(start);
+        end.setDate(start.getDate() + 6);
+
+        const row = document.createElement("tr");
+
+        const dateCell = document.createElement("td");
+
+        dateCell.innerHTML =
+            formatDate(start) + "<br>to<br>" + formatDate(end);
+
+        row.appendChild(dateCell);
+
+        // Monday to Sunday
+        for (let day = 0; day < 7; day++) {
+
+            const cell = document.createElement("td");
+
+            const result = document.createElement("div");
+            result.className = "chart-result chart-empty";
+            result.textContent = "—";
+
+            cell.appendChild(result);
+            row.appendChild(cell);
+        }
+
+        chartBody.appendChild(row);
     }
 }
 
-
-days.forEach((day, index) => {
-
-    const button = document.createElement("button");
-
-    button.className = "day-btn";
-    button.textContent = day;
-
-    if (index === 0) {
-        button.classList.add("active");
-    }
-
-    button.addEventListener("click", () => {
-
-        document.querySelectorAll(".day-btn").forEach(btn => {
-            btn.classList.remove("active");
-        });
-
-        button.classList.add("active");
-
-        showChart(day);
-    });
-
-    dayGrid.appendChild(button);
-
-});
-
-showChart("Monday");
+generateChartRows();
 
 </script>
 
