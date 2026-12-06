@@ -4,23 +4,23 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#0b0b16">
-<title>TAQDEER — Premium Gaming</title>
+<meta name="theme-color" content="#100e0d">
+<title>TAQDEER | Premium Experience</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 
 <style>
 :root {
-    --bg: #090a13;
-    --surface: #111322;
-    --surface2: #17192c;
-    --border: rgba(180,166,255,.12);
-    --purple: #8b78ed;
-    --purple-light: #b4a5ff;
-    --text: #f5f3ff;
-    --muted: #85869f;
-    --green: #54d6ad;
+    --bg: #100e0d;
+    --panel: #191513;
+    --panel2: #211a17;
+    --gold: #c9a66b;
+    --gold-light: #ead2a2;
+    --burgundy: #642e32;
+    --text: #f3eee5;
+    --muted: #93877c;
+    --border: rgba(201,166,107,.18);
 }
 
 * {
@@ -31,7 +31,7 @@
 
 body {
     background:
-        radial-gradient(ellipse at 50% -20%, rgba(111,86,210,.15), transparent 55%),
+        radial-gradient(ellipse at 50% 0%, rgba(112,65,48,.15), transparent 45%),
         var(--bg);
     color: var(--text);
     font-family: 'DM Sans', sans-serif;
@@ -39,18 +39,18 @@ body {
 }
 
 button {
-    font: inherit;
+    font-family: inherit;
 }
 
 .container {
-    width: min(100% - 36px, 1080px);
+    width: min(1080px, calc(100% - 36px));
     margin: auto;
 }
 
 /* HEADER */
 
 .header {
-    height: 76px;
+    height: 82px;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -58,150 +58,160 @@ button {
 }
 
 .logo {
-    font-family: 'Outfit', sans-serif;
-    font-weight: 800;
-    font-size: 27px;
-    letter-spacing: 1.5px;
+    font-family: 'Playfair Display', serif;
+    font-size: 31px;
+    font-weight: 700;
+    letter-spacing: 2px;
 }
 
 .logo span {
-    color: var(--purple-light);
+    color: var(--gold);
 }
 
-.header-right {
+.header-status {
     display: flex;
     align-items: center;
     gap: 9px;
-    font-size: 11px;
-    color: var(--muted);
-    letter-spacing: .7px;
+    color: var(--gold-light);
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    font-weight: 700;
 }
 
 .status-dot {
     height: 7px;
     width: 7px;
     border-radius: 50%;
-    background: var(--green);
-    box-shadow: 0 0 10px rgba(84,214,173,.5);
+    background: #d9b779;
+    box-shadow: 0 0 10px #c9a66b;
 }
 
-/* SECTION COMMON */
+/* COMMON */
 
 .section {
-    margin-top: 26px;
-    background: linear-gradient(145deg, #141628, #10111e);
+    margin-top: 27px;
+    padding: 25px;
+    background: linear-gradient(145deg, #1d1815, #151210);
     border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 23px;
-    box-shadow: 0 12px 35px rgba(0,0,0,.13);
+    border-radius: 15px;
 }
 
-.section-heading {
+.section-head {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 20px;
     gap: 12px;
+    margin-bottom: 21px;
 }
 
-.heading-left {
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
-}
-
-.kicker {
+.section-number {
+    color: var(--gold);
     font-size: 9px;
+    letter-spacing: 2.3px;
     font-weight: 700;
-    letter-spacing: 2px;
-    color: var(--purple-light);
-    text-transform: uppercase;
+    margin-bottom: 7px;
 }
 
 .heading {
-    font-family: 'Outfit', sans-serif;
-    font-size: 23px;
-    font-weight: 700;
-    letter-spacing: -.5px;
+    font-family: 'Playfair Display', serif;
+    font-size: 27px;
+    font-weight: 600;
+    letter-spacing: .2px;
 }
 
-.section-tag {
-    color: var(--purple-light);
-    background: rgba(139,120,237,.10);
-    border: 1px solid rgba(139,120,237,.19);
-    border-radius: 6px;
-    padding: 7px 10px;
+.tag {
+    color: var(--gold-light);
+    border: 1px solid var(--border);
+    background: rgba(201,166,107,.07);
+    padding: 7px 11px;
+    border-radius: 4px;
     font-size: 9px;
-    font-weight: 700;
-    letter-spacing: .7px;
+    letter-spacing: 1px;
+    white-space: nowrap;
 }
 
-/* LUCKY ANK */
+/* LUCKY NUMBERS */
 
 .lucky-panel {
+    position: relative;
+    overflow: hidden;
+    padding: 23px;
+    border-radius: 10px;
     background:
-        linear-gradient(110deg, rgba(139,120,237,.13), transparent 65%),
-        #17182a;
-    border: 1px solid rgba(180,165,255,.19);
-    border-radius: 12px;
-    padding: 20px;
+        linear-gradient(110deg, rgba(105,49,49,.28), transparent 75%),
+        #211a17;
+    border: 1px solid rgba(201,166,107,.25);
 }
 
-.lucky-label {
-    color: #aaa0df;
+.lucky-panel::after {
+    content: "T";
+    position: absolute;
+    right: 15px;
+    top: -70px;
+    font-family: 'Playfair Display', serif;
+    font-size: 230px;
+    color: rgba(201,166,107,.035);
+    pointer-events: none;
+}
+
+.lucky-subtitle {
+    position: relative;
+    z-index: 1;
     font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 1.8px;
-    margin-bottom: 17px;
+    letter-spacing: 2px;
+    color: var(--muted);
+    margin-bottom: 19px;
 }
 
 .lucky-grid {
+    position: relative;
+    z-index: 1;
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 12px;
+    gap: 13px;
 }
 
 .lucky-number {
-    height: 85px;
+    height: 102px;
     display: grid;
     place-items: center;
-    border-radius: 10px;
-    background: linear-gradient(145deg, #292947, #202139);
-    border: 1px solid rgba(180,165,255,.19);
-    color: #e5ddff;
-    font-family: 'Outfit', sans-serif;
-    font-size: 34px;
+    border-radius: 8px;
+    font-family: 'Playfair Display', serif;
+    font-size: 43px;
     font-weight: 700;
+    color: var(--gold-light);
+    background: linear-gradient(145deg, #382921, #241a17);
+    border: 1px solid rgba(201,166,107,.3);
     transition: .25s;
 }
 
 .lucky-number:nth-child(even) {
-    background: linear-gradient(145deg, #42366e, #292344);
-    border-color: rgba(180,165,255,.3);
+    background: linear-gradient(145deg, #603539, #381f23);
+    border-color: rgba(201,166,107,.25);
 }
 
 .lucky-number:hover {
-    transform: translateY(-3px);
-    border-color: var(--purple-light);
+    transform: translateY(-4px);
+    border-color: var(--gold);
 }
 
 /* VIDEO */
 
 .video-frame {
-    position: relative;
     width: 100%;
     aspect-ratio: 16 / 8.5;
-    background: #080910;
-    border: 1px solid rgba(180,165,255,.17);
-    border-radius: 12px;
+    position: relative;
+    background: #080706;
     overflow: hidden;
+    border-radius: 10px;
+    border: 1px solid rgba(201,166,107,.22);
 }
 
 .video-frame video {
+    display: none;
     width: 100%;
     height: 100%;
     object-fit: contain;
-    display: none;
     background: #000;
 }
 
@@ -209,36 +219,36 @@ button {
     position: absolute;
     inset: 0;
     display: flex;
-    justify-content: center;
     align-items: center;
+    justify-content: center;
     flex-direction: column;
     background:
-        radial-gradient(ellipse, rgba(112,88,203,.16), transparent 65%),
-        #090a14;
-    gap: 12px;
+        radial-gradient(ellipse, rgba(111,55,47,.18), transparent 60%),
+        #0c0a09;
 }
 
-.play-button {
-    height: 55px;
-    width: 55px;
+.play-icon {
+    width: 58px;
+    height: 58px;
     display: grid;
     place-items: center;
     border-radius: 50%;
-    background: rgba(139,120,237,.13);
-    border: 1px solid rgba(180,165,255,.45);
-    color: var(--purple-light);
-    font-size: 19px;
+    border: 1px solid var(--gold);
+    color: var(--gold-light);
+    font-size: 20px;
+    margin-bottom: 15px;
 }
 
 .video-placeholder strong {
-    font-family: 'Outfit', sans-serif;
-    font-size: 14px;
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
     letter-spacing: 1px;
 }
 
 .video-placeholder p {
     font-size: 11px;
     color: var(--muted);
+    margin-top: 7px;
 }
 
 /* TIME */
@@ -252,46 +262,45 @@ button {
 .time-card {
     position: relative;
     text-align: left;
-    background: #191a2c;
-    border: 1px solid var(--border);
+    padding: 21px;
+    border-radius: 8px;
     color: var(--text);
-    border-radius: 11px;
-    padding: 18px;
     cursor: pointer;
-    transition: .2s;
+    background: #211a17;
+    border: 1px solid var(--border);
+    transition: .25s;
 }
 
 .time-card:hover {
-    border-color: rgba(180,165,255,.55);
-    background: #20213a;
+    border-color: var(--gold);
 }
 
 .time-card.active {
-    background: linear-gradient(120deg, #342b59, #25223d);
-    border-color: var(--purple);
-    box-shadow: inset 3px 0 var(--purple);
+    background: linear-gradient(115deg, #49302a, #291d19);
+    border-color: var(--gold);
 }
 
 .time-card small {
     display: block;
-    color: var(--muted);
+    color: var(--gold);
     font-size: 9px;
-    letter-spacing: 1.3px;
-    margin-bottom: 9px;
+    letter-spacing: 1.5px;
+    margin-bottom: 10px;
 }
 
 .time-card strong {
-    font-family: 'Outfit', sans-serif;
-    font-size: 19px;
+    font-family: 'Playfair Display', serif;
+    font-size: 21px;
+    font-weight: 600;
 }
 
 .time-arrow {
     position: absolute;
-    right: 17px;
+    right: 18px;
     top: 50%;
     transform: translateY(-50%);
-    color: var(--purple-light);
-    font-size: 17px;
+    color: var(--gold);
+    font-size: 20px;
 }
 
 /* CHART */
@@ -300,48 +309,48 @@ button {
     display: grid;
     grid-template-columns: repeat(7, 1fr);
     gap: 7px;
-    margin-bottom: 21px;
+    margin-bottom: 22px;
 }
 
 .day-btn {
-    background: #1a1b2e;
-    color: #9999b2;
-    border: 1px solid var(--border);
-    border-radius: 8px;
     min-height: 43px;
+    border-radius: 6px;
+    background: #211a17;
+    border: 1px solid var(--border);
+    color: var(--muted);
     font-size: 11px;
-    font-weight: 700;
+    font-weight: 600;
     cursor: pointer;
     transition: .2s;
 }
 
 .day-btn:hover {
-    color: white;
-    border-color: var(--purple);
+    color: var(--gold-light);
+    border-color: var(--gold);
 }
 
 .day-btn.active {
-    background: linear-gradient(135deg, #7561d1, #51418f);
-    color: white;
-    border-color: #9280ed;
-    box-shadow: 0 4px 15px rgba(112,88,203,.22);
+    background: linear-gradient(135deg, #75503a, #512d2c);
+    color: #fff1d5;
+    border-color: var(--gold);
 }
 
-.chart-title {
+.chart-info {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 12px;
+    margin-bottom: 13px;
 }
 
-.chart-title strong {
-    font-family: 'Outfit', sans-serif;
-    font-size: 16px;
+.chart-info strong {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
 }
 
-.chart-title span {
-    color: var(--muted);
-    font-size: 10px;
+.chart-info span {
+    font-size: 9px;
+    color: var(--gold);
+    letter-spacing: 1px;
 }
 
 .chart-grid {
@@ -351,52 +360,74 @@ button {
 }
 
 .chart-cell {
-    min-width: 0;
     aspect-ratio: 1 / 1;
     display: grid;
     place-items: center;
-    background: #1b1c30;
-    border: 1px solid rgba(180,165,255,.12);
-    border-radius: 8px;
-    color: #c6baff;
-    font-family: 'Outfit', sans-serif;
-    font-size: 15px;
+    min-width: 0;
+    background: linear-gradient(145deg, #2a211d, #1e1815);
+    border: 1px solid rgba(201,166,107,.18);
+    border-radius: 6px;
+    color: var(--gold-light);
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
     font-weight: 700;
     transition: .2s;
 }
 
 .chart-cell:hover {
-    background: #353052;
-    border-color: var(--purple);
+    background: #603539;
+    border-color: var(--gold);
 }
 
-/* RESPONSIVE */
+/* FOOTER */
+
+.footer {
+    margin: 35px 0 25px;
+    padding: 20px 0;
+    border-top: 1px solid var(--border);
+    text-align: center;
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.footer span {
+    color: var(--gold);
+}
+
+/* MOBILE */
 
 @media(max-width: 650px) {
+
     .container {
         width: calc(100% - 24px);
     }
 
     .header {
-        height: 65px;
+        height: 68px;
     }
 
     .logo {
-        font-size: 23px;
+        font-size: 25px;
+    }
+
+    .header-status {
+        font-size: 8px;
+        letter-spacing: .8px;
     }
 
     .section {
-        padding: 16px;
         margin-top: 17px;
-        border-radius: 13px;
+        padding: 16px;
+        border-radius: 11px;
     }
 
     .heading {
-        font-size: 20px;
+        font-size: 22px;
     }
 
     .lucky-panel {
-        padding: 15px;
+        padding: 16px;
     }
 
     .lucky-grid {
@@ -404,20 +435,25 @@ button {
     }
 
     .lucky-number {
-        height: 76px;
-        font-size: 29px;
+        height: 80px;
+        font-size: 33px;
     }
 
     .video-frame {
         aspect-ratio: 16 / 9;
     }
 
+    .play-icon {
+        width: 49px;
+        height: 49px;
+    }
+
     .time-grid {
-        gap: 9px;
+        gap: 8px;
     }
 
     .time-card {
-        padding: 15px 11px;
+        padding: 16px 11px;
     }
 
     .time-card strong {
@@ -426,7 +462,7 @@ button {
 
     .time-arrow {
         right: 10px;
-        font-size: 13px;
+        font-size: 15px;
     }
 
     .day-grid {
@@ -440,16 +476,16 @@ button {
     }
 
     .chart-grid {
-        gap: 5px;
+        gap: 4px;
     }
 
     .chart-cell {
         font-size: 12px;
-        border-radius: 6px;
+        border-radius: 4px;
     }
 }
 
-@media(max-width: 360px) {
+@media(max-width: 350px) {
     .chart-grid {
         gap: 3px;
     }
@@ -473,27 +509,27 @@ button {
 
     <header class="header">
         <div class="logo">TAQ<span>DEER</span></div>
-        <div class="header-right">
+        <div class="header-status">
             <span class="status-dot"></span>
             PREMIUM EXPERIENCE
         </div>
     </header>
 
 
-    <!-- 01 TODAY'S LUCKY ANK -->
+    <!-- SECTION 1 -->
 
     <section class="section">
 
-        <div class="section-heading">
-            <div class="heading-left">
-                <span class="kicker">01 / Today's Selection</span>
+        <div class="section-head">
+            <div>
+                <div class="section-number">01 / DAILY SELECTION</div>
                 <h1 class="heading">Today's Lucky Ank</h1>
             </div>
-            <span class="section-tag">DAILY</span>
+            <span class="tag">TODAY</span>
         </div>
 
         <div class="lucky-panel">
-            <div class="lucky-label">✦ FOUR SELECTED NUMBERS</div>
+            <div class="lucky-subtitle">FOUR SELECTED NUMBERS</div>
 
             <div class="lucky-grid">
                 <div class="lucky-number">2</div>
@@ -506,16 +542,16 @@ button {
     </section>
 
 
-    <!-- 02 LIVE SCREEN -->
+    <!-- SECTION 2 -->
 
     <section class="section">
 
-        <div class="section-heading">
-            <div class="heading-left">
-                <span class="kicker">02 / Video Experience</span>
+        <div class="section-head">
+            <div>
+                <div class="section-number">02 / VIDEO EXPERIENCE</div>
                 <h2 class="heading">Live Screen</h2>
             </div>
-            <span class="section-tag">SCREEN</span>
+            <span class="tag">SCREEN</span>
         </div>
 
         <div class="video-frame">
@@ -523,7 +559,7 @@ button {
             <video id="mainVideo" controls playsinline></video>
 
             <div class="video-placeholder" id="videoPlaceholder">
-                <div class="play-button">▶</div>
+                <div class="play-icon">▶</div>
                 <strong>VIDEO SCREEN</strong>
                 <p>Video will appear here</p>
             </div>
@@ -533,16 +569,16 @@ button {
     </section>
 
 
-    <!-- 03 TIME -->
+    <!-- SECTION 3 -->
 
     <section class="section">
 
-        <div class="section-heading">
-            <div class="heading-left">
-                <span class="kicker">03 / Video Schedule</span>
+        <div class="section-head">
+            <div>
+                <div class="section-number">03 / VIDEO SCHEDULE</div>
                 <h2 class="heading">Time</h2>
             </div>
-            <span class="section-tag">SCHEDULE</span>
+            <span class="tag">SLOTS</span>
         </div>
 
         <div class="time-grid">
@@ -570,21 +606,21 @@ button {
     </section>
 
 
-    <!-- 04 CHART -->
+    <!-- SECTION 4 -->
 
     <section class="section">
 
-        <div class="section-heading">
-            <div class="heading-left">
-                <span class="kicker">04 / Weekly Records</span>
+        <div class="section-head">
+            <div>
+                <div class="section-number">04 / WEEKLY RECORDS</div>
                 <h2 class="heading">Chart</h2>
             </div>
-            <span class="section-tag">7 DAYS</span>
+            <span class="tag">7 DAYS</span>
         </div>
 
         <div class="day-grid" id="dayGrid"></div>
 
-        <div class="chart-title">
+        <div class="chart-info">
             <strong id="chartDay">Monday</strong>
             <span>10 RESULTS</span>
         </div>
@@ -593,22 +629,27 @@ button {
 
     </section>
 
+
+    <footer class="footer">
+        TAQDEER <span>✦</span> A PREMIUM EXPERIENCE
+    </footer>
+
 </div>
 
 
 <script>
 
-// TIME SELECTOR
+// TIME SELECTION
 
 function selectTime(button, time) {
 
-    document.querySelectorAll('.time-card').forEach(card => {
-        card.classList.remove('active');
+    document.querySelectorAll(".time-card").forEach(card => {
+        card.classList.remove("active");
     });
 
-    button.classList.add('active');
+    button.classList.add("active");
 
-    console.log("Selected video slot:", time);
+    console.log("Selected slot:", time);
 
     // Firebase video connection will be added later.
 }
@@ -630,6 +671,7 @@ const dayGrid = document.getElementById("dayGrid");
 const chartGrid = document.getElementById("chartGrid");
 const chartDay = document.getElementById("chartDay");
 
+
 function showChart(day) {
 
     chartDay.textContent = day;
@@ -645,6 +687,7 @@ function showChart(day) {
         chartGrid.appendChild(cell);
     }
 }
+
 
 days.forEach((day, index) => {
 
@@ -669,6 +712,7 @@ days.forEach((day, index) => {
     });
 
     dayGrid.appendChild(button);
+
 });
 
 showChart("Monday");
