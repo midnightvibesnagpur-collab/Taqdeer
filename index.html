@@ -4,24 +4,23 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#100e0d">
-
+<meta name="theme-color" content="#101419">
 <title>TAQDEER | Premium Experience</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
 <style>
 :root {
-    --bg: #100e0d;
-    --panel: #191513;
-    --panel2: #211a17;
-    --gold: #c9a66b;
-    --gold-light: #ead2a2;
-    --burgundy: #642e32;
-    --text: #f3eee5;
-    --muted: #93877c;
-    --border: rgba(201,166,107,.18);
+    --bg: #101419;
+    --panel: #171e25;
+    --panel-light: #202a33;
+    --blue: #75c9e8;
+    --blue-dark: #27647d;
+    --text: #edf3f6;
+    --muted: #8d9ba5;
+    --border: rgba(117,201,232,.19);
+    --red: #ef777d;
 }
 
 * {
@@ -32,11 +31,10 @@
 
 body {
     background:
-        radial-gradient(ellipse at 50% 0%, rgba(112,65,48,.13), transparent 45%),
+        radial-gradient(ellipse at 50% 0%, rgba(39,100,125,.18), transparent 45%),
         var(--bg);
     color: var(--text);
-    font-family: 'Roboto', Arial, sans-serif;
-    min-height: 100vh;
+    font-family: 'Poppins', sans-serif;
 }
 
 button {
@@ -45,7 +43,7 @@ button {
 }
 
 .container {
-    width: min(1080px, calc(100% - 36px));
+    width: min(1150px, calc(100% - 30px));
     margin: auto;
 }
 
@@ -66,105 +64,117 @@ button {
 }
 
 .logo span {
-    color: var(--gold);
+    color: var(--blue);
 }
 
 .header-status {
     display: flex;
     align-items: center;
-    gap: 8px;
-    color: var(--gold-light);
+    gap: 9px;
+    color: var(--blue);
     font-size: 10px;
-    letter-spacing: 1px;
     font-weight: 700;
+    letter-spacing: 1px;
 }
 
 .status-dot {
     width: 7px;
     height: 7px;
+    background: #67d5a7;
     border-radius: 50%;
-    background: var(--gold);
-    box-shadow: 0 0 9px var(--gold);
+    box-shadow: 0 0 10px #67d5a7;
 }
 
-/* COMMON */
+/* SECTIONS */
 
 .section {
-    margin-top: 22px;
-    padding: 21px;
-    background: linear-gradient(145deg, #1d1815, #151210);
+    margin-top: 19px;
+    padding: 19px;
+    background: linear-gradient(145deg, #1b242c, #151b21);
     border: 1px solid var(--border);
-    border-radius: 13px;
+    border-radius: 12px;
 }
 
 .section-head {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 12px;
-    margin-bottom: 17px;
+    margin-bottom: 14px;
 }
 
 .heading {
-    font-size: 23px;
+    font-size: 21px;
     font-weight: 800;
     letter-spacing: -.5px;
 }
 
 .tag {
-    color: var(--gold-light);
+    padding: 5px 10px;
     border: 1px solid var(--border);
-    background: rgba(201,166,107,.07);
-    padding: 6px 10px;
     border-radius: 5px;
+    color: var(--blue);
     font-size: 9px;
     font-weight: 700;
+    letter-spacing: 1px;
 }
 
-/* LUCKY ANK */
+/* LUCKY ANK - COMPACT */
 
 .lucky-panel {
-    padding: 15px;
-    border-radius: 9px;
-    background: linear-gradient(110deg, rgba(105,49,49,.2), transparent 75%), #211a17;
-    border: 1px solid rgba(201,166,107,.22);
+    padding: 11px 13px;
+    background: #111920;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
 }
 
-.lucky-subtitle {
-    font-size: 9px;
-    letter-spacing: 1.5px;
+.lucky-label {
     color: var(--muted);
-    margin-bottom: 12px;
+    font-size: 10px;
+    font-weight: 600;
+    white-space: nowrap;
 }
 
 .lucky-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 9px;
+    display: flex;
+    gap: 7px;
 }
 
 .lucky-number {
-    height: 57px;
+    width: 39px;
+    height: 37px;
     display: grid;
     place-items: center;
-    border-radius: 7px;
-    font-size: 26px;
+    background: #25333d;
+    color: var(--blue);
+    border: 1px solid rgba(117,201,232,.2);
+    border-radius: 6px;
+    font-size: 19px;
     font-weight: 800;
-    color: var(--gold-light);
-    background: linear-gradient(145deg, #382921, #241a17);
-    border: 1px solid rgba(201,166,107,.25);
 }
 
-/* VIDEO */
+.lucky-number:nth-child(even) {
+    background: #18394a;
+    color: #b4eaff;
+}
+
+/* LIVE VIDEO */
+
+.video-section {
+    padding: 19px;
+}
 
 .video-frame {
     width: 100%;
-    aspect-ratio: 16 / 8.5;
+    aspect-ratio: 16 / 9;
     position: relative;
-    background: #080706;
     overflow: hidden;
     border-radius: 9px;
-    border: 1px solid rgba(201,166,107,.2);
+    background: #080c10;
+    border: 1px solid rgba(117,201,232,.2);
 }
 
 .video-frame video {
@@ -183,169 +193,181 @@ button {
     justify-content: center;
     flex-direction: column;
     background:
-        radial-gradient(ellipse, rgba(111,55,47,.15), transparent 60%),
-        #0c0a09;
+        radial-gradient(ellipse, rgba(39,100,125,.2), transparent 65%),
+        #0b1015;
 }
 
 .play-icon {
-    width: 49px;
-    height: 49px;
+    height: 54px;
+    width: 54px;
+    border: 1px solid var(--blue);
+    border-radius: 50%;
     display: grid;
     place-items: center;
-    border-radius: 50%;
-    border: 1px solid var(--gold);
-    color: var(--gold-light);
-    font-size: 18px;
+    color: var(--blue);
+    font-size: 19px;
     margin-bottom: 12px;
 }
 
 .video-placeholder strong {
-    font-size: 15px;
+    font-size: 16px;
     font-weight: 800;
     letter-spacing: 1px;
 }
 
 .video-placeholder p {
-    font-size: 11px;
     color: var(--muted);
-    margin-top: 6px;
+    font-size: 11px;
+    margin-top: 5px;
 }
 
-/* VIDEO TIME BUTTONS */
+/* TIME BUTTONS */
 
 .video-times {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 11px;
-    margin-top: 13px;
+    display: flex;
+    gap: 10px;
+    margin-top: 12px;
 }
 
 .time-btn {
-    min-height: 49px;
+    flex: 1;
+    height: 45px;
     border: 1px solid var(--border);
-    background: #211a17;
-    color: var(--text);
-    border-radius: 7px;
-    font-size: 14px;
+    border-radius: 6px;
+    background: #202a33;
+    color: #aabac5;
+    font-size: 13px;
     font-weight: 700;
     transition: .2s;
 }
 
-.time-btn:hover {
-    border-color: var(--gold);
-}
-
 .time-btn.active {
-    background: linear-gradient(110deg, #674136, #422a27);
-    color: #fff0d4;
-    border-color: var(--gold);
-    box-shadow: inset 0 -2px 0 var(--gold);
+    background: #183b4d;
+    color: #bceaff;
+    border-color: var(--blue);
+    box-shadow: inset 0 -2px 0 var(--blue);
 }
 
-/* CHART */
-
-.chart-section {
-    margin-bottom: 35px;
+.time-btn:hover {
+    border-color: var(--blue);
 }
 
-.chart-heading {
+/* WEEKLY CHART */
+
+.chart-title {
     display: flex;
-    align-items: center;
     justify-content: space-between;
-    margin-bottom: 17px;
+    align-items: center;
+    margin-bottom: 15px;
 }
 
-.chart-heading p {
-    font-size: 11px;
+.chart-title p {
     color: var(--muted);
-    margin-top: 5px;
-}
-
-.chart-heading .tag {
-    white-space: nowrap;
+    font-size: 10px;
+    margin-top: 3px;
 }
 
 .table-scroll {
     width: 100%;
     overflow-x: auto;
-    border: 1px solid var(--border);
-    border-radius: 8px;
+    border: 1px solid #456b7c;
+    border-radius: 5px;
     scrollbar-width: thin;
-    scrollbar-color: var(--gold) #211a17;
+    scrollbar-color: var(--blue-dark) #17212a;
 }
 
 .chart-table {
     width: 100%;
-    min-width: 760px;
+    min-width: 720px;
     border-collapse: collapse;
     table-layout: fixed;
-    background: #191513;
+    background: #202a32;
 }
 
 .chart-table th {
-    background: #624334;
-    color: #fff0d3;
-    padding: 12px 5px;
-    font-size: 11px;
+    height: 38px;
+    background: #244d60;
+    color: #e4f5fc;
+    font-size: 12px;
     font-weight: 800;
-    border-right: 1px solid rgba(255,255,255,.09);
-    text-align: center;
+    border: 1px solid #477d94;
 }
 
 .chart-table th:first-child {
-    width: 110px;
-    background: #80603b;
+    width: 105px;
+    background: #315e70;
 }
 
 .chart-table td {
-    padding: 8px 4px;
+    height: 91px;
+    padding: 4px 2px;
     text-align: center;
-    border-right: 1px solid rgba(201,166,107,.12);
-    border-bottom: 1px solid rgba(201,166,107,.13);
-}
-
-.chart-table tr:last-child td {
-    border-bottom: none;
+    border: 1px solid #456b7c;
+    background: #1d2931;
 }
 
 .chart-table td:first-child {
-    background: #2a211b;
-    color: var(--gold-light);
+    background: #25343d;
+    color: #d7e8f0;
     font-size: 10px;
-    line-height: 1.6;
     font-weight: 700;
+    line-height: 1.65;
+    padding: 4px;
 }
 
-.chart-table td:not(:first-child) {
-    background: #211a17;
-}
-
-.chart-result {
-    display: flex;
-    justify-content: center;
+.result-box {
+    width: 100%;
+    height: 78px;
+    display: grid;
+    grid-template-columns: 10px 1fr 10px;
+    grid-template-rows: repeat(3, 1fr);
     align-items: center;
-    gap: 3px;
-    flex-wrap: wrap;
-    min-height: 33px;
-    color: #f0dfc1;
-    font-size: 13px;
+    justify-items: center;
+    position: relative;
+}
+
+.result-side {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    height: 100%;
+    color: #c5d1d8;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.result-side.left {
+    grid-column: 1;
+    grid-row: 1 / 4;
+}
+
+.result-side.right {
+    grid-column: 3;
+    grid-row: 1 / 4;
+}
+
+.result-main {
+    grid-column: 2;
+    grid-row: 1 / 4;
+    color: #f0f5f7;
+    font-size: 21px;
     font-weight: 800;
-    letter-spacing: .4px;
+    letter-spacing: -.5px;
+    white-space: nowrap;
 }
 
-.chart-result span {
-    display: inline-block;
-    min-width: 8px;
+.result-box.red .result-main {
+    color: var(--red);
 }
 
-.chart-result .highlight {
-    color: #d9796c;
+.result-box.red .result-side {
+    color: #e99a9d;
 }
 
-.chart-empty {
-    color: #786c61;
-    font-size: 15px;
-    font-weight: 500;
+.result-empty {
+    color: #657680;
+    font-size: 17px;
 }
 
 /* FOOTER */
@@ -361,7 +383,7 @@ button {
 }
 
 .footer span {
-    color: var(--gold);
+    color: var(--blue);
 }
 
 /* MOBILE */
@@ -369,11 +391,12 @@ button {
 @media(max-width: 650px) {
 
     .container {
-        width: calc(100% - 24px);
+        width: calc(100% - 16px);
     }
 
     .header {
-        height: 62px;
+        height: 59px;
+        padding: 0 3px;
     }
 
     .logo {
@@ -382,29 +405,40 @@ button {
 
     .header-status {
         font-size: 8px;
+        gap: 6px;
     }
 
     .section {
-        margin-top: 15px;
-        padding: 14px;
-        border-radius: 10px;
+        margin-top: 13px;
+        padding: 13px;
+        border-radius: 9px;
     }
 
     .heading {
-        font-size: 19px;
+        font-size: 18px;
     }
 
     .lucky-panel {
-        padding: 12px;
+        padding: 9px;
+        gap: 6px;
     }
 
-    .lucky-number {
-        height: 48px;
-        font-size: 22px;
+    .lucky-label {
+        font-size: 9px;
     }
 
     .lucky-grid {
-        gap: 7px;
+        gap: 5px;
+    }
+
+    .lucky-number {
+        width: 32px;
+        height: 32px;
+        font-size: 17px;
+    }
+
+    .video-section {
+        padding: 12px;
     }
 
     .video-frame {
@@ -417,22 +451,28 @@ button {
         font-size: 16px;
     }
 
-    .video-times {
-        gap: 8px;
-        margin-top: 10px;
+    .video-placeholder strong {
+        font-size: 13px;
     }
 
     .time-btn {
-        min-height: 44px;
+        height: 42px;
         font-size: 12px;
     }
 
-    .chart-heading {
-        margin-bottom: 13px;
+    .chart-table {
+        min-width: 720px;
+    }
+}
+
+@media(max-width: 360px) {
+    .lucky-label {
+        font-size: 8px;
     }
 
-    .chart-table {
-        min-width: 700px;
+    .lucky-number {
+        width: 28px;
+        height: 30px;
     }
 }
 </style>
@@ -458,16 +498,9 @@ button {
 
     <section class="section">
 
-        <div class="section-head">
-            <h1 class="heading">Today's Lucky Ank</h1>
-            <span class="tag">TODAY</span>
-        </div>
-
         <div class="lucky-panel">
 
-            <div class="lucky-subtitle">
-                FOUR SELECTED NUMBERS
-            </div>
+            <div class="lucky-label">Today's Lucky Ank</div>
 
             <div class="lucky-grid">
                 <div class="lucky-number">2</div>
@@ -481,13 +514,13 @@ button {
     </section>
 
 
-    <!-- LIVE SCREEN + TIME -->
+    <!-- LIVE SCREEN -->
 
-    <section class="section">
+    <section class="section video-section">
 
         <div class="section-head">
             <h2 class="heading">Live Screen</h2>
-            <span class="tag">SCREEN</span>
+            <span class="tag">LIVE</span>
         </div>
 
         <div class="video-frame">
@@ -519,14 +552,14 @@ button {
     </section>
 
 
-    <!-- WEEKLY CHART -->
+    <!-- CHART -->
 
-    <section class="section chart-section">
+    <section class="section">
 
-        <div class="chart-heading">
+        <div class="chart-title">
             <div>
                 <h2 class="heading">Weekly Chart</h2>
-                <p>Daily results &amp; records</p>
+                <p>Weekly results and records</p>
             </div>
 
             <span class="tag">CHART</span>
@@ -567,7 +600,7 @@ button {
 
 <script>
 
-// VIDEO TIME SELECTION
+// VIDEO TIME BUTTONS
 
 function selectTime(button, time) {
 
@@ -577,41 +610,90 @@ function selectTime(button, time) {
 
     button.classList.add("active");
 
-    console.log("Selected video time:", time);
+    console.log("Selected:", time);
 
-    // Firebase video connection will be added later.
+    // Firebase video switching will be connected later.
 }
 
 
-// WEEKLY CHART STRUCTURE
-
-const chartBody = document.getElementById("chartBody");
+// DATE FORMAT
 
 function formatDate(date) {
-    return String(date.getDate()).padStart(2, "0") + "/" +
-           String(date.getMonth() + 1).padStart(2, "0") + "/" +
-           date.getFullYear();
+
+    const day = String(date.getDate()).padStart(2, "0");
+    const month = String(date.getMonth() + 1).padStart(2, "0");
+    const year = date.getFullYear();
+
+    return `${day}-${month}-${year}`;
 }
 
-function generateChartRows() {
 
-    chartBody.innerHTML = "";
+// CREATE RESULT BOX
+
+function createResultBox() {
+
+    const box = document.createElement("div");
+    box.className = "result-box";
+
+    const left = document.createElement("div");
+    left.className = "result-side left";
+
+    const right = document.createElement("div");
+    right.className = "result-side right";
+
+    const main = document.createElement("div");
+    main.className = "result-main";
+
+    // Empty placeholders until Firebase data is connected
+
+    ["—", "—", "—"].forEach(value => {
+        const digit = document.createElement("span");
+        digit.textContent = value;
+        left.appendChild(digit);
+    });
+
+    ["—", "—", "—"].forEach(value => {
+        const digit = document.createElement("span");
+        digit.textContent = value;
+        right.appendChild(digit);
+    });
+
+    main.textContent = "—";
+
+    box.appendChild(left);
+    box.appendChild(main);
+    box.appendChild(right);
+
+    return box;
+}
+
+
+// CREATE WEEKLY DATE ROWS
+
+function generateChart() {
+
+    const body = document.getElementById("chartBody");
+
+    body.innerHTML = "";
 
     const today = new Date();
 
-    // Current week starts on Monday
-    const currentDay = (today.getDay() + 6) % 7;
+    const dayIndex = (today.getDay() + 6) % 7;
 
     const monday = new Date(today);
-    monday.setDate(today.getDate() - currentDay);
 
-    // Display last 6 weekly date ranges
-    for (let week = 5; week >= 0; week--) {
+    monday.setDate(today.getDate() - dayIndex);
+
+    // 12 weekly rows
+
+    for (let week = 11; week >= 0; week--) {
 
         const start = new Date(monday);
-        start.setDate(monday.getDate() - (week * 7));
+
+        start.setDate(monday.getDate() - week * 7);
 
         const end = new Date(start);
+
         end.setDate(start.getDate() + 6);
 
         const row = document.createElement("tr");
@@ -619,28 +701,28 @@ function generateChartRows() {
         const dateCell = document.createElement("td");
 
         dateCell.innerHTML =
-            formatDate(start) + "<br>to<br>" + formatDate(end);
+            formatDate(start) +
+            "<br>To<br>" +
+            formatDate(end);
 
         row.appendChild(dateCell);
 
         // Monday to Sunday
+
         for (let day = 0; day < 7; day++) {
 
             const cell = document.createElement("td");
 
-            const result = document.createElement("div");
-            result.className = "chart-result chart-empty";
-            result.textContent = "—";
+            cell.appendChild(createResultBox());
 
-            cell.appendChild(result);
             row.appendChild(cell);
         }
 
-        chartBody.appendChild(row);
+        body.appendChild(row);
     }
 }
 
-generateChartRows();
+generateChart();
 
 </script>
 
