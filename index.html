@@ -569,6 +569,54 @@ body {
     color: #a9d5ed;
 }
 
+/* CHART MOBILE FIT */
+
+.table-scroll {
+    width: 100%;
+    overflow-x: hidden;
+}
+
+.chart-table {
+    width: 100%;
+    min-width: 0;
+    table-layout: fixed;
+    border-collapse: collapse;
+}
+
+.chart-table th:first-child {
+    width: 68px;
+}
+
+.chart-table th {
+    font-size: 10px;
+    padding: 7px 1px;
+}
+
+.chart-table td {
+    padding: 3px 0;
+    height: 76px;
+}
+
+.chart-table td:first-child {
+    font-size: 8px;
+    padding: 2px;
+}
+
+.result-box {
+    grid-template-columns: 7px minmax(0, 1fr) 7px;
+    width: 100%;
+    height: 65px;
+}
+
+.result-side {
+    font-size: 8px;
+}
+
+.result-main {
+    font-size: clamp(11px, 3.2vw, 18px);
+    letter-spacing: -1px;
+}
+
 </style>
 </head>
 
@@ -802,7 +850,7 @@ function generateChart() {
 
         // Monday to Sunday
 
-        for (let day = 0; day < 7; day++) {
+        for (let day = 0; day < 6; day++) {
 
             const cell = document.createElement("td");
 
