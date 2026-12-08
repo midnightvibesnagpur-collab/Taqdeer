@@ -41,24 +41,20 @@ border-bottom:1px solid var(--line)
 .logo{font-size:26px;font-weight:900;letter-spacing:1.5px}
 .logo span{color:var(--blue)}
 
-.languages{display:flex;gap:7px}
-
 .lang-btn{
-padding:7px 12px;
+padding:7px 15px;
 border:1px solid var(--line);
-border-radius:6px;
+border-radius:20px;
 background:#1b304c;
-color:var(--muted);
-font-size:10px;
+color:#fff;
+font-size:11px;
 font-weight:700;
 transition:.2s
 }
 
-.lang-btn.active{
-background:linear-gradient(135deg,#176b94,#16466a);
+.lang-btn:hover{
 border-color:var(--blue);
-color:#fff;
-box-shadow:0 0 9px rgba(57,200,245,.15)
+background:#203e5c
 }
 
 .section{
@@ -295,7 +291,11 @@ border:1px solid #48b8e9;
 padding:3px 1px
 }
 
-.chart th:first-child{width:76px}
+/* Date column smaller, seven day columns get more space */
+.chart th:first-child,
+.chart td:first-child{
+width:52px
+}
 
 .chart td{
 height:70px;
@@ -308,7 +308,7 @@ background:#1c304b
 .chart td:first-child{
 background:#263f5e;
 color:#e5f5ff;
-font-size:clamp(7px,1.8vw,9px);
+font-size:8px;
 font-weight:700;
 line-height:1.55
 }
@@ -316,7 +316,7 @@ line-height:1.55
 .rb{
 height:60px;
 display:grid;
-grid-template-columns:7px 1fr 7px;
+grid-template-columns:7px minmax(0,1fr) 7px;
 align-items:center
 }
 
@@ -351,11 +351,9 @@ font-size:10px
 header{height:60px}
 .logo{font-size:22px}
 
-.languages{gap:5px}
-
 .lang-btn{
-padding:6px 9px;
-font-size:9px
+padding:6px 13px;
+font-size:10px
 }
 
 .section{
@@ -396,10 +394,21 @@ height:17px;
 font-size:7px
 }
 
-/* Seven-day chart mobile fitting */
-.chart th:first-child{width:58px}
-.chart th{font-size:8px;padding:2px 0}
-.chart td{height:64px;padding:1px 0}
+/* Mobile chart width adjustment */
+.chart th:first-child,
+.chart td:first-child{
+width:42px
+}
+
+.chart th{
+font-size:8px;
+padding:2px 0
+}
+
+.chart td{
+height:64px;
+padding:1px 0
+}
 
 .chart td:first-child{
 font-size:7px;
@@ -423,16 +432,12 @@ grid-template-columns:5px minmax(0,1fr) 5px
 <header>
 <div class="logo">TAQ<span>DEER</span></div>
 
-<div class="languages">
-<button class="lang-btn active" id="englishBtn" onclick="setLanguage('en')">ENGLISH</button>
-<button class="lang-btn" id="hindiBtn" onclick="setLanguage('hi')">हिंदी</button>
-</div>
+<button class="lang-btn" id="languageBtn" onclick="toggleLanguage()">हिंदी</button>
 </header>
 
 <section class="section">
 <div class="lucky">
 <small data-i18n="lucky">Today's Lucky Ank</small>
-
 <div class="nums">
 <div class="num">2</div>
 <div class="num">5</div>
@@ -443,7 +448,6 @@ grid-template-columns:5px minmax(0,1fr) 5px
 </section>
 
 <section class="section">
-
 <div class="head">
 <h2 class="heading" data-i18n="live">Live Screen</h2>
 <span class="tag" data-i18n="liveTag">LIVE</span>
@@ -451,16 +455,14 @@ grid-template-columns:5px minmax(0,1fr) 5px
 
 <div class="screen">
 <video id="player" controls playsinline></video>
-
 <div class="placeholder" id="placeholder">
 <div class="play">▶</div>
 <b data-i18n="videoScreen">VIDEO SCREEN</b>
-<p id="placeholderText" data-i18n="selectVideo">Select OPEN or CLOSE to view its video</p>
+<p id="placeholderText">Select OPEN or CLOSE to view its video</p>
 </div>
 </div>
 
 <div class="results">
-
 <div class="result-title" data-i18n="todayResult">TODAY'S RESULT</div>
 
 <div class="choices">
@@ -468,7 +470,6 @@ grid-template-columns:5px minmax(0,1fr) 5px
 <button class="choice active" id="openCard" onclick="choose('open')">
 <b data-i18n="open">OPEN</b>
 <strong id="openResult">--- -- -</strong>
-
 <span class="watch-hint">
 <span class="watch-icon">▶</span>
 <span data-i18n="watchOpen">TAP TO WATCH OPEN VIDEO</span>
@@ -478,7 +479,6 @@ grid-template-columns:5px minmax(0,1fr) 5px
 <button class="choice" id="closeCard" onclick="choose('close')">
 <b data-i18n="close">CLOSE</b>
 <strong id="closeResult">- -- ---</strong>
-
 <span class="watch-hint">
 <span class="watch-icon">▶</span>
 <span data-i18n="watchClose">TAP TO WATCH CLOSE VIDEO</span>
@@ -491,23 +491,19 @@ grid-template-columns:5px minmax(0,1fr) 5px
 <span data-i18n="final">FINAL RESULT</span>
 <strong id="finalResult">--- -- ---</strong>
 </div>
-
 </div>
 </section>
 
 <section class="section">
-
 <div class="charttitle">
 <div>
 <h2 class="heading" data-i18n="weekly">Weekly Chart</h2>
 <p data-i18n="weeklySub">Weekly results and records</p>
 </div>
-
 <span class="tag" data-i18n="chartTag">CHART</span>
 </div>
 
 <div class="tablewrap">
-
 <table class="chart">
 <thead>
 <tr>
@@ -521,10 +517,8 @@ grid-template-columns:5px minmax(0,1fr) 5px
 <th data-day="6">Sun</th>
 </tr>
 </thead>
-
 <tbody id="chartBody"></tbody>
 </table>
-
 </div>
 </section>
 
@@ -534,7 +528,6 @@ grid-template-columns:5px minmax(0,1fr) 5px
 
 <script>
 
-// WEBSITE DATA
 const TAQDEER_DATA={
 openVideo:"",
 closeVideo:"",
@@ -543,8 +536,6 @@ closeResult:"- -- ---",
 finalResult:"--- -- ---"
 };
 
-
-// LANGUAGE TRANSLATIONS
 const translations={
 
 en:{
@@ -574,7 +565,7 @@ lucky:"आज का लकी अंक",
 live:"लाइव स्क्रीन",
 liveTag:"लाइव",
 videoScreen:"वीडियो स्क्रीन",
-selectVideo:"वीडियो देखने के लिए OPEN या CLOSE चुनें",
+selectVideo:"वीडियो देखने के लिए ओपन या क्लोज चुनें",
 todayResult:"आज का रिजल्ट",
 open:"ओपन",
 close:"क्लोज",
@@ -592,29 +583,25 @@ closeVideo:"क्लोज वीडियो यहां दिखाई द�
 }
 };
 
-
-// LANGUAGE SWITCH
 let currentLanguage="en";
 
 function setLanguage(language){
 
 currentLanguage=language;
-
 document.documentElement.lang=language;
 
 document.querySelectorAll("[data-i18n]").forEach(element=>{
 const key=element.dataset.i18n;
-if(translations[language][key]){
 element.textContent=translations[language][key];
-}
 });
 
 document.querySelectorAll("[data-day]").forEach(element=>{
 element.textContent=translations[language].days[element.dataset.day];
 });
 
-document.getElementById("englishBtn").classList.toggle("active",language==="en");
-document.getElementById("hindiBtn").classList.toggle("active",language==="hi");
+// Show the OTHER language on the single button
+document.getElementById("languageBtn").textContent=
+language==="en"?"हिंदी":"ENGLISH";
 
 try{
 localStorage.setItem("taqdeerLanguage",language);
@@ -623,8 +610,10 @@ localStorage.setItem("taqdeerLanguage",language);
 updatePlaceholder();
 }
 
+function toggleLanguage(){
+setLanguage(currentLanguage==="en"?"hi":"en");
+}
 
-// RESTORE SAVED LANGUAGE
 try{
 const savedLanguage=localStorage.getItem("taqdeerLanguage");
 if(savedLanguage==="hi"){
@@ -632,8 +621,6 @@ setLanguage("hi");
 }
 }catch(e){}
 
-
-// VIDEO SWITCHING
 const player=document.getElementById("player");
 const placeholder=document.getElementById("placeholder");
 
@@ -672,7 +659,6 @@ placeholder.style.display="none";
 
 player.removeAttribute("src");
 player.load();
-
 player.style.display="none";
 placeholder.style.display="flex";
 
@@ -680,32 +666,24 @@ updatePlaceholder();
 }
 }
 
-
-// DISPLAY RESULTS
 document.getElementById("openResult").textContent=TAQDEER_DATA.openResult;
 document.getElementById("closeResult").textContent=TAQDEER_DATA.closeResult;
 document.getElementById("finalResult").textContent=TAQDEER_DATA.finalResult;
 
 choose("open");
 
-
-// WEEKLY CHART GENERATION
 function dateText(date){
-
 return String(date.getDate()).padStart(2,"0")+
 "/"+
 String(date.getMonth()+1).padStart(2,"0");
 }
 
 const body=document.getElementById("chartBody");
-
 const today=new Date();
 const monday=new Date(today);
 
 monday.setDate(today.getDate()-(today.getDay()+6)%7);
 
-
-// 12 WEEKS, MONDAY TO SUNDAY
 for(let w=11;w>=0;w--){
 
 let start=new Date(monday);
@@ -715,18 +693,14 @@ let end=new Date(start);
 end.setDate(start.getDate()+6);
 
 let tr=document.createElement("tr");
-
 let date=document.createElement("td");
 
 date.innerHTML=dateText(start)+"<br>TO<br>"+dateText(end);
-
 tr.appendChild(date);
-
 
 for(let d=0;d<7;d++){
 
 let td=document.createElement("td");
-
 let rb=document.createElement("div");
 rb.className="rb";
 
@@ -740,18 +714,14 @@ middle.className="main";
 
 left.innerHTML="<span>—</span><span>—</span><span>—</span>";
 right.innerHTML="<span>—</span><span>—</span><span>—</span>";
-
 middle.textContent="—";
 
 rb.append(left,middle,right);
-
 td.appendChild(rb);
 tr.appendChild(td);
-
 }
 
 body.appendChild(tr);
-
 }
 
 </script>
