@@ -1,0 +1,785 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10182b">
+<title>TAQDEER | SINGLE NUMBER</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+:root{
+--bg:#10182b;
+--panel:#1b2942;
+--blue:#39c8f5;
+--text:#f4f8ff;
+--muted:#a7b9d1;
+--line:rgba(89,193,239,.28)
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+font-family:Poppins,Arial,sans-serif;
+color:var(--text);
+min-height:100vh;
+background:radial-gradient(ellipse at 50% 0%,#203e70 0,transparent 52%),var(--bg)
+}
+
+button{font:inherit;cursor:pointer}
+.container{width:min(1160px,calc(100% - 28px));margin:auto}
+
+header{
+height:70px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+border-bottom:1px solid var(--line)
+}
+
+.logo{font-size:26px;font-weight:900;letter-spacing:1.5px}
+.logo span{color:var(--blue)}
+
+.lang-btn{
+padding:7px 15px;
+border:1px solid var(--line);
+border-radius:20px;
+background:#1b304c;
+color:#fff;
+font-size:11px;
+font-weight:700;
+transition:.2s
+}
+
+.lang-btn:hover{border-color:var(--blue)}
+
+.section{
+margin-top:16px;
+padding:16px;
+background:linear-gradient(145deg,#213451,#172640);
+border:1px solid var(--line);
+border-radius:12px
+}
+
+.head{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:13px
+}
+
+.heading{font-size:20px;font-weight:800}
+
+.tag{
+padding:5px 9px;
+border:1px solid var(--line);
+border-radius:5px;
+color:var(--blue);
+font-size:9px;
+font-weight:700;
+letter-spacing:1px
+}
+
+/* LUCKY ANK */
+
+.lucky{
+padding:10px 12px;
+background:#14243b;
+border:1px solid var(--line);
+border-radius:8px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:10px
+}
+
+.lucky small{color:var(--muted);font-weight:600}
+.nums{display:flex;gap:7px}
+
+.num{
+width:38px;
+height:36px;
+display:grid;
+place-items:center;
+border-radius:6px;
+background:linear-gradient(145deg,#245477,#183754);
+border:1px solid #368eb9;
+color:#c4f0ff;
+font-size:18px;
+font-weight:800
+}
+
+/* LIVE SCREEN */
+
+.screen{
+position:relative;
+width:100%;
+aspect-ratio:16/9;
+background:#080e18;
+border:1px solid #329acb;
+border-radius:9px;
+overflow:hidden
+}
+
+.screen video{
+display:none;
+width:100%;
+height:100%;
+object-fit:contain;
+background:#000
+}
+
+.placeholder{
+position:absolute;
+inset:0;
+display:flex;
+align-items:center;
+justify-content:center;
+flex-direction:column;
+text-align:center;
+background:radial-gradient(ellipse,#1c4771,#080f1e)
+}
+
+.play{
+width:49px;
+height:49px;
+border:1px solid var(--blue);
+border-radius:50%;
+display:grid;
+place-items:center;
+color:var(--blue);
+margin-bottom:11px
+}
+
+.placeholder p{
+font-size:11px;
+color:var(--muted);
+margin-top:5px
+}
+
+/* SIX RESULT BOXES */
+
+.results{
+margin-top:14px;
+padding:13px;
+background:#14243b;
+border:1px solid var(--line);
+border-radius:9px
+}
+
+.result-heading{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:8px;
+margin-bottom:12px
+}
+
+.result-title{
+font-size:11px;
+color:var(--muted);
+font-weight:700;
+letter-spacing:1px
+}
+
+.result-info{
+font-size:9px;
+color:var(--blue);
+font-weight:600;
+text-align:right
+}
+
+.result-grid{
+display:grid;
+grid-template-columns:repeat(3,minmax(0,1fr));
+gap:10px
+}
+
+.result-card{
+min-width:0;
+padding:12px 8px;
+border:1px solid var(--line);
+border-radius:8px;
+background:#203653;
+color:var(--text);
+text-align:center;
+transition:.2s
+}
+
+.result-card.active{
+border-color:var(--blue);
+background:linear-gradient(135deg,#15577c,#203653);
+box-shadow:0 0 12px rgba(57,200,245,.16)
+}
+
+.result-time{
+display:block;
+font-size:13px;
+font-weight:800;
+color:var(--blue);
+margin-bottom:7px
+}
+
+.result-number{
+display:block;
+font-size:27px;
+font-weight:900;
+line-height:1.2
+}
+
+.watch-hint{
+display:flex;
+align-items:center;
+justify-content:center;
+gap:5px;
+margin-top:9px;
+padding-top:8px;
+border-top:1px solid rgba(89,193,239,.18);
+font-size:8px;
+font-weight:700;
+letter-spacing:.4px;
+color:#a7dff5;
+white-space:nowrap
+}
+
+.watch-icon{
+width:18px;
+height:18px;
+flex-shrink:0;
+border:1px solid var(--blue);
+border-radius:50%;
+display:grid;
+place-items:center;
+color:var(--blue);
+font-size:8px;
+padding-left:2px
+}
+
+.result-card.active .watch-icon{
+background:var(--blue);
+color:#10243b
+}
+
+/* WEEKLY CHART */
+
+.charttitle{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:13px
+}
+
+.charttitle p{
+font-size:10px;
+color:var(--muted);
+margin-top:3px
+}
+
+.tablewrap{
+width:100%;
+overflow:hidden;
+border:1px solid #4b83a2;
+border-radius:6px
+}
+
+.chart{
+width:100%;
+table-layout:fixed;
+border-collapse:collapse;
+background:#1b2d47
+}
+
+.chart th{
+height:39px;
+background:#176c9d;
+color:#fff;
+font-size:clamp(8px,1.5vw,11px);
+border:1px solid #48b8e9;
+padding:3px 1px
+}
+
+.chart th:first-child{width:65px}
+
+.chart td{
+height:57px;
+padding:2px;
+text-align:center;
+border:1px solid #456b8a;
+background:#1c304b
+}
+
+.chart td:first-child{
+background:#263f5e;
+color:#e5f5ff;
+font-size:10px;
+font-weight:700
+}
+
+.chart-number{
+font-size:clamp(13px,2.2vw,18px);
+font-weight:800;
+color:#eaf8ff
+}
+
+.footer{
+margin:24px 0;
+padding:16px 0;
+border-top:1px solid var(--line);
+text-align:center;
+color:var(--muted);
+font-size:10px
+}
+
+/* MOBILE */
+
+@media(max-width:420px){
+
+.container{width:calc(100% - 16px)}
+header{height:60px}
+.logo{font-size:22px}
+
+.lang-btn{
+padding:6px 13px;
+font-size:10px
+}
+
+.section{
+padding:12px;
+margin-top:12px
+}
+
+.heading{font-size:17px}
+
+.lucky{
+padding:8px;
+gap:5px
+}
+
+.lucky small{font-size:8px}
+.nums{gap:4px}
+
+.num{
+width:30px;
+height:30px;
+font-size:16px
+}
+
+.result-grid{gap:6px}
+
+.result-card{padding:10px 3px}
+
+.result-time{font-size:11px}
+.result-number{font-size:23px}
+
+.watch-hint{
+font-size:7px;
+gap:3px;
+letter-spacing:0
+}
+
+.watch-icon{
+width:16px;
+height:16px;
+font-size:7px
+}
+
+.result-info{font-size:8px}
+
+.chart th:first-child{width:48px}
+
+.chart th{
+font-size:8px;
+padding:2px 0
+}
+
+.chart td{
+height:51px;
+padding:1px
+}
+
+.chart td:first-child{font-size:8px}
+
+.chart-number{font-size:13px}
+}
+
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<header>
+<div class="logo">TAQ<span>DEER</span></div>
+<button class="lang-btn" id="languageBtn" onclick="toggleLanguage()">हिंदी</button>
+</header>
+
+<!-- TODAY'S LUCKY ANK -->
+
+<section class="section">
+<div class="lucky">
+<small data-i18n="lucky">Today's Lucky Ank</small>
+<div class="nums">
+<div class="num">2</div>
+<div class="num">5</div>
+<div class="num">8</div>
+<div class="num">9</div>
+</div>
+</div>
+</section>
+
+<!-- LIVE SCREEN -->
+
+<section class="section">
+
+<div class="head">
+<h2 class="heading" data-i18n="live">Live Screen</h2>
+<span class="tag" data-i18n="liveTag">LIVE</span>
+</div>
+
+<div class="screen">
+<video id="player" controls playsinline></video>
+
+<div class="placeholder" id="placeholder">
+<div class="play">▶</div>
+<b data-i18n="videoScreen">VIDEO SCREEN</b>
+<p id="placeholderText">Select a time below to view its video</p>
+</div>
+</div>
+
+<!-- TODAY'S RESULT -->
+
+<div class="results">
+
+<div class="result-heading">
+<div class="result-title" data-i18n="todayResult">TODAY'S RESULT</div>
+<div class="result-info" data-i18n="resultInfo">TAP ANY BOX TO WATCH VIDEO</div>
+</div>
+
+<div class="result-grid" id="resultGrid">
+
+<button class="result-card active" onclick="chooseTime(0)">
+<span class="result-time">12:00</span>
+<strong class="result-number" id="result0">-</strong>
+<span class="watch-hint">
+<span class="watch-icon">▶</span>
+<span data-i18n="watch">WATCH VIDEO</span>
+</span>
+</button>
+
+<button class="result-card" onclick="chooseTime(1)">
+<span class="result-time">1:00</span>
+<strong class="result-number" id="result1">-</strong>
+<span class="watch-hint">
+<span class="watch-icon">▶</span>
+<span data-i18n="watch">WATCH VIDEO</span>
+</span>
+</button>
+
+<button class="result-card" onclick="chooseTime(2)">
+<span class="result-time">2:00</span>
+<strong class="result-number" id="result2">-</strong>
+<span class="watch-hint">
+<span class="watch-icon">▶</span>
+<span data-i18n="watch">WATCH VIDEO</span>
+</span>
+</button>
+
+<button class="result-card" onclick="chooseTime(3)">
+<span class="result-time">3:00</span>
+<strong class="result-number" id="result3">-</strong>
+<span class="watch-hint">
+<span class="watch-icon">▶</span>
+<span data-i18n="watch">WATCH VIDEO</span>
+</span>
+</button>
+
+<button class="result-card" onclick="chooseTime(4)">
+<span class="result-time">4:00</span>
+<strong class="result-number" id="result4">-</strong>
+<span class="watch-hint">
+<span class="watch-icon">▶</span>
+<span data-i18n="watch">WATCH VIDEO</span>
+</span>
+</button>
+
+<button class="result-card" onclick="chooseTime(5)">
+<span class="result-time">5:00</span>
+<strong class="result-number" id="result5">-</strong>
+<span class="watch-hint">
+<span class="watch-icon">▶</span>
+<span data-i18n="watch">WATCH VIDEO</span>
+</span>
+</button>
+
+</div>
+</div>
+
+</section>
+
+<!-- WEEKLY CHART -->
+
+<section class="section">
+
+<div class="charttitle">
+<div>
+<h2 class="heading" data-i18n="weekly">Weekly Chart</h2>
+<p data-i18n="weeklySub">Weekly single number results</p>
+</div>
+<span class="tag" data-i18n="chartTag">CHART</span>
+</div>
+
+<div class="tablewrap">
+<table class="chart">
+
+<thead>
+<tr>
+<th data-i18n="day">Day</th>
+<th>12:00</th>
+<th>1:00</th>
+<th>2:00</th>
+<th>3:00</th>
+<th>4:00</th>
+<th>5:00</th>
+</tr>
+</thead>
+
+<tbody id="chartBody"></tbody>
+
+</table>
+</div>
+
+</section>
+
+<footer class="footer" data-i18n="footer">
+TAQDEER ✦ PREMIUM EXPERIENCE
+</footer>
+
+</div>
+
+<script>
+
+// ===================================
+// SINGLE NUMBER DATA
+// Videos and results will be connected later.
+// ===================================
+
+const SINGLE_NUMBER_DATA = {
+
+videos:[
+"",
+"",
+"",
+"",
+"",
+""
+],
+
+results:[
+"-",
+"-",
+"-",
+"-",
+"-",
+"-"
+]
+
+};
+
+
+// ===================================
+// LANGUAGE
+// ===================================
+
+const translations={
+
+en:{
+lucky:"Today's Lucky Ank",
+live:"Live Screen",
+liveTag:"LIVE",
+videoScreen:"VIDEO SCREEN",
+selectVideo:"Select a time below to view its video",
+todayResult:"TODAY'S RESULT",
+resultInfo:"TAP ANY BOX TO WATCH VIDEO",
+watch:"WATCH VIDEO",
+weekly:"Weekly Chart",
+weeklySub:"Weekly single number results",
+chartTag:"CHART",
+day:"Day",
+footer:"TAQDEER ✦ PREMIUM EXPERIENCE",
+days:["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
+placeholder:"VIDEO FOR"
+},
+
+hi:{
+lucky:"आज का लकी अंक",
+live:"लाइव स्क्रीन",
+liveTag:"लाइव",
+videoScreen:"वीडियो स्क्रीन",
+selectVideo:"वीडियो देखने के लिए नीचे कोई समय चुनें",
+todayResult:"आज का रिजल्ट",
+resultInfo:"वीडियो देखने के लिए किसी बॉक्स पर टैप करें",
+watch:"वीडियो देखें",
+weekly:"साप्ताहिक चार्ट",
+weeklySub:"साप्ताहिक सिंगल नंबर रिजल्ट",
+chartTag:"चार्ट",
+day:"दिन",
+footer:"TAQDEER ✦ प्रीमियम अनुभव",
+days:["सोमवार","मंगलवार","बुधवार","गुरुवार","शुक्रवार","शनिवार","रविवार"],
+placeholder:"का वीडियो"
+}
+
+};
+
+let currentLanguage="en";
+
+function setLanguage(language){
+
+currentLanguage=language;
+
+document.documentElement.lang=language;
+
+document.querySelectorAll("[data-i18n]").forEach(element=>{
+const key=element.dataset.i18n;
+element.textContent=translations[language][key];
+});
+
+document.getElementById("languageBtn").textContent=
+language==="en"?"हिंदी":"ENGLISH";
+
+try{
+localStorage.setItem("taqdeerLanguage",language);
+}catch(e){}
+
+updatePlaceholder();
+
+}
+
+function toggleLanguage(){
+setLanguage(currentLanguage==="en"?"hi":"en");
+}
+
+try{
+if(localStorage.getItem("taqdeerLanguage")==="hi"){
+setLanguage("hi");
+}
+}catch(e){}
+
+
+// ===================================
+// VIDEO PLAYER
+// ===================================
+
+const player=document.getElementById("player");
+const placeholder=document.getElementById("placeholder");
+
+let selectedIndex=0;
+
+function updatePlaceholder(){
+
+const time=["12:00","1:00","2:00","3:00","4:00","5:00"][selectedIndex];
+
+document.getElementById("placeholderText").textContent=
+time+" "+translations[currentLanguage].placeholder;
+
+}
+
+function chooseTime(index){
+
+selectedIndex=index;
+
+document.querySelectorAll(".result-card").forEach((card,i)=>{
+card.classList.toggle("active",i===index);
+});
+
+const video=SINGLE_NUMBER_DATA.videos[index];
+
+player.pause();
+
+if(video){
+
+if(player.getAttribute("src")!==video){
+player.src=video;
+player.load();
+}
+
+player.style.display="block";
+placeholder.style.display="none";
+
+}else{
+
+player.removeAttribute("src");
+player.load();
+
+player.style.display="none";
+placeholder.style.display="flex";
+
+updatePlaceholder();
+
+}
+
+}
+
+
+// ===================================
+// DISPLAY TODAY'S RESULTS
+// ===================================
+
+SINGLE_NUMBER_DATA.results.forEach((result,index)=>{
+
+document.getElementById("result"+index).textContent=result;
+
+});
+
+chooseTime(0);
+
+
+// ===================================
+// WEEKLY CHART
+// 7 days x 6 time slots
+// ===================================
+
+const body=document.getElementById("chartBody");
+
+const dayKeys=[
+"Monday",
+"Tuesday",
+"Wednesday",
+"Thursday",
+"Friday",
+"Saturday",
+"Sunday"
+];
+
+for(let day=0;day<7;day++){
+
+const tr=document.createElement("tr");
+
+const dayCell=document.createElement("td");
+
+dayCell.textContent=translations[currentLanguage].days[day];
+
+tr.appendChild(dayCell);
+
+for(let time=0;time<6;time++){
+
+const td=document.createElement("td");
+
+const number=document.createElement("span");
+
+number.className="chart-number";
+number.textContent="-";
+
+td.appendChild(number);
+
+tr.appendChild(td);
+
+}
+
+body.appendChild(tr);
+
+}
+
+</script>
+</body>
+</html>
