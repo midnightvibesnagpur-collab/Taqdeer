@@ -4,18 +4,18 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#10182b">
+<meta name="theme-color" content="#0b0b0d">
 <title>TAQDEER</title>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
 <style>
 :root{
---bg:#10182b;
---panel:#1b2942;
---blue:#39c8f5;
---text:#f4f8ff;
---muted:#a7b9d1;
---line:rgba(89,193,239,.28)
+--bg:#0b0b0d;
+--panel:#19191d;
+--blue:#ff303b;
+--text:#f7f7f7;
+--muted:#aaaab2;
+--line:rgba(255,48,59,.28);
 }
 
 *{box-sizing:border-box;margin:0;padding:0}
@@ -24,7 +24,7 @@ body{
 font-family:Poppins,Arial,sans-serif;
 color:var(--text);
 min-height:100vh;
-background:radial-gradient(ellipse at 50% 0%,#203e70 0,transparent 52%),var(--bg)
+background:radial-gradient(ellipse at 50% 0%,#351317 0,transparent 52%),var(--bg)
 }
 
 button{font:inherit;cursor:pointer}
@@ -40,68 +40,18 @@ border-bottom:1px solid var(--line)
 
 .logo{font-size:26px;font-weight:900;letter-spacing:1.5px}
 .logo span{color:var(--blue)}
-
-.main-nav{
- display:flex;
- align-items:center;
- gap:5px;
- padding:5px;
- border:1px solid rgba(89,193,239,.22);
- border-radius:18px;
- background:rgba(25,38,66,.88);
-}
-.main-nav a{
- min-width:108px;
- padding:9px 17px;
- border-radius:12px;
- color:var(--muted);
- text-decoration:none;
- text-align:center;
- font-size:11px;
- font-weight:800;
- transition:.2s;
-}
-.main-nav a.active{
- color:#fff;
- background:linear-gradient(135deg,#3155a8,#263b82);
- box-shadow:0 3px 12px rgba(57,104,245,.22);
-}
-.main-nav a:hover{
- color:#fff;
- background:#263d68;
-}
-
-.lang-btn{
-padding:7px 15px;
-border:1px solid var(--line);
-border-radius:20px;
-background:#1b304c;
-color:#fff;
-font-size:11px;
-font-weight:700;
-transition:.2s
-}
-
-.lang-btn:hover{
-border-color:var(--blue);
-background:#203e5c
-}
+.status{color:#ffc0c3;font-size:10px;font-weight:700;letter-spacing:1px}
+.dot{display:inline-block;width:7px;height:7px;background:#62d8a8;border-radius:50%;margin-right:7px}
 
 .section{
 margin-top:16px;
 padding:16px;
-background:linear-gradient(145deg,#213451,#172640);
+background:linear-gradient(145deg,#292124,#191619);
 border:1px solid var(--line);
 border-radius:12px
 }
 
-.head{
-display:flex;
-justify-content:space-between;
-align-items:center;
-margin-bottom:13px
-}
-
+.head{display:flex;justify-content:space-between;align-items:center;margin-bottom:13px}
 .heading{font-size:20px;font-weight:800}
 
 .tag{
@@ -116,7 +66,7 @@ letter-spacing:1px
 
 .lucky{
 padding:10px 12px;
-background:#14243b;
+background:#171316;
 border:1px solid var(--line);
 border-radius:8px;
 display:flex;
@@ -134,9 +84,9 @@ height:36px;
 display:grid;
 place-items:center;
 border-radius:6px;
-background:linear-gradient(145deg,#245477,#183754);
-border:1px solid #368eb9;
-color:#c4f0ff;
+background:linear-gradient(145deg,#75252b,#42171b);
+border:1px solid #b8323b;
+color:#fff;
 font-size:18px;
 font-weight:800
 }
@@ -145,8 +95,8 @@ font-weight:800
 position:relative;
 width:100%;
 aspect-ratio:16/9;
-background:#080e18;
-border:1px solid #329acb;
+background:#080808;
+border:1px solid #b8323b;
 border-radius:9px;
 overflow:hidden
 }
@@ -167,7 +117,7 @@ align-items:center;
 justify-content:center;
 flex-direction:column;
 text-align:center;
-background:radial-gradient(ellipse,#1c4771,#080f1e)
+background:radial-gradient(ellipse,#42191e,#080808)
 }
 
 .play{
@@ -181,11 +131,7 @@ color:var(--blue);
 margin-bottom:11px
 }
 
-.placeholder p{
-font-size:11px;
-color:var(--muted);
-margin-top:5px
-}
+.placeholder p{font-size:11px;color:var(--muted);margin-top:5px}
 
 .choices{
 display:grid;
@@ -197,7 +143,7 @@ margin-top:11px
 .results{
 margin-top:14px;
 padding:13px;
-background:#14243b;
+background:#171316;
 border:1px solid var(--line);
 border-radius:9px
 }
@@ -214,7 +160,7 @@ margin-bottom:10px
 padding:12px 10px;
 border:1px solid var(--line);
 border-radius:8px;
-background:#203653;
+background:#292124;
 color:var(--text);
 text-align:left;
 transition:.2s
@@ -222,8 +168,8 @@ transition:.2s
 
 .choice.active{
 border-color:var(--blue);
-background:linear-gradient(135deg,#15577c,#203653);
-box-shadow:0 0 12px rgba(57,200,245,.13)
+background:linear-gradient(135deg,#651d25,#302024);
+box-shadow:0 0 12px rgba(255,48,59,.15)
 }
 
 .choice b{
@@ -242,11 +188,11 @@ align-items:center;
 gap:6px;
 margin-top:9px;
 padding-top:8px;
-border-top:1px solid rgba(89,193,239,.18);
+border-top:1px solid rgba(255,48,59,.18);
 font-size:8px;
 font-weight:700;
 letter-spacing:.65px;
-color:#a7dff5;
+color:#ffc0c3;
 white-space:nowrap
 }
 
@@ -263,14 +209,18 @@ font-size:8px;
 padding-left:2px
 }
 
-.choice.active .watch-hint{color:#e0f8ff}
-.choice.active .watch-icon{background:var(--blue);color:#10243b}
+.choice.active .watch-hint{color:#fff0f0}
+
+.choice.active .watch-icon{
+background:var(--blue);
+color:#fff
+}
 
 .final{
 margin-top:10px;
 padding:11px 13px;
 border-radius:7px;
-background:#1d3e59;
+background:#382025;
 display:flex;
 justify-content:space-between;
 align-items:center
@@ -278,7 +228,7 @@ align-items:center
 
 .final span{
 font-size:10px;
-color:#b8d7e9;
+color:#e8bfc2;
 font-weight:700;
 letter-spacing:1px
 }
@@ -292,16 +242,12 @@ align-items:center;
 margin-bottom:13px
 }
 
-.charttitle p{
-font-size:10px;
-color:var(--muted);
-margin-top:3px
-}
+.charttitle p{font-size:10px;color:var(--muted);margin-top:3px}
 
 .tablewrap{
 width:100%;
 overflow:hidden;
-border:1px solid #4b83a2;
+border:1px solid #74333a;
 border-radius:6px
 }
 
@@ -309,36 +255,32 @@ border-radius:6px
 width:100%;
 table-layout:fixed;
 border-collapse:collapse;
-background:#1b2d47
+background:#1b191b
 }
 
 .chart th{
 height:36px;
-background:#176c9d;
+background:#8e202a;
 color:#fff;
 font-size:clamp(8px,2vw,11px);
-border:1px solid #48b8e9;
+border:1px solid #bd424b;
 padding:3px 1px
 }
 
-/* Date column smaller, seven day columns get more space */
-.chart th:first-child,
-.chart td:first-child{
-width:52px
-}
+.chart th:first-child{width:76px}
 
 .chart td{
 height:70px;
 padding:2px 1px;
 text-align:center;
-border:1px solid #456b8a;
-background:#1c304b
+border:1px solid #553238;
+background:#211b1e
 }
 
 .chart td:first-child{
-background:#263f5e;
-color:#e5f5ff;
-font-size:8px;
+background:#332126;
+color:#f5e5e6;
+font-size:clamp(7px,1.8vw,9px);
 font-weight:700;
 line-height:1.55
 }
@@ -346,7 +288,7 @@ line-height:1.55
 .rb{
 height:60px;
 display:grid;
-grid-template-columns:7px minmax(0,1fr) 7px;
+grid-template-columns:7px 1fr 7px;
 align-items:center
 }
 
@@ -356,7 +298,7 @@ display:flex;
 flex-direction:column;
 justify-content:space-around;
 font-size:clamp(6px,1.5vw,9px);
-color:#b8d9ed;
+color:#d0b8bb;
 line-height:1
 }
 
@@ -375,94 +317,25 @@ color:var(--muted);
 font-size:10px
 }
 
-@media(max-width:620px){
- header{gap:7px}
- .logo{font-size:20px;letter-spacing:1px}
- .main-nav{gap:2px;padding:3px;border-radius:13px}
- .main-nav a{min-width:0;padding:8px 9px;font-size:9px}
- .lang-btn{padding:6px 9px;font-size:9px}
-}
-
 @media(max-width:420px){
-
 .container{width:calc(100% - 16px)}
 header{height:60px}
-.logo{font-size:18px}
-
-.main-nav a{padding:7px 7px;font-size:8px}
-.lang-btn{padding:6px 7px;font-size:8px}
-
-.lang-btn{
-padding:6px 13px;
-font-size:10px
-}
-
-.section{
-padding:12px;
-margin-top:12px
-}
-
+.logo{font-size:22px}
+.status{font-size:8px}
+.section{padding:12px;margin-top:12px}
 .heading{font-size:17px}
-
-.lucky{
-padding:8px;
-gap:5px
-}
-
+.lucky{padding:8px;gap:5px}
 .lucky small{font-size:8px}
 .nums{gap:4px}
-
-.num{
-width:30px;
-height:30px;
-font-size:16px
-}
-
+.num{width:30px;height:30px;font-size:16px}
 .choices{gap:7px}
-
 .choice{padding:10px 8px}
 .choice strong{font-size:16px}
-
-.watch-hint{
-font-size:7px;
-gap:4px;
-letter-spacing:.3px
-}
-
-.watch-icon{
-width:17px;
-height:17px;
-font-size:7px
-}
-
-/* Mobile chart width adjustment */
-.chart th:first-child,
-.chart td:first-child{
-width:42px
-}
-
-.chart th{
-font-size:8px;
-padding:2px 0
-}
-
-.chart td{
-height:64px;
-padding:1px 0
-}
-
-.chart td:first-child{
-font-size:7px;
-line-height:1.5
-}
-
-.rb{
-height:56px;
-grid-template-columns:5px minmax(0,1fr) 5px
-}
-
-.side{font-size:6px}
-.main{font-size:clamp(9px,2.8vw,13px)}
+.watch-hint{font-size:7px;gap:4px;letter-spacing:.3px}
+.watch-icon{width:17px;height:17px;font-size:7px}
+.chart th:first-child{width:65px}
+.chart td{height:64px}
+.rb{height:56px;grid-template-columns:6px 1fr 6px}
 }
 </style>
 </head>
@@ -472,18 +345,12 @@ grid-template-columns:5px minmax(0,1fr) 5px
 
 <header>
 <div class="logo">TAQ<span>DEER</span></div>
-
-<nav class="main-nav" aria-label="Main navigation">
-<a href="index.html" class="active" data-i18n="navHome">HOME</a>
-<a href="single-number.html" data-i18n="navSingle">SINGLE NUMBER</a>
-</nav>
-
-<button class="lang-btn" id="languageBtn" onclick="toggleLanguage()">हिंदी</button>
+<div class="status"><i class="dot"></i>PREMIUM EXPERIENCE</div>
 </header>
 
 <section class="section">
 <div class="lucky">
-<small data-i18n="lucky">Today's Lucky Ank</small>
+<small>Today's Lucky Ank</small>
 <div class="nums">
 <div class="num">2</div>
 <div class="num">5</div>
@@ -495,46 +362,46 @@ grid-template-columns:5px minmax(0,1fr) 5px
 
 <section class="section">
 <div class="head">
-<h2 class="heading" data-i18n="live">Live Screen</h2>
-<span class="tag" data-i18n="liveTag">LIVE</span>
+<h2 class="heading">Live Screen</h2>
+<span class="tag">LIVE</span>
 </div>
 
 <div class="screen">
 <video id="player" controls playsinline></video>
 <div class="placeholder" id="placeholder">
 <div class="play">▶</div>
-<b data-i18n="videoScreen">VIDEO SCREEN</b>
-<p id="placeholderText">Select OPEN or CLOSE to view its video</p>
+<b>VIDEO SCREEN</b>
+<p>Select OPEN or CLOSE to view its video</p>
 </div>
 </div>
 
 <div class="results">
-<div class="result-title" data-i18n="todayResult">TODAY'S RESULT</div>
+<div class="result-title">TODAY'S RESULT</div>
 
 <div class="choices">
 
 <button class="choice active" id="openCard" onclick="choose('open')">
-<b data-i18n="open">OPEN</b>
+<b>OPEN</b>
 <strong id="openResult">--- -- -</strong>
 <span class="watch-hint">
 <span class="watch-icon">▶</span>
-<span data-i18n="watchOpen">TAP TO WATCH OPEN VIDEO</span>
+TAP TO WATCH OPEN VIDEO
 </span>
 </button>
 
 <button class="choice" id="closeCard" onclick="choose('close')">
-<b data-i18n="close">CLOSE</b>
+<b>CLOSE</b>
 <strong id="closeResult">- -- ---</strong>
 <span class="watch-hint">
 <span class="watch-icon">▶</span>
-<span data-i18n="watchClose">TAP TO WATCH CLOSE VIDEO</span>
+TAP TO WATCH CLOSE VIDEO
 </span>
 </button>
 
 </div>
 
 <div class="final">
-<span data-i18n="final">FINAL RESULT</span>
+<span>FINAL RESULT</span>
 <strong id="finalResult">--- -- ---</strong>
 </div>
 </div>
@@ -543,24 +410,23 @@ grid-template-columns:5px minmax(0,1fr) 5px
 <section class="section">
 <div class="charttitle">
 <div>
-<h2 class="heading" data-i18n="weekly">Weekly Chart</h2>
-<p data-i18n="weeklySub">Weekly results and records</p>
+<h2 class="heading">Weekly Chart</h2>
+<p>Weekly results and records</p>
 </div>
-<span class="tag" data-i18n="chartTag">CHART</span>
+<span class="tag">CHART</span>
 </div>
 
 <div class="tablewrap">
 <table class="chart">
 <thead>
 <tr>
-<th data-i18n="date">Date</th>
-<th data-day="0">Mon</th>
-<th data-day="1">Tue</th>
-<th data-day="2">Wed</th>
-<th data-day="3">Thu</th>
-<th data-day="4">Fri</th>
-<th data-day="5">Sat</th>
-<th data-day="6">Sun</th>
+<th>Date</th>
+<th>Mon</th>
+<th>Tue</th>
+<th>Wed</th>
+<th>Thu</th>
+<th>Fri</th>
+<th>Sat</th>
 </tr>
 </thead>
 <tbody id="chartBody"></tbody>
@@ -568,12 +434,11 @@ grid-template-columns:5px minmax(0,1fr) 5px
 </div>
 </section>
 
-<footer class="footer" data-i18n="footer">TAQDEER ✦ PREMIUM EXPERIENCE</footer>
+<footer class="footer">TAQDEER ✦ PREMIUM EXPERIENCE</footer>
 
 </div>
 
 <script>
-
 const TAQDEER_DATA={
 openVideo:"",
 closeVideo:"",
@@ -582,156 +447,48 @@ closeResult:"- -- ---",
 finalResult:"--- -- ---"
 };
 
-const translations={
-
-en:{
-navHome:"HOME",
-navSingle:"SINGLE NUMBER",
-lucky:"Today's Lucky Ank",
-live:"Live Screen",
-liveTag:"LIVE",
-videoScreen:"VIDEO SCREEN",
-selectVideo:"Select OPEN or CLOSE to view its video",
-todayResult:"TODAY'S RESULT",
-open:"OPEN",
-close:"CLOSE",
-watchOpen:"TAP TO WATCH OPEN VIDEO",
-watchClose:"TAP TO WATCH CLOSE VIDEO",
-final:"FINAL RESULT",
-weekly:"Weekly Chart",
-weeklySub:"Weekly results and records",
-chartTag:"CHART",
-date:"Date",
-footer:"TAQDEER ✦ PREMIUM EXPERIENCE",
-days:["Mon","Tue","Wed","Thu","Fri","Sat","Sun"],
-openVideo:"OPEN video will appear here",
-closeVideo:"CLOSE video will appear here"
-},
-
-hi:{
-navHome:"होम",
-navSingle:"सिंगल नंबर",
-lucky:"आज का लकी अंक",
-live:"लाइव स्क्रीन",
-liveTag:"लाइव",
-videoScreen:"वीडियो स्क्रीन",
-selectVideo:"वीडियो देखने के लिए ओपन या क्लोज चुनें",
-todayResult:"आज का रिजल्ट",
-open:"ओपन",
-close:"क्लोज",
-watchOpen:"ओपन वीडियो देखने के लिए टैप करें",
-watchClose:"क्लोज वीडियो देखने के लिए टैप करें",
-final:"फाइनल रिजल्ट",
-weekly:"साप्ताहिक चार्ट",
-weeklySub:"साप्ताहिक रिजल्ट और रिकॉर्ड",
-chartTag:"चार्ट",
-date:"तारीख",
-footer:"TAQDEER ✦ प्रीमियम अनुभव",
-days:["सोम","मंगल","बुध","गुरु","शुक्र","शनि","रवि"],
-openVideo:"ओपन वीडियो यहां दिखाई देगा",
-closeVideo:"क्लोज वीडियो यहां दिखाई देगा"
-}
-};
-
-let currentLanguage="en";
-
-function setLanguage(language){
-
-currentLanguage=language;
-document.documentElement.lang=language;
-
-document.querySelectorAll("[data-i18n]").forEach(element=>{
-const key=element.dataset.i18n;
-element.textContent=translations[language][key];
-});
-
-document.querySelectorAll("[data-day]").forEach(element=>{
-element.textContent=translations[language].days[element.dataset.day];
-});
-
-// Show the OTHER language on the single button
-document.getElementById("languageBtn").textContent=
-language==="en"?"हिंदी":"ENGLISH";
-
-try{
-localStorage.setItem("taqdeerLanguage",language);
-}catch(e){}
-
-updatePlaceholder();
-}
-
-function toggleLanguage(){
-setLanguage(currentLanguage==="en"?"hi":"en");
-}
-
-try{
-const savedLanguage=localStorage.getItem("taqdeerLanguage");
-if(savedLanguage==="hi"){
-setLanguage("hi");
-}
-}catch(e){}
-
-const player=document.getElementById("player");
-const placeholder=document.getElementById("placeholder");
-
-let selectedVideo="open";
-
-function updatePlaceholder(){
-
-const key=selectedVideo==="open"?"openVideo":"closeVideo";
-
-document.getElementById("placeholderText").textContent=
-translations[currentLanguage][key];
-}
+const player=document.getElementById('player');
+const placeholder=document.getElementById('placeholder');
 
 function choose(which){
 
-selectedVideo=which;
+document.getElementById('openCard').classList.toggle('active',which==='open');
+document.getElementById('closeCard').classList.toggle('active',which==='close');
 
-document.getElementById("openCard").classList.toggle("active",which==="open");
-document.getElementById("closeCard").classList.toggle("active",which==="close");
-
-const src=which==="open"?TAQDEER_DATA.openVideo:TAQDEER_DATA.closeVideo;
+const src=which==='open'?TAQDEER_DATA.openVideo:TAQDEER_DATA.closeVideo;
 
 player.pause();
 
 if(src){
-
-if(player.getAttribute("src")!==src){
+if(player.getAttribute('src')!==src){
 player.src=src;
 player.load();
 }
-
-player.style.display="block";
-placeholder.style.display="none";
-
-}else{
-
-player.removeAttribute("src");
+player.style.display='block';
+placeholder.style.display='none';
+}
+else{
+player.removeAttribute('src');
 player.load();
-player.style.display="none";
-placeholder.style.display="flex";
-
-updatePlaceholder();
+player.style.display='none';
+placeholder.style.display='flex';
+placeholder.querySelector('p').textContent=which.toUpperCase()+' video will appear here';
 }
 }
 
-document.getElementById("openResult").textContent=TAQDEER_DATA.openResult;
-document.getElementById("closeResult").textContent=TAQDEER_DATA.closeResult;
-document.getElementById("finalResult").textContent=TAQDEER_DATA.finalResult;
+document.getElementById('openResult').textContent=TAQDEER_DATA.openResult;
+document.getElementById('closeResult').textContent=TAQDEER_DATA.closeResult;
+document.getElementById('finalResult').textContent=TAQDEER_DATA.finalResult;
 
-choose("open");
+choose('open');
 
-function dateText(date){
-return String(date.getDate()).padStart(2,"0")+
-"/"+
-String(date.getMonth()+1).padStart(2,"0");
+function dateText(d){
+return String(d.getDate()).padStart(2,'0')+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+d.getFullYear();
 }
 
-const body=document.getElementById("chartBody");
+const body=document.getElementById('chartBody');
 const today=new Date();
 const monday=new Date(today);
-
 monday.setDate(today.getDate()-(today.getDay()+6)%7);
 
 for(let w=11;w>=0;w--){
@@ -740,40 +497,39 @@ let start=new Date(monday);
 start.setDate(monday.getDate()-w*7);
 
 let end=new Date(start);
-end.setDate(start.getDate()+6);
+end.setDate(start.getDate()+5);
 
-let tr=document.createElement("tr");
-let date=document.createElement("td");
+let tr=document.createElement('tr');
+let date=document.createElement('td');
 
-date.innerHTML=dateText(start)+"<br>TO<br>"+dateText(end);
+date.innerHTML=dateText(start)+'<br>To<br>'+dateText(end);
 tr.appendChild(date);
 
-for(let d=0;d<7;d++){
+for(let d=0;d<6;d++){
 
-let td=document.createElement("td");
-let rb=document.createElement("div");
-rb.className="rb";
+let td=document.createElement('td');
+let rb=document.createElement('div');
+rb.className='rb';
 
-let left=document.createElement("div");
-let middle=document.createElement("div");
-let right=document.createElement("div");
+let l=document.createElement('div');
+let m=document.createElement('div');
+let r=document.createElement('div');
 
-left.className="side";
-right.className="side";
-middle.className="main";
+l.className=r.className='side';
+m.className='main';
 
-left.innerHTML="<span>—</span><span>—</span><span>—</span>";
-right.innerHTML="<span>—</span><span>—</span><span>—</span>";
-middle.textContent="—";
+l.innerHTML='<span>—</span><span>—</span><span>—</span>';
+r.innerHTML='<span>—</span><span>—</span><span>—</span>';
+m.textContent='—';
 
-rb.append(left,middle,right);
+rb.append(l,m,r);
 td.appendChild(rb);
 tr.appendChild(td);
 }
 
 body.appendChild(tr);
 }
-
 </script>
+
 </body>
 </html>
