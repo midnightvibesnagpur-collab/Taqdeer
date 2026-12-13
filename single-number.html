@@ -4,18 +4,18 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#10182b">
+<meta name="theme-color" content="#0b0b0d">
 <title>TAQDEER | SINGLE NUMBER</title>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
 <style>
 :root{
---bg:#10182b;
---panel:#1b2942;
---blue:#39c8f5;
---text:#f4f8ff;
---muted:#a7b9d1;
---line:rgba(89,193,239,.28)
+--bg:#0b0b0d;
+--panel:#19191d;
+--blue:#ff303b;
+--text:#f7f7f7;
+--muted:#aaaab2;
+--line:rgba(255,48,59,.28)
 }
 
 *{box-sizing:border-box;margin:0;padding:0}
@@ -24,7 +24,7 @@ body{
 font-family:Poppins,Arial,sans-serif;
 color:var(--text);
 min-height:100vh;
-background:radial-gradient(ellipse at 50% 0%,#203e70 0,transparent 52%),var(--bg)
+background:radial-gradient(ellipse at 50% 0%,#351216 0,transparent 52%),var(--bg)
 }
 
 button{font:inherit;cursor:pointer}
@@ -46,9 +46,9 @@ border-bottom:1px solid var(--line)
  align-items:center;
  gap:5px;
  padding:5px;
- border:1px solid rgba(89,193,239,.22);
+ border:1px solid rgba(255,48,59,.22);
  border-radius:18px;
- background:rgba(25,38,66,.88);
+ background:rgba(25,25,29,.92);
 }
 .main-nav a{
  min-width:108px;
@@ -63,19 +63,19 @@ border-bottom:1px solid var(--line)
 }
 .main-nav a.active{
  color:#fff;
- background:linear-gradient(135deg,#3155a8,#263b82);
- box-shadow:0 3px 12px rgba(57,104,245,.22);
+ background:linear-gradient(135deg,#d71927,#8f101b);
+ box-shadow:0 3px 12px rgba(255,48,59,.22);
 }
 .main-nav a:hover{
  color:#fff;
- background:#263d68;
+ background:#3a171b;
 }
 
 .lang-btn{
 padding:7px 15px;
 border:1px solid var(--line);
 border-radius:20px;
-background:#1b304c;
+background:#211417;
 color:#fff;
 font-size:11px;
 font-weight:700;
@@ -87,7 +87,7 @@ transition:.2s
 .section{
 margin-top:16px;
 padding:16px;
-background:linear-gradient(145deg,#213451,#172640);
+background:linear-gradient(145deg,#242124,#151518);
 border:1px solid var(--line);
 border-radius:12px
 }
@@ -115,7 +115,7 @@ letter-spacing:1px
 
 .lucky{
 padding:10px 12px;
-background:#14243b;
+background:#171416;
 border:1px solid var(--line);
 border-radius:8px;
 display:flex;
@@ -133,9 +133,9 @@ height:36px;
 display:grid;
 place-items:center;
 border-radius:6px;
-background:linear-gradient(145deg,#245477,#183754);
-border:1px solid #368eb9;
-color:#c4f0ff;
+background:linear-gradient(145deg,#641c24,#321317);
+border:1px solid #a52b35;
+color:#ffd9dc;
 font-size:18px;
 font-weight:800
 }
@@ -146,8 +146,8 @@ font-weight:800
 position:relative;
 width:100%;
 aspect-ratio:16/9;
-background:#080e18;
-border:1px solid #329acb;
+background:#080808;
+border:1px solid #a52b35;
 border-radius:9px;
 overflow:hidden
 }
@@ -168,7 +168,7 @@ align-items:center;
 justify-content:center;
 flex-direction:column;
 text-align:center;
-background:radial-gradient(ellipse,#1c4771,#080f1e)
+background:radial-gradient(ellipse,#45191f,#080808)
 }
 
 .play{
@@ -193,7 +193,7 @@ margin-top:5px
 .results{
 margin-top:14px;
 padding:13px;
-background:#14243b;
+background:#171416;
 border:1px solid var(--line);
 border-radius:9px
 }
@@ -231,7 +231,7 @@ min-width:0;
 padding:12px 8px;
 border:1px solid var(--line);
 border-radius:8px;
-background:#203653;
+background:#252124;
 color:var(--text);
 text-align:center;
 transition:.2s
@@ -239,8 +239,8 @@ transition:.2s
 
 .result-card.active{
 border-color:var(--blue);
-background:linear-gradient(135deg,#15577c,#203653);
-box-shadow:0 0 12px rgba(57,200,245,.16)
+background:linear-gradient(135deg,#541820,#252124);
+box-shadow:0 0 12px rgba(255,48,59,.16)
 }
 
 .result-time{
@@ -265,11 +265,11 @@ justify-content:center;
 gap:5px;
 margin-top:9px;
 padding-top:8px;
-border-top:1px solid rgba(89,193,239,.18);
+border-top:1px solid rgba(255,48,59,.18);
 font-size:8px;
 font-weight:700;
 letter-spacing:.4px;
-color:#a7dff5;
+color:#f0aeb3;
 white-space:nowrap
 }
 
@@ -288,7 +288,7 @@ padding-left:2px
 
 .result-card.active .watch-icon{
 background:var(--blue);
-color:#10243b
+color:#190b0d
 }
 
 /* WEEKLY CHART */
@@ -309,7 +309,7 @@ margin-top:3px
 .tablewrap{
 width:100%;
 overflow:hidden;
-border:1px solid #4b83a2;
+border:1px solid #713039;
 border-radius:6px
 }
 
@@ -317,15 +317,15 @@ border-radius:6px
 width:100%;
 table-layout:fixed;
 border-collapse:collapse;
-background:#1b2d47
+background:#1b191c
 }
 
 .chart th{
 height:39px;
-background:#176c9d;
+background:#8f1823;
 color:#fff;
 font-size:clamp(8px,1.5vw,11px);
-border:1px solid #48b8e9;
+border:1px solid #bd303c;
 padding:3px 1px
 }
 
@@ -335,13 +335,13 @@ padding:3px 1px
 height:57px;
 padding:2px;
 text-align:center;
-border:1px solid #456b8a;
-background:#1c304b
+border:1px solid #493035;
+background:#211a1d
 }
 
 .chart td:first-child{
-background:#263f5e;
-color:#e5f5ff;
+background:#302024;
+color:#ffe5e7;
 font-size:10px;
 font-weight:700
 }
@@ -349,7 +349,7 @@ font-weight:700
 .chart-number{
 font-size:clamp(13px,2.2vw,18px);
 font-weight:800;
-color:#eaf8ff
+color:#fff0f1
 }
 
 .footer{
@@ -688,7 +688,7 @@ document.documentElement.lang=language;
 
 document.querySelectorAll("[data-i18n]").forEach(element=>{
 const key=element.dataset.i18n;
-element.textContent=translations[language][key];
+translations[language][key] && (element.textContent=translations[language][key]);
 });
 
 document.getElementById("languageBtn").textContent=
@@ -787,16 +787,6 @@ chooseTime(0);
 // ===================================
 
 const body=document.getElementById("chartBody");
-
-const dayKeys=[
-"Monday",
-"Tuesday",
-"Wednesday",
-"Thursday",
-"Friday",
-"Saturday",
-"Sunday"
-];
 
 for(let day=0;day<7;day++){
 
