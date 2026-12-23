@@ -356,15 +356,6 @@ line-height:1.55;
 vertical-align:middle
 }
 
-.day-date{
-display:block;
-text-align:left;
-padding:2px 4px 3px;
-color:#ff6972;
-font-size:10px;
-font-weight:800
-}
-
 .rb{
 height:60px;
 display:grid;
@@ -475,11 +466,6 @@ padding:2px 1px
 .chart td:first-child{
 font-size:7px;
 line-height:1.5
-}
-
-.day-date{
-font-size:9px;
-padding:2px
 }
 
 .rb{
@@ -751,56 +737,42 @@ choose("open");
 
 const body=document.getElementById("chartBody");
 
-const year=2026;
-const month=11; // December
+// Date ranges for December 2026
+const weeks=[
+{start:1,end:6},
+{start:7,end:13},
+{start:14,end:20},
+{start:21,end:27},
+{start:28,end:31}
+];
 
-const firstDay=new Date(year,month,1);
-const totalDays=new Date(year,month+1,0).getDate();
-
-// Monday = 0, Tuesday = 1 ... Sunday = 6
-const startOffset=(firstDay.getDay()+6)%7;
-
-// First Monday of the calendar, including November if needed
-const calendarStart=new Date(year,month,1-startOffset);
-
-// Five calendar weeks for December 2026
-for(let week=0;week<5;week++){
-
-const tr=document.createElement("tr");
-
-const weekStart=new Date(calendarStart);
-weekStart.setDate(calendarStart.getDate()+week*7);
-
-const weekEnd=new Date(weekStart);
-weekEnd.setDate(weekStart.getDate()+6);
-
-const dateCell=document.createElement("td");
-
-const formatDate=(date)=>{
-return String(date.getDate()).padStart(2,"0")+
-"/"+
-String(date.getMonth()+1).padStart(2,"0");
+// December 1, 2026 is Tuesday.
+// Monday = 0, Tuesday = 1 ... Sunday = 6.
+const getWeekday=(day)=>{
+return (new Date(2026,11,day).getDay()+6)%7;
 };
 
+weeks.forEach((week,index)=>{
+
+const tr=document.createElement("tr");
+const dateCell=document.createElement("td");
+
 dateCell.innerHTML=
-formatDate(weekStart)+
-"<br>TO<br>"+
-formatDate(weekEnd);
+String(week.start).padStart(2,"0")+
+"/12<br>TO<br>"+
+String(week.end).padStart(2,"0")+
+"/12";
 
 tr.appendChild(dateCell);
 
 for(let day=0;day<7;day++){
 
-const cellDate=new Date(weekStart);
-cellDate.setDate(weekStart.getDate()+day);
-
 const td=document.createElement("td");
 
-if(cellDate.getMonth()===month){
+// Only show boxes for dates belonging to this week's range.
+const actualDay=week.start+day-getWeekday(week.start);
 
-const dateLabel=document.createElement("span");
-dateLabel.className="day-date";
-dateLabel.textContent=cellDate.getDate();
+if(actualDay>=week.start && actualDay<=week.end){
 
 const rb=document.createElement("div");
 rb.className="rb";
@@ -818,7 +790,7 @@ right.innerHTML="<span>—</span><span>—</span><span>—</span>";
 middle.textContent="—";
 
 rb.append(left,middle,right);
-td.append(dateLabel,rb);
+td.appendChild(rb);
 
 }else{
 td.className="empty-day";
@@ -828,7 +800,8 @@ tr.appendChild(td);
 }
 
 body.appendChild(tr);
-}
+
+});
 
 </script>
 </body>
