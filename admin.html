@@ -47,6 +47,25 @@ button:disabled{opacity:.5;cursor:not-allowed}
 #logout{background:#393236;margin-top:20px}
 .small{font-size:12px;color:#999}
 .upload-status{font-size:13px;color:#ff737b;margin-top:10px;line-height:1.5}
+
+.tabs{
+  display:flex;gap:10px;margin:20px 0;
+}
+.tabs button{
+  flex:1;background:#30272a;border:1px solid #553238;
+}
+.tabs button.active{
+  background:#c92531;border-color:#ff555f;
+}
+.page-section{display:none}
+.page-section.active{display:block}
+.slot-box{
+  padding:13px;margin-top:13px;
+  background:#21191c;border:1px solid #553238;border-radius:8px;
+}
+.slot-box h4{margin:0 0 8px;color:#fff;font-size:14px}
+.slot-box input{margin-top:7px}
+.slot-status{font-size:12px;color:#ff737b;margin-top:8px;line-height:1.5}
 </style>
 </head>
 
@@ -73,54 +92,88 @@ button:disabled{opacity:.5;cursor:not-allowed}
   <p class="subtitle">ADMIN CONTROL PANEL</p>
 
   <div class="section">
-    <h3>Daily Result Date</h3>
+    <h3>Result Date</h3>
     <input type="date" id="resultDate">
-    <p>Jis date ka result update karna hai, woh select karo.</p>
+    <p>Select the date for which you want to update results and videos.</p>
   </div>
 
-  <div class="section">
-    <h3>1. OPEN RESULT</h3>
-    <input id="openDigits" type="text" inputmode="numeric"
-      maxlength="3" placeholder="Enter 3 digits (Example: 468)">
-
-    <div class="result" id="openPreview">OPEN: --- - -</div>
-
-    <button id="saveOpen">SAVE OPEN RESULT</button>
-    <div class="status" id="openStatus"></div>
+  <!-- PAGE TABS -->
+  <div class="tabs">
+    <button type="button" id="homeTab" class="active">HOME</button>
+    <button type="button" id="singleTab">SINGLE NUMBER</button>
   </div>
 
-  <div class="section">
-    <h3>2. CLOSE RESULT</h3>
-    <input id="closeDigits" type="text" inputmode="numeric"
-      maxlength="3" placeholder="Enter 3 digits (Example: 156)">
+  <!-- ================= HOME ================= -->
+  <div id="homePage" class="page-section active">
 
-    <div class="result" id="closePreview">CLOSE: - - ---</div>
+    <div class="section">
+      <h3>1. OPEN RESULT</h3>
+      <input id="openDigits" type="text" inputmode="numeric"
+        maxlength="3" placeholder="Enter 3 digits (Example: 468)">
 
-    <button id="saveClose">SAVE CLOSE & FINAL RESULT</button>
-    <div class="status" id="closeStatus"></div>
+      <div class="result" id="openPreview">OPEN: --- - -</div>
+
+      <button id="saveOpen">SAVE OPEN RESULT</button>
+      <div class="status" id="openStatus"></div>
+    </div>
+
+    <div class="section">
+      <h3>2. CLOSE RESULT</h3>
+      <input id="closeDigits" type="text" inputmode="numeric"
+        maxlength="3" placeholder="Enter 3 digits (Example: 156)">
+
+      <div class="result" id="closePreview">CLOSE: - - ---</div>
+
+      <button id="saveClose">SAVE CLOSE & FINAL RESULT</button>
+      <div class="status" id="closeStatus"></div>
+    </div>
+
+    <div class="section">
+      <h3>3. FINAL RESULT</h3>
+      <div class="result" id="finalPreview">--- - -- - ---</div>
+      <p>OPEN aur CLOSE dono save hone ke baad final result automatically calculate hoga.</p>
+    </div>
+
+    <div class="section">
+      <h3>4. OPEN VIDEO UPLOAD</h3>
+      <input type="file" id="openFile" accept="video/*">
+      <button id="uploadOpen">UPLOAD OPEN VIDEO</button>
+      <div class="upload-status" id="openVideoStatus"></div>
+    </div>
+
+    <div class="section">
+      <h3>5. CLOSE VIDEO UPLOAD</h3>
+      <input type="file" id="closeFile" accept="video/*">
+      <button id="uploadClose">UPLOAD CLOSE VIDEO</button>
+      <div class="upload-status" id="closeVideoStatus"></div>
+    </div>
+
   </div>
 
-  <div class="section">
-    <h3>3. FINAL RESULT</h3>
-    <div class="result" id="finalPreview">--- - -- - ---</div>
-    <p>OPEN aur CLOSE dono save hone ke baad final result automatically calculate hoga.</p>
-  </div>
+  <!-- ================= SINGLE NUMBER ================= -->
+  <div id="singlePage" class="page-section">
 
-  <div class="section">
-    <h3>4. OPEN VIDEO UPLOAD</h3>
-    <input type="file" id="openFile" accept="video/*">
-    <button id="uploadOpen">UPLOAD OPEN VIDEO</button>
-    <div class="upload-status" id="openVideoStatus"></div>
-  </div>
+    <div class="section">
+      <h3>SINGLE NUMBER RESULTS</h3>
+      <p>Har time slot ka result ek digit (0–9) hona chahiye.</p>
 
-  <div class="section">
-    <h3>5. CLOSE VIDEO UPLOAD</h3>
-    <input type="file" id="closeFile" accept="video/*">
-    <button id="uploadClose">UPLOAD CLOSE VIDEO</button>
-    <div class="upload-status" id="closeVideoStatus"></div>
+      <div id="singleResultInputs"></div>
+
+      <button id="saveSingleResults">SAVE SINGLE NUMBER RESULTS</button>
+      <div class="status" id="singleResultStatus"></div>
+    </div>
+
+    <div class="section">
+      <h3>SINGLE NUMBER VIDEO UPLOADS</h3>
+      <p>Har time slot ki video alag upload hogi.</p>
+
+      <div id="singleVideoInputs"></div>
+    </div>
+
   </div>
 
   <button id="logout">LOGOUT</button>
+
   <div class="small" style="text-align:center;margin-top:12px">
     TAQDEER ADMIN PANEL
   </div>
@@ -151,6 +204,16 @@ const WORKER_URL = "https://taqdeer-mux-api.midnightvibesnagpur.workers.dev";
 
 const $ = id => document.getElementById(id);
 
+const SINGLE_TIMES = [
+  "1:00 PM",
+  "2:00 PM",
+  "3:00 PM",
+  "4:00 PM",
+  "5:00 PM",
+  "6:00 PM"
+];
+
+/* DATE */
 function localDate() {
   const d = new Date();
   const offset = d.getTimezoneOffset();
@@ -160,12 +223,85 @@ function localDate() {
 
 $("resultDate").value = localDate();
 
+/* SEPARATE FIRESTORE COLLECTIONS */
 function dateDoc() {
   const date = $("resultDate").value;
   if (!date) throw new Error("Please select a date.");
+
   return db.collection("dailyResults").doc(date);
 }
 
+function singleNumberDateDoc() {
+  const date = $("resultDate").value;
+  if (!date) throw new Error("Please select a date.");
+
+  return db.collection("singleNumberDailyResults").doc(date);
+}
+
+/* TABS */
+function showPage(page) {
+  const isHome = page === "home";
+
+  $("homePage").classList.toggle("active", isHome);
+  $("singlePage").classList.toggle("active", !isHome);
+
+  $("homeTab").classList.toggle("active", isHome);
+  $("singleTab").classList.toggle("active", !isHome);
+}
+
+$("homeTab").addEventListener("click", () => showPage("home"));
+$("singleTab").addEventListener("click", () => showPage("single"));
+
+/* CREATE SINGLE NUMBER INPUTS */
+function createSingleNumberInputs() {
+  $("singleResultInputs").innerHTML = "";
+  $("singleVideoInputs").innerHTML = "";
+
+  SINGLE_TIMES.forEach((time, index) => {
+    const number = index + 1;
+
+    $("singleResultInputs").insertAdjacentHTML("beforeend", `
+      <div class="slot-box">
+        <h4>${time} RESULT</h4>
+        <input
+          id="singleResult${number}"
+          type="text"
+          inputmode="numeric"
+          maxlength="1"
+          placeholder="Enter one digit (0-9)"
+        >
+      </div>
+    `);
+
+    $("singleVideoInputs").insertAdjacentHTML("beforeend", `
+      <div class="slot-box">
+        <h4>${time} VIDEO</h4>
+        <input
+          id="singleFile${number}"
+          type="file"
+          accept="video/*"
+        >
+        <button
+          type="button"
+          id="singleUpload${number}"
+        >UPLOAD ${time} VIDEO</button>
+        <div class="slot-status" id="singleVideoStatus${number}"></div>
+      </div>
+    `);
+  });
+
+  SINGLE_TIMES.forEach((time, index) => {
+    const number = index + 1;
+
+    $(`singleUpload${number}`).addEventListener("click", () => {
+      uploadSingleVideo(number);
+    });
+  });
+}
+
+createSingleNumberInputs();
+
+/* HOME RESULT CALCULATION */
 function validDigits(value) {
   return /^[0-9]{3}$/.test(value);
 }
@@ -200,28 +336,54 @@ function updatePreview() {
 $("openDigits").addEventListener("input", updatePreview);
 $("closeDigits").addEventListener("input", updatePreview);
 
+/* LOAD BOTH PAGES FOR SELECTED DATE */
 async function loadSelectedDate() {
   $("openStatus").textContent = "";
   $("closeStatus").textContent = "";
   $("openVideoStatus").textContent = "";
   $("closeVideoStatus").textContent = "";
+  $("singleResultStatus").textContent = "";
 
   try {
-    const snap = await dateDoc().get();
-    const data = snap.exists ? snap.data() : {};
+    /* HOME DATA */
+    const homeSnap = await dateDoc().get();
+    const homeData = homeSnap.exists ? homeSnap.data() : {};
 
-    $("openDigits").value = data.openDigits || "";
-    $("closeDigits").value = data.closeDigits || "";
+    $("openDigits").value = homeData.openDigits || "";
+    $("closeDigits").value = homeData.closeDigits || "";
 
     updatePreview();
 
+    /* SINGLE NUMBER DATA */
+    const singleSnap = await singleNumberDateDoc().get();
+    const singleData = singleSnap.exists ? singleSnap.data() : {};
+
+    const results = Array.isArray(singleData.results)
+      ? singleData.results
+      : [];
+
+    const videos = Array.isArray(singleData.videos)
+      ? singleData.videos
+      : [];
+
+    SINGLE_TIMES.forEach((time, index) => {
+      const number = index + 1;
+
+      $(`singleResult${number}`).value = results[index] ?? "";
+
+      $(`singleVideoStatus${number}`).textContent =
+        videos[index] ? "Video already saved for this date." : "No video uploaded for this date.";
+    });
+
   } catch (error) {
     $("openStatus").textContent = error.message;
+    $("singleResultStatus").textContent = error.message;
   }
 }
 
 $("resultDate").addEventListener("change", loadSelectedDate);
 
+/* SAVE HOME OPEN */
 async function saveOpenResult() {
   const digits = $("openDigits").value.trim();
 
@@ -251,6 +413,7 @@ async function saveOpenResult() {
   $("saveOpen").disabled = false;
 }
 
+/* SAVE HOME CLOSE */
 async function saveCloseResult() {
   const open = $("openDigits").value.trim();
   const close = $("closeDigits").value.trim();
@@ -299,6 +462,58 @@ async function saveCloseResult() {
 $("saveOpen").addEventListener("click", saveOpenResult);
 $("saveClose").addEventListener("click", saveCloseResult);
 
+/* SAVE SINGLE NUMBER RESULTS */
+async function saveSingleResults() {
+  $("saveSingleResults").disabled = true;
+  $("singleResultStatus").textContent = "Saving results...";
+
+  try {
+    const snap = await singleNumberDateDoc().get();
+    const existing = snap.exists ? snap.data() : {};
+
+    const results = Array.isArray(existing.results)
+      ? [...existing.results]
+      : ["", "", "", "", "", ""];
+
+    while (results.length < 6) results.push("");
+
+    let hasValue = false;
+
+    SINGLE_TIMES.forEach((time, index) => {
+      const value = $(`singleResult${index + 1}`).value.trim();
+
+      if (value !== "") {
+        if (!/^[0-9]$/.test(value)) {
+          throw new Error(`${time}: Enter only one digit from 0 to 9.`);
+        }
+
+        results[index] = value;
+        hasValue = true;
+      }
+    });
+
+    if (!hasValue) {
+      throw new Error("Enter at least one result before saving.");
+    }
+
+    await singleNumberDateDoc().set({
+      results: results,
+      updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+    }, { merge: true });
+
+    $("singleResultStatus").textContent =
+      "Single Number results saved successfully!";
+
+  } catch (error) {
+    $("singleResultStatus").textContent = error.message;
+  }
+
+  $("saveSingleResults").disabled = false;
+}
+
+$("saveSingleResults").addEventListener("click", saveSingleResults);
+
+/* AUTH TOKEN FOR MUX WORKER */
 async function getWorkerAuth() {
   const user = auth.currentUser;
 
@@ -309,24 +524,14 @@ async function getWorkerAuth() {
   return await user.getIdToken();
 }
 
-/* MUX DIRECT PUT UPLOAD */
-async function uploadVideo(type) {
-  const isOpen = type === "open";
-
-  const fileInput = isOpen ? $("openFile") : $("closeFile");
-  const status = isOpen ? $("openVideoStatus") : $("closeVideoStatus");
-  const button = isOpen ? $("uploadOpen") : $("uploadClose");
-
-  const file = fileInput.files[0];
-
+/* COMMON MUX UPLOAD FUNCTION */
+async function uploadToMux(file, status, button) {
   if (!file) {
-    status.textContent = "Please select a video first.";
-    return;
+    throw new Error("Please select a video first.");
   }
 
   if (!file.type.startsWith("video/")) {
-    status.textContent = "Please select a valid video file.";
-    return;
+    throw new Error("Please select a valid video file.");
   }
 
   button.disabled = true;
@@ -336,7 +541,7 @@ async function uploadVideo(type) {
 
     const token = await getWorkerAuth();
 
-    // STEP 1: Create a fresh Mux upload URL
+    /* STEP 1: CREATE MUX UPLOAD */
     const createResponse = await fetch(`${WORKER_URL}/create-upload`, {
       method: "POST",
       headers: {
@@ -349,16 +554,14 @@ async function uploadVideo(type) {
     const createData = await createResponse.json();
 
     if (!createResponse.ok) {
-      throw new Error(
-        createData.error || "Could not create Mux upload."
-      );
+      throw new Error(createData.error || "Could not create Mux upload.");
     }
 
     if (!createData.uploadUrl || !createData.uploadId) {
       throw new Error("Mux did not return a valid upload URL.");
     }
 
-    // STEP 2: Upload file directly to Mux using PUT
+    /* STEP 2: UPLOAD FILE */
     status.textContent = "Uploading video to Mux...";
 
     const uploadResponse = await fetch(createData.uploadUrl, {
@@ -370,12 +573,10 @@ async function uploadVideo(type) {
     });
 
     if (!uploadResponse.ok) {
-      throw new Error(
-        "Mux upload failed. HTTP status: " + uploadResponse.status
-      );
+      throw new Error("Mux upload failed. HTTP status: " + uploadResponse.status);
     }
 
-    // STEP 3: Check Mux processing status
+    /* STEP 3: WAIT FOR MUX PROCESSING */
     status.textContent = "Upload complete! Mux is processing video...";
 
     let videoData = null;
@@ -396,9 +597,7 @@ async function uploadVideo(type) {
       const checkData = await checkResponse.json();
 
       if (!checkResponse.ok) {
-        throw new Error(
-          checkData.error || "Video status check failed."
-        );
+        throw new Error(checkData.error || "Video status check failed.");
       }
 
       if (checkData.status === "ready") {
@@ -415,41 +614,103 @@ async function uploadVideo(type) {
       }
 
       status.textContent =
-        "Mux processing video... Status: " +
-        (checkData.status || "Preparing");
+        "Mux processing video... Status: " + (checkData.status || "Preparing");
     }
 
     if (!videoData) {
-      throw new Error(
-        "Video is still processing. Please try checking again later."
-      );
+      throw new Error("Video is still processing. Please try again later.");
     }
 
-    // STEP 4: Save Playback ID and URL in Firestore
-    const fields = {};
+    return videoData;
 
+  } finally {
+    button.disabled = false;
+  }
+}
+
+/* HOME VIDEO UPLOAD */
+async function uploadHomeVideo(type) {
+  const isOpen = type === "open";
+
+  const fileInput = isOpen ? $("openFile") : $("closeFile");
+  const status = isOpen ? $("openVideoStatus") : $("closeVideoStatus");
+  const button = isOpen ? $("uploadOpen") : $("uploadClose");
+
+  try {
+    const videoData = await uploadToMux(fileInput.files[0], status, button);
+
+    const fields = {};
     fields[`${type}PlaybackId`] = videoData.playbackId;
     fields[`${type}Video`] = videoData.playbackUrl;
     fields[`${type}AssetId`] = videoData.assetId;
 
     await dateDoc().set(fields, { merge: true });
 
+    status.textContent = "Video ready! Saved in HOME results.";
+    fileInput.value = "";
+
+  } catch (error) {
+    console.error("HOME Mux upload error:", error);
+    status.textContent = "Error: " + error.message;
+  }
+}
+
+$("uploadOpen").addEventListener("click", () => uploadHomeVideo("open"));
+$("uploadClose").addEventListener("click", () => uploadHomeVideo("close"));
+
+/* SINGLE NUMBER VIDEO UPLOAD */
+async function uploadSingleVideo(slotNumber) {
+  const fileInput = $(`singleFile${slotNumber}`);
+  const status = $(`singleVideoStatus${slotNumber}`);
+  const button = $(`singleUpload${slotNumber}`);
+
+  try {
+    const videoData = await uploadToMux(fileInput.files[0], status, button);
+
+    const snap = await singleNumberDateDoc().get();
+    const existing = snap.exists ? snap.data() : {};
+
+    const videos = Array.isArray(existing.videos)
+      ? [...existing.videos]
+      : ["", "", "", "", "", ""];
+
+    const playbackIds = Array.isArray(existing.playbackIds)
+      ? [...existing.playbackIds]
+      : ["", "", "", "", "", ""];
+
+    const assetIds = Array.isArray(existing.assetIds)
+      ? [...existing.assetIds]
+      : ["", "", "", "", "", ""];
+
+    while (videos.length < 6) videos.push("");
+    while (playbackIds.length < 6) playbackIds.push("");
+    while (assetIds.length < 6) assetIds.push("");
+
+    const index = slotNumber - 1;
+
+    videos[index] = videoData.playbackUrl;
+    playbackIds[index] = videoData.playbackId;
+    assetIds[index] = videoData.assetId;
+
+    await singleNumberDateDoc().set({
+      videos: videos,
+      playbackIds: playbackIds,
+      assetIds: assetIds,
+      updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+    }, { merge: true });
+
     status.textContent =
-      "Video ready! Playback ID automatically saved in Firestore.";
+      "Video ready! " + SINGLE_TIMES[index] + " video saved.";
 
     fileInput.value = "";
 
   } catch (error) {
-    console.error("Mux upload error:", error);
+    console.error("Single Number Mux upload error:", error);
     status.textContent = "Error: " + error.message;
   }
-
-  button.disabled = false;
 }
 
-$("uploadOpen").addEventListener("click", () => uploadVideo("open"));
-$("uploadClose").addEventListener("click", () => uploadVideo("close"));
-
+/* LOGIN */
 $("loginForm").addEventListener("submit", async event => {
   event.preventDefault();
 
@@ -473,6 +734,7 @@ $("loginForm").addEventListener("submit", async event => {
   }
 });
 
+/* AUTH STATE */
 auth.onAuthStateChanged(async user => {
   if (user && user.uid === ADMIN_UID) {
     $("loginPanel").style.display = "none";
@@ -491,7 +753,7 @@ auth.onAuthStateChanged(async user => {
 });
 
 $("logout").addEventListener("click", () => auth.signOut());
-</script>
 
+</script>
 </body>
 </html>
