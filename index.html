@@ -759,12 +759,46 @@ updatePlaceholder();
 }
 }
 
-document.getElementById("openResult").textContent=TAQDEER_DATA.openResult;
-document.getElementById("closeResult").textContent=TAQDEER_DATA.closeResult;
-document.getElementById("finalResult").textContent=TAQDEER_DATA.finalResult;
+async function loadDailyResults(){
 
-choose("open");
+  const today = new Date();
+  const dateId =
+    today.getFullYear() + "-" +
+    String(today.getMonth()+1).padStart(2,"0") + "-" +
+    String(today.getDate()).padStart(2,"0");
 
+  try {
+
+    const doc = await db.collection("dailyResults").doc(dateId).get();
+
+    if(doc.exists){
+
+      const data = doc.data();
+
+      TAQDEER_DATA.openResult = data.openResult || "--- -- -";
+      TAQDEER_DATA.closeResult = data.closeResult || "- -- ---";
+      TAQDEER_DATA.finalResult = data.finalResult || "--- -- ---";
+
+      TAQDEER_DATA.openVideo = data.openVideo || "";
+      TAQDEER_DATA.closeVideo = data.closeVideo || "";
+
+    }
+
+    document.getElementById("openResult").textContent = TAQDEER_DATA.openResult;
+    document.getElementById("closeResult").textContent = TAQDEER_DATA.closeResult;
+    document.getElementById("finalResult").textContent = TAQDEER_DATA.finalResult;
+
+    choose("open");
+
+    console.log("Daily results loaded from Firebase!");
+
+  } catch(error) {
+
+    console.error("Firebase Error:", error);
+  }
+}
+
+loadDailyResults();
 /* DECEMBER 2026 MONTHLY CHART */
 
 const body=document.getElementById("chartBody");
