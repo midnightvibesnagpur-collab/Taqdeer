@@ -338,7 +338,6 @@ padding:3px 1px
 width:52px
 }
 
-/* COMPACT RESULT BOXES */
 .chart td{
 height:66px;
 padding:1px;
@@ -382,9 +381,7 @@ font-weight:800;
 white-space:nowrap
 }
 
-.empty-day{
-background:#171316!important
-}
+.empty-day{background:#171316!important}
 
 .footer{
 margin:24px 0;
@@ -404,92 +401,31 @@ header{gap:7px}
 }
 
 @media(max-width:420px){
-
 .container{width:calc(100% - 16px)}
 header{height:60px}
 .logo{font-size:18px}
-
 .main-nav a{padding:7px 7px;font-size:8px}
-
-.lang-btn{
-padding:6px 13px;
-font-size:10px
-}
-
-.section{
-padding:12px;
-margin-top:12px
-}
-
+.lang-btn{padding:6px 13px;font-size:10px}
+.section{padding:12px;margin-top:12px}
 .heading{font-size:17px}
-
-.lucky{
-padding:8px;
-gap:5px
-}
-
+.lucky{padding:8px;gap:5px}
 .lucky small{font-size:8px}
 .nums{gap:4px}
-
-.num{
-width:30px;
-height:30px;
-font-size:16px
-}
-
+.num{width:30px;height:30px;font-size:16px}
 .choices{gap:7px}
-
 .choice{padding:10px 8px}
 .choice strong{font-size:16px}
 .choice b small{font-size:8px}
-
-.watch-hint{
-font-size:7px;
-gap:4px;
-letter-spacing:.3px
-}
-
-.watch-icon{
-width:17px;
-height:17px;
-font-size:7px
-}
-
-.chart th{
-font-size:8px;
-padding:2px 0
-}
-
+.watch-hint{font-size:7px;gap:4px;letter-spacing:.3px}
+.watch-icon{width:17px;height:17px;font-size:7px}
+.chart th{font-size:8px;padding:2px 0}
 .chart th:first-child,
-.chart td:first-child{
-width:42px
-}
-
-/* MOBILE COMPACT CHART */
-.chart td{
-height:58px;
-padding:1px;
-}
-
-.chart td:first-child{
-font-size:7px;
-line-height:1.5;
-}
-
-.rb{
-height:40px;
-grid-template-columns:5px minmax(0,1fr) 5px;
-}
-
-.side{
-font-size:6px;
-gap:4px;
-line-height:1.4;
-}
-
-.main{
-font-size:clamp(8px,2.5vw,13px);
-}
+.chart td:first-child{width:42px}
+.chart td{height:58px;padding:1px}
+.chart td:first-child{font-size:7px;line-height:1.5}
+.rb{height:40px;grid-template-columns:5px minmax(0,1fr) 5px}
+.side{font-size:6px;gap:4px;line-height:1.4}
+.main{font-size:clamp(8px,2.5vw,13px)}
 }
 </style>
 </head>
@@ -598,9 +534,11 @@ font-size:clamp(8px,2.5vw,13px);
 <footer class="footer" data-i18n="footer">TAQDEER ✦ PREMIUM EXPERIENCE</footer>
 
 </div>
-  
+
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/hls.js@1/dist/hls.min.js"></script>
+
 <script>
 // FIREBASE CONNECTION
 const firebaseConfig = {
@@ -613,11 +551,10 @@ const firebaseConfig = {
 };
 
 firebase.initializeApp(firebaseConfig);
-
 const db = firebase.firestore();
 
 console.log("TAQDEER Firebase Connected!");
-  
+
 const TAQDEER_DATA={
 openVideo:"",
 closeVideo:"",
@@ -626,6 +563,13 @@ closeResult:"- -- ---",
 finalResult:"--- -- ---"
 };
 
+// VIDEO ELEMENTS
+const player=document.getElementById("player");
+const placeholder=document.getElementById("placeholder");
+let selectedVideo="open";
+let hlsInstance=null;
+
+// LANGUAGE
 const translations={
 
 en:{
@@ -679,6 +623,12 @@ footer:"TAQDEER ✦ प्रीमियम अनुभव"
 
 let currentLanguage="en";
 
+function updatePlaceholder(){
+const key=selectedVideo==="open"?"openVideo":"closeVideo";
+document.getElementById("placeholderText").textContent=
+translations[currentLanguage][key];
+}
+
 function setLanguage(language){
 
 currentLanguage=language;
@@ -686,7 +636,11 @@ document.documentElement.lang=language;
 
 document.querySelectorAll("[data-i18n]").forEach(element=>{
 const key=element.dataset.i18n;
-element.textContent=translations[language][key];
+document.querySelectorAll("[data-i18n='"+key+"']").forEach(item=>{
+if(item===element){
+item.textContent=translations[language][key];
+}
+});
 });
 
 document.querySelectorAll("[data-day]").forEach(element=>{
@@ -707,27 +661,81 @@ function toggleLanguage(){
 setLanguage(currentLanguage==="en"?"hi":"en");
 }
 
-try{
-const savedLanguage=localStorage.getItem("taqdeerLanguage");
-if(savedLanguage==="hi"){
-setLanguage("hi");
-}
-}catch(e){}
+// HLS VIDEO PLAYER
+function stopCurrentVideo(){
+player.pause();
 
-const player=document.getElementById("player");
-const placeholder=document.getElementById("placeholder");
-
-let selectedVideo="open";
-
-function updatePlaceholder(){
-
-const key=selectedVideo==="open"?"openVideo":"closeVideo";
-
-document.getElementById("placeholderText").textContent=
-translations[currentLanguage][key];
+if(hlsInstance){
+hlsInstance.destroy();
+hlsInstance=null;
 }
 
-function choose(which){
+player.removeAttribute("src");
+player.load();
+}
+
+function showVideoError(){
+stopCurrentVideo();
+player.style.display="none";
+placeholder.style.display="flex";
+updatePlaceholder();
+}
+
+function playVideo(src,shouldPlay){
+
+stopCurrentVideo();
+
+player.style.display="block";
+placeholder.style.display="none";
+
+if(player.canPlayType("application/vnd.apple.mpegurl")){
+player.src=src;
+
+if(shouldPlay){
+player.play().catch(error=>{
+console.log("Video play needs user interaction:",error);
+});
+}
+
+return;
+}
+
+if(window.Hls && Hls.isSupported()){
+
+hlsInstance=new Hls();
+
+hlsInstance.loadSource(src);
+hlsInstance.attachMedia(player);
+
+hlsInstance.on(Hls.Events.MANIFEST_PARSED,function(){
+
+if(shouldPlay){
+player.play().catch(error=>{
+console.log("Video play needs user interaction:",error);
+});
+}
+
+});
+
+hlsInstance.on(Hls.Events.ERROR,function(event,data){
+
+console.error("HLS Video Error:",data);
+
+if(data.fatal){
+showVideoError();
+}
+
+});
+
+}else{
+
+console.error("HLS is not supported in this browser.");
+showVideoError();
+
+}
+}
+
+function choose(which,shouldPlay=true){
 
 selectedVideo=which;
 
@@ -736,81 +744,80 @@ document.getElementById("closeCard").classList.toggle("active",which==="close");
 
 const src=which==="open"?TAQDEER_DATA.openVideo:TAQDEER_DATA.closeVideo;
 
-player.pause();
-
 if(src){
-
-if(player.getAttribute("src")!==src){
-player.src=src;
-player.load();
-}
-
-player.style.display="block";
-placeholder.style.display="none";
-
+playVideo(src,shouldPlay);
 }else{
-
-player.removeAttribute("src");
-player.load();
+stopCurrentVideo();
 player.style.display="none";
 placeholder.style.display="flex";
-
 updatePlaceholder();
 }
 }
 
+// LOAD TODAY'S RESULTS FROM FIREBASE
 async function loadDailyResults(){
 
-  const today = new Date();
-  const dateId =
-    today.getFullYear() + "-" +
-    String(today.getMonth()+1).padStart(2,"0") + "-" +
-    String(today.getDate()).padStart(2,"0");
+const today=new Date();
 
-  try {
+const dateId=
+today.getFullYear()+"-"+
+String(today.getMonth()+1).padStart(2,"0")+"-"+
+String(today.getDate()).padStart(2,"0");
 
-    const doc = await db.collection("dailyResults").doc(dateId).get();
+try{
 
-    if(doc.exists){
+const doc=await db.collection("dailyResults").doc(dateId).get();
 
-      const data = doc.data();
+if(doc.exists){
 
-      TAQDEER_DATA.openResult = data.openResult || "--- -- -";
-      TAQDEER_DATA.closeResult = data.closeResult || "- -- ---";
-      TAQDEER_DATA.finalResult = data.finalResult || "--- -- ---";
+const data=doc.data();
 
-      TAQDEER_DATA.openVideo = data.openVideo || "";
-      TAQDEER_DATA.closeVideo = data.closeVideo || "";
+TAQDEER_DATA.openResult=data.openResult||"--- -- -";
+TAQDEER_DATA.closeResult=data.closeResult||"- -- ---";
+TAQDEER_DATA.finalResult=data.finalResult||"--- -- ---";
 
-    }
+TAQDEER_DATA.openVideo=data.openVideo||"";
+TAQDEER_DATA.closeVideo=data.closeVideo||"";
 
-    document.getElementById("openResult").textContent = TAQDEER_DATA.openResult;
-    document.getElementById("closeResult").textContent = TAQDEER_DATA.closeResult;
-    document.getElementById("finalResult").textContent = TAQDEER_DATA.finalResult;
-
-    choose("open");
-
-    console.log("Daily results loaded from Firebase!");
-
-  } catch(error) {
-
-    console.error("Firebase Error:", error);
-  }
 }
 
-loadDailyResults();
-/* DECEMBER 2026 MONTHLY CHART */
+document.getElementById("openResult").textContent=TAQDEER_DATA.openResult;
+document.getElementById("closeResult").textContent=TAQDEER_DATA.closeResult;
+document.getElementById("finalResult").textContent=TAQDEER_DATA.finalResult;
 
+// Select OPEN by default, but do not autoplay.
+choose("open",false);
+
+console.log("Daily results loaded from Firebase!");
+
+}catch(error){
+
+console.error("Firebase Error:",error);
+
+}
+
+}
+
+// RESTORE SAVED LANGUAGE
+try{
+const savedLanguage=localStorage.getItem("taqdeerLanguage");
+
+if(savedLanguage==="hi"){
+setLanguage("hi");
+}
+
+}catch(e){}
+
+// LOAD DATA
+loadDailyResults();
+
+// DECEMBER 2026 MONTHLY CHART
 const body=document.getElementById("chartBody");
 
 const year=2026;
 const month=11;
 
 const totalDays=new Date(year,month+1,0).getDate();
-
-// December 1, 2026 is Tuesday.
-// First row: 1/12 to 6/12.
-// Remaining rows: Sunday-to-Saturday calendar weeks.
 const startOffset=(new Date(year,month,1).getDay()+6)%7;
 
 const formatDate=(date)=>{
@@ -861,13 +868,17 @@ rb.append(left,middle,right);
 td.appendChild(rb);
 
 }else{
+
 td.className="empty-day";
+
 }
 
 tr.appendChild(td);
+
 }
 
 body.appendChild(tr);
+
 }
 
 </script>
