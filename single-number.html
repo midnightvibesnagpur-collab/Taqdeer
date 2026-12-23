@@ -42,34 +42,34 @@ border-bottom:1px solid var(--line)
 .logo span{color:var(--blue)}
 
 .main-nav{
- display:flex;
- align-items:center;
- gap:5px;
- padding:5px;
- border:1px solid rgba(255,48,59,.22);
- border-radius:18px;
- background:rgba(25,25,29,.92);
+display:flex;
+align-items:center;
+gap:5px;
+padding:5px;
+border:1px solid rgba(255,48,59,.22);
+border-radius:18px;
+background:rgba(25,25,29,.92)
 }
+
 .main-nav a{
- min-width:108px;
- padding:9px 17px;
- border-radius:12px;
- color:var(--muted);
- text-decoration:none;
- text-align:center;
- font-size:11px;
- font-weight:800;
- transition:.2s;
+min-width:108px;
+padding:9px 17px;
+border-radius:12px;
+color:var(--muted);
+text-decoration:none;
+text-align:center;
+font-size:11px;
+font-weight:800;
+transition:.2s
 }
+
 .main-nav a.active{
- color:#fff;
- background:linear-gradient(135deg,#d71927,#8f101b);
- box-shadow:0 3px 12px rgba(255,48,59,.22);
+color:#fff;
+background:linear-gradient(135deg,#d71927,#8f101b);
+box-shadow:0 3px 12px rgba(255,48,59,.22)
 }
-.main-nav a:hover{
- color:#fff;
- background:#3a171b;
-}
+
+.main-nav a:hover{color:#fff;background:#3a171b}
 
 .lang-btn{
 padding:7px 15px;
@@ -188,7 +188,7 @@ color:var(--muted);
 margin-top:5px
 }
 
-/* SIX RESULT BOXES */
+/* RESULT BOXES */
 
 .results{
 margin-top:14px;
@@ -329,7 +329,7 @@ border:1px solid #bd303c;
 padding:3px 1px
 }
 
-.chart th:first-child{width:65px}
+.chart th:first-child{width:85px}
 
 .chart td{
 height:57px;
@@ -342,7 +342,7 @@ background:#211a1d
 .chart td:first-child{
 background:#302024;
 color:#ffe5e7;
-font-size:10px;
+font-size:9px;
 font-weight:700
 }
 
@@ -364,11 +364,11 @@ font-size:10px
 /* MOBILE */
 
 @media(max-width:620px){
- header{gap:7px}
- .logo{font-size:20px;letter-spacing:1px}
- .main-nav{gap:2px;padding:3px;border-radius:13px}
- .main-nav a{min-width:0;padding:8px 9px;font-size:9px}
- .lang-btn{padding:6px 9px;font-size:9px}
+header{gap:7px}
+.logo{font-size:20px;letter-spacing:1px}
+.main-nav{gap:2px;padding:3px;border-radius:13px}
+.main-nav a{min-width:0;padding:8px 9px;font-size:9px}
+.lang-btn{padding:6px 9px;font-size:9px}
 }
 
 @media(max-width:420px){
@@ -378,12 +378,7 @@ header{height:60px}
 .logo{font-size:18px}
 
 .main-nav a{padding:7px 7px;font-size:8px}
-.lang-btn{padding:6px 7px;font-size:8px}
-
-.lang-btn{
-padding:6px 13px;
-font-size:10px
-}
+.lang-btn{padding:6px 13px;font-size:10px}
 
 .section{
 padding:12px;
@@ -392,11 +387,7 @@ margin-top:12px
 
 .heading{font-size:17px}
 
-.lucky{
-padding:8px;
-gap:5px
-}
-
+.lucky{padding:8px;gap:5px}
 .lucky small{font-size:8px}
 .nums{gap:4px}
 
@@ -407,9 +398,7 @@ font-size:16px
 }
 
 .result-grid{gap:6px}
-
 .result-card{padding:10px 3px}
-
 .result-time{font-size:11px}
 .result-number{font-size:23px}
 
@@ -427,20 +416,10 @@ font-size:7px
 
 .result-info{font-size:8px}
 
-.chart th:first-child{width:48px}
-
-.chart th{
-font-size:8px;
-padding:2px 0
-}
-
-.chart td{
-height:51px;
-padding:1px
-}
-
+.chart th:first-child{width:67px}
+.chart th{font-size:8px;padding:2px 0}
+.chart td{height:51px;padding:1px}
 .chart td:first-child{font-size:8px}
-
 .chart-number{font-size:13px}
 }
 
@@ -506,7 +485,7 @@ padding:1px
 <div class="result-grid" id="resultGrid">
 
 <button class="result-card active" onclick="chooseTime(0)">
-<span class="result-time">12:00</span>
+<span class="result-time">1:00 PM</span>
 <strong class="result-number" id="result0">-</strong>
 <span class="watch-hint">
 <span class="watch-icon">▶</span>
@@ -515,7 +494,7 @@ padding:1px
 </button>
 
 <button class="result-card" onclick="chooseTime(1)">
-<span class="result-time">1:00</span>
+<span class="result-time">2:00 PM</span>
 <strong class="result-number" id="result1">-</strong>
 <span class="watch-hint">
 <span class="watch-icon">▶</span>
@@ -524,7 +503,7 @@ padding:1px
 </button>
 
 <button class="result-card" onclick="chooseTime(2)">
-<span class="result-time">2:00</span>
+<span class="result-time">3:00 PM</span>
 <strong class="result-number" id="result2">-</strong>
 <span class="watch-hint">
 <span class="watch-icon">▶</span>
@@ -533,7 +512,7 @@ padding:1px
 </button>
 
 <button class="result-card" onclick="chooseTime(3)">
-<span class="result-time">3:00</span>
+<span class="result-time">4:00 PM</span>
 <strong class="result-number" id="result3">-</strong>
 <span class="watch-hint">
 <span class="watch-icon">▶</span>
@@ -542,7 +521,7 @@ padding:1px
 </button>
 
 <button class="result-card" onclick="chooseTime(4)">
-<span class="result-time">4:00</span>
+<span class="result-time">5:00 PM</span>
 <strong class="result-number" id="result4">-</strong>
 <span class="watch-hint">
 <span class="watch-icon">▶</span>
@@ -551,7 +530,7 @@ padding:1px
 </button>
 
 <button class="result-card" onclick="chooseTime(5)">
-<span class="result-time">5:00</span>
+<span class="result-time">6:00 PM</span>
 <strong class="result-number" id="result5">-</strong>
 <span class="watch-hint">
 <span class="watch-icon">▶</span>
@@ -581,13 +560,13 @@ padding:1px
 
 <thead>
 <tr>
-<th data-i18n="day">Day</th>
-<th>12:00</th>
-<th>1:00</th>
-<th>2:00</th>
-<th>3:00</th>
-<th>4:00</th>
-<th>5:00</th>
+<th data-i18n="date">Date</th>
+<th>1 PM</th>
+<th>2 PM</th>
+<th>3 PM</th>
+<th>4 PM</th>
+<th>5 PM</th>
+<th>6 PM</th>
 </tr>
 </thead>
 
@@ -613,25 +592,25 @@ TAQDEER ✦ PREMIUM EXPERIENCE
 
 const SINGLE_NUMBER_DATA = {
 
-videos:[
-"",
-"",
-"",
-"",
-"",
-""
-],
+videos:["","","","","",""],
 
-results:[
-"-",
-"-",
-"-",
-"-",
-"-",
-"-"
-]
+results:["-","-","-","-","-","-"]
 
 };
+
+
+// ===================================
+// TIME SLOTS
+// ===================================
+
+const TIME_SLOTS=[
+"1:00 PM",
+"2:00 PM",
+"3:00 PM",
+"4:00 PM",
+"5:00 PM",
+"6:00 PM"
+];
 
 
 // ===================================
@@ -652,9 +631,9 @@ watch:"WATCH VIDEO",
 weekly:"Weekly Chart",
 weeklySub:"Weekly single number results",
 chartTag:"CHART",
-day:"Day",
+date:"Date",
 footer:"TAQDEER ✦ PREMIUM EXPERIENCE",
-days:["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
+days:["Mon","Tue","Wed","Thu","Fri","Sat","Sun"],
 placeholder:"VIDEO FOR"
 },
 
@@ -670,9 +649,9 @@ watch:"वीडियो देखें",
 weekly:"साप्ताहिक चार्ट",
 weeklySub:"साप्ताहिक सिंगल नंबर रिजल्ट",
 chartTag:"चार्ट",
-day:"दिन",
+date:"तारीख",
 footer:"TAQDEER ✦ प्रीमियम अनुभव",
-days:["सोमवार","मंगलवार","बुधवार","गुरुवार","शुक्रवार","शनिवार","रविवार"],
+days:["सोम","मंगल","बुध","गुरु","शुक्र","शनि","रवि"],
 placeholder:"का वीडियो"
 }
 
@@ -688,7 +667,9 @@ document.documentElement.lang=language;
 
 document.querySelectorAll("[data-i18n]").forEach(element=>{
 const key=element.dataset.i18n;
-translations[language][key] && (element.textContent=translations[language][key]);
+if(translations[language][key]){
+element.textContent=translations[language][key];
+}
 });
 
 document.getElementById("languageBtn").textContent=
@@ -699,6 +680,7 @@ localStorage.setItem("taqdeerLanguage",language);
 }catch(e){}
 
 updatePlaceholder();
+renderWeeklyChart();
 
 }
 
@@ -724,7 +706,7 @@ let selectedIndex=0;
 
 function updatePlaceholder(){
 
-const time=["12:00","1:00","2:00","3:00","4:00","5:00"][selectedIndex];
+const time=TIME_SLOTS[selectedIndex];
 
 document.getElementById("placeholderText").textContent=
 time+" "+translations[currentLanguage].placeholder;
@@ -773,9 +755,7 @@ updatePlaceholder();
 // ===================================
 
 SINGLE_NUMBER_DATA.results.forEach((result,index)=>{
-
 document.getElementById("result"+index).textContent=result;
-
 });
 
 chooseTime(0);
@@ -783,20 +763,45 @@ chooseTime(0);
 
 // ===================================
 // WEEKLY CHART
-// 7 days x 6 time slots
+// Current week: Monday to Sunday
 // ===================================
 
 const body=document.getElementById("chartBody");
 
+function renderWeeklyChart(){
+
+body.innerHTML="";
+
+const today=new Date();
+const currentDay=today.getDay();
+
+const mondayOffset=currentDay===0?-6:1-currentDay;
+
+const monday=new Date(
+today.getFullYear(),
+today.getMonth(),
+today.getDate()+mondayOffset
+);
+
 for(let day=0;day<7;day++){
+
+const date=new Date(monday);
+date.setDate(monday.getDate()+day);
 
 const tr=document.createElement("tr");
 
-const dayCell=document.createElement("td");
+const dateCell=document.createElement("td");
 
-dayCell.textContent=translations[currentLanguage].days[day];
+const dayName=translations[currentLanguage].days[day];
 
-tr.appendChild(dayCell);
+const dateLabel=date.toLocaleDateString(
+currentLanguage==="hi"?"hi-IN":"en-IN",
+{day:"2-digit",month:"short"}
+);
+
+dateCell.textContent=dayName+" "+dateLabel;
+
+tr.appendChild(dateCell);
 
 for(let time=0;time<6;time++){
 
@@ -808,7 +813,6 @@ number.className="chart-number";
 number.textContent="-";
 
 td.appendChild(number);
-
 tr.appendChild(td);
 
 }
@@ -816,6 +820,10 @@ tr.appendChild(td);
 body.appendChild(tr);
 
 }
+
+}
+
+renderWeeklyChart();
 
 </script>
 </body>
