@@ -817,75 +817,158 @@ setLanguage("hi");
 // LOAD DATA
 loadDailyResults();
 
+
 // DECEMBER 2026 MONTHLY CHART
-const body=document.getElementById("chartBody");
+const body = document.getElementById("chartBody");
 
-const year=2026;
-const month=11;
+const year = 2026;
+const month = 11; // December
 
-const totalDays=new Date(year,month+1,0).getDate();
-const startOffset=(new Date(year,month,1).getDay()+6)%7;
+const totalDays = new Date(year, month + 1, 0).getDate();
+const startOffset = (new Date(year, month, 1).getDay() + 6) % 7;
 
-const formatDate=(date)=>{
-return String(date.getDate()).padStart(2,"0")+
-"/"+
-String(date.getMonth()+1).padStart(2,"0");
+const formatDate = (date) => {
+  return String(date.getDate()).padStart(2, "0") +
+    "/" +
+    String(date.getMonth() + 1).padStart(2, "0");
 };
 
-for(let week=0;week<5;week++){
+// Build chart rows
+function buildMonthlyChart() {
+  body.innerHTML = "";
 
-const tr=document.createElement("tr");
+  const totalWeeks = Math.ceil((startOffset + totalDays) / 7);
 
-const weekStartDay=week===0?1:week*7;
-const weekEndDay=Math.min((week+1)*7,totalDays);
+  for (let week = 0; week < totalWeeks; week++) {
+    const tr = document.createElement("tr");
 
-const dateCell=document.createElement("td");
+    const firstDay = week * 7 - startOffset + 1;
+    const lastDay = Math.min(firstDay + 6, totalDays);
 
-dateCell.innerHTML=
-formatDate(new Date(year,month,weekStartDay))+
-"<br>TO<br>"+
-formatDate(new Date(year,month,weekEndDay));
+    const visibleStart = Math.max(1, firstDay);
+    const visibleEnd = Math.min(totalDays, lastDay);
 
-tr.appendChild(dateCell);
+    const dateCell = document.createElement("td");
 
-for(let day=0;day<7;day++){
+    dateCell.innerHTML =
+      formatDate(new Date(year, month, visibleStart)) +
+      "<br>TO<br>" +
+      formatDate(new Date(year, month, visibleEnd));
 
-const calendarDay=week*7+day-startOffset+1;
-const td=document.createElement("td");
+    tr.appendChild(dateCell);
 
-if(calendarDay>=1 && calendarDay<=totalDays){
+    for (let day = 0; day < 7; day++) {
+      const calendarDay = week * 7 + day - startOffset + 1;
+      const td = document.createElement("td");
 
-const rb=document.createElement("div");
-rb.className="rb";
+      if (calendarDay >= 1 && calendarDay <= totalDays) {
+        const rb = document.createElement("div");
+        rb.className = "rb";
 
-const left=document.createElement("div");
-const middle=document.createElement("div");
-const right=document.createElement("div");
+        const left = document.createElement("div");
+        const middle = document.createElement("div");
+        const right = document.createElement("div");
 
-left.className="side";
-right.className="side";
-middle.className="main";
+        left.className = "side";
+        right.className = "side";
+        middle.className = "main";
 
-left.innerHTML="<span>—</span><span>—</span><span>—</span>";
-right.innerHTML="<span>—</span><span>—</span><span>—</span>";
-middle.textContent="—";
+        left.innerHTML = "<span>—</span><span>—</span><span>—</span>";
+        right.innerHTML = "<span>—</span><span>—</span><span>—</span>";
+        middle.textContent = "—";
 
-rb.append(left,middle,right);
-td.appendChild(rb);
+        rb.append(left, middle, right);
+        td.appendChild(rb);
 
-}else{
+        td.dataset.chartDate =
+          year + "-" +
+          String(month + 1).padStart(2, "0") + "-" +
+          String(calendarDay).padStart(2, "0");
+      } else {
+        td.className = "empty-day";
+      }
 
-td.className="empty-day";
+      tr.appendChild(td);
+    }
 
+    body.appendChild(tr);
+  }
 }
 
-tr.appendChild(td);
+// Load monthly results from Firestore
+async function loadMonthlyChart() {
+  buildMonthlyChart();
 
+  try {
+    const dates = [];
+
+    for (let day = 1; day <= totalDays; day++) {
+      dates.push(
+        year + "-" +
+        String(month + 1).padStart(2, "0") + "-" +
+        String(day).padStart(2, "0")
+      );
+    }
+
+    const snapshots = await Promise.all(
+      dates.map(dateId =>
+        db.collection("dailyResults").doc(dateId).get()
+      )
+    );
+
+    snapshots.forEach((snap, index) => {
+      if (!snap.exists) return;
+
+      const data = snap.data();
+
+      // Only show results after CLOSE is saved
+      if (data.chartComplete !== true) return;
+
+      const openDigits = String(data.chartOpenDigits || "");
+      const middleDigits = String(data.chartMiddle || "");
+      const closeDigits = String(data.chartCloseDigits || "");
+
+      if (
+        !/^[0-9]{3}$/.test(openDigits) ||
+        !/^[0-9]{2}$/.test(middleDigits) ||
+        !/^[0-9]{3}$/.test(closeDigits)
+      ) {
+        return;
+      }
+
+      const dateId = dates[index];
+
+      const cell = body.querySelector(
+        '[data-chart-date="' + dateId + '"]'
+      );
+
+      if (!cell) return;
+
+      const left = cell.querySelector(".side");
+      const middle = cell.querySelector(".main");
+      const right = cell.querySelectorAll(".side")[1];
+
+      left.innerHTML = openDigits
+        .split("")
+        .map(digit => "<span>" + digit + "</span>")
+        .join("");
+
+      middle.textContent = middleDigits;
+
+      right.innerHTML = closeDigits
+        .split("")
+        .map(digit => "<span>" + digit + "</span>")
+        .join("");
+    });
+
+    console.log("Monthly chart loaded from Firebase!");
+
+  } catch (error) {
+    console.error("Monthly Chart Firebase Error:", error);
+  }
 }
 
-body.appendChild(tr);
-
-}
+loadMonthlyChart();
 
 </script>
 </body>
