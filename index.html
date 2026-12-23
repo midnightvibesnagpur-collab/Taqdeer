@@ -681,6 +681,7 @@ placeholder.style.display="flex";
 updatePlaceholder();
 }
 
+
 function playVideo(src,shouldPlay){
 
 stopCurrentVideo();
@@ -688,30 +689,21 @@ stopCurrentVideo();
 player.style.display="block";
 placeholder.style.display="none";
 
-if(player.canPlayType("application/vnd.apple.mpegurl")){
-player.src=src;
-
-if(shouldPlay){
-player.play().catch(error=>{
-console.log("Video play needs user interaction:",error);
-});
-}
-
-return;
-}
-
 if(window.Hls && Hls.isSupported()){
 
-hlsInstance=new Hls();
+hlsInstance=new Hls({
+enableWorker:true
+});
 
+hlsInstance.on(Hls.Events.MEDIA_ATTACHED,function(){
 hlsInstance.loadSource(src);
-hlsInstance.attachMedia(player);
+});
 
 hlsInstance.on(Hls.Events.MANIFEST_PARSED,function(){
 
 if(shouldPlay){
 player.play().catch(error=>{
-console.log("Video play needs user interaction:",error);
+console.log("Playback message:",error);
 });
 }
 
@@ -727,13 +719,27 @@ showVideoError();
 
 });
 
-}else{
+hlsInstance.attachMedia(player);
+return;
+}
 
-console.error("HLS is not supported in this browser.");
+if(player.canPlayType("application/vnd.apple.mpegurl")){
+
+player.src=src;
+
+if(shouldPlay){
+player.play().catch(error=>{
+console.log("Playback message:",error);
+});
+}
+
+return;
+}
+
 showVideoError();
 
 }
-}
+
 
 function choose(which,shouldPlay=true){
 
