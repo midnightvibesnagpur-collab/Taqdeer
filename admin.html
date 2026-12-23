@@ -4,36 +4,58 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TAQDEER Admin Login</title>
+<title>TAQDEER Admin Panel</title>
+
 <style>
 *{box-sizing:border-box}
 body{
-  margin:0;min-height:100vh;display:grid;place-items:center;
-  background:#0b0b0d;color:#fff;font-family:Arial,sans-serif;
+  margin:0;min-height:100vh;background:#0b0b0d;
+  color:#fff;font-family:Arial,sans-serif;padding:25px 15px;
 }
 .panel{
-  width:min(390px,calc(100% - 30px));padding:30px;
+  width:min(650px,100%);margin:35px auto;padding:28px;
   background:#191619;border:1px solid #ff303b55;border-radius:14px;
 }
 h2{text-align:center;margin:0 0 8px}
 h2 span{color:#ff303b}
-p{text-align:center;color:#aaa;font-size:13px;margin-bottom:25px}
+.subtitle{text-align:center;color:#aaa;font-size:13px;margin-bottom:25px}
 input,button{
-  width:100%;padding:13px;margin-top:12px;border-radius:7px;
+  width:100%;padding:13px;margin-top:10px;border-radius:7px;
   font-size:14px;
 }
-input{background:#0b0b0d;border:1px solid #553238;color:white}
+input{
+  background:#0b0b0d;border:1px solid #553238;color:white;
+}
 button{
   background:#c92531;color:white;border:0;font-weight:bold;
   cursor:pointer;
 }
-#message{text-align:center;margin-top:15px;font-size:13px}
+button:disabled{opacity:.5;cursor:not-allowed}
+.section{
+  margin-top:22px;padding:18px;
+  background:#100e10;border:1px solid #553238;border-radius:10px;
+}
+.section h3{margin:0 0 13px;color:#ff555f;font-size:16px}
+.section p{color:#aaa;font-size:12px;line-height:1.5}
+.result{
+  margin-top:12px;padding:12px;background:#21191c;
+  border-radius:7px;color:#fff;text-align:center;font-weight:bold;
+  min-height:42px;
+}
+#message,.status{text-align:center;margin-top:13px;font-size:13px;color:#ff737b}
+#dashboard{display:none}
+#logout{background:#393236;margin-top:20px}
+.small{font-size:12px;color:#999}
+.upload-status{font-size:13px;color:#ff737b;margin-top:10px;line-height:1.5}
 </style>
 </head>
+
 <body>
-<div class="panel">
+
+<!-- LOGIN -->
+<div class="panel" id="loginPanel">
   <h2>TAQ<span>DEER</span></h2>
-  <p>ADMIN LOGIN</p>
+  <p class="subtitle">ADMIN LOGIN</p>
 
   <form id="loginForm">
     <input id="email" type="email" placeholder="Admin Email" required>
@@ -44,8 +66,71 @@ button{
   <div id="message"></div>
 </div>
 
+<!-- DASHBOARD -->
+<div class="panel" id="dashboard">
+
+  <h2>TAQ<span>DEER</span></h2>
+  <p class="subtitle">ADMIN CONTROL PANEL</p>
+
+  <div class="section">
+    <h3>Daily Result Date</h3>
+    <input type="date" id="resultDate">
+    <p>Jis date ka result update karna hai, woh select karo.</p>
+  </div>
+
+  <div class="section">
+    <h3>1. OPEN RESULT</h3>
+    <input id="openDigits" type="text" inputmode="numeric"
+      maxlength="3" placeholder="Enter 3 digits (Example: 468)">
+
+    <div class="result" id="openPreview">OPEN: --- - -</div>
+
+    <button id="saveOpen">SAVE OPEN RESULT</button>
+    <div class="status" id="openStatus"></div>
+  </div>
+
+  <div class="section">
+    <h3>2. CLOSE RESULT</h3>
+    <input id="closeDigits" type="text" inputmode="numeric"
+      maxlength="3" placeholder="Enter 3 digits (Example: 156)">
+
+    <div class="result" id="closePreview">CLOSE: - - ---</div>
+
+    <button id="saveClose">SAVE CLOSE & FINAL RESULT</button>
+    <div class="status" id="closeStatus"></div>
+  </div>
+
+  <div class="section">
+    <h3>3. FINAL RESULT</h3>
+    <div class="result" id="finalPreview">--- - -- - ---</div>
+    <p>OPEN aur CLOSE dono save hone ke baad final result automatically calculate hoga.</p>
+  </div>
+
+  <div class="section">
+    <h3>4. OPEN VIDEO UPLOAD</h3>
+    <input type="file" id="openFile" accept="video/*">
+    <button id="uploadOpen">UPLOAD OPEN VIDEO</button>
+    <div class="upload-status" id="openVideoStatus"></div>
+  </div>
+
+  <div class="section">
+    <h3>5. CLOSE VIDEO UPLOAD</h3>
+    <input type="file" id="closeFile" accept="video/*">
+    <button id="uploadClose">UPLOAD CLOSE VIDEO</button>
+    <div class="upload-status" id="closeVideoStatus"></div>
+  </div>
+
+  <button id="logout">LOGOUT</button>
+  <div class="small" style="text-align:center;margin-top:12px">
+    TAQDEER ADMIN PANEL
+  </div>
+
+</div>
+
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/tus-js-client@4.3.1/dist/tus.min.js"></script>
 
 <script>
 const firebaseConfig = {
@@ -58,41 +143,330 @@ const firebaseConfig = {
 };
 
 firebase.initializeApp(firebaseConfig);
+
 const auth = firebase.auth();
+const db = firebase.firestore();
 
 const ADMIN_UID = "umb16uOzzTd7spQCCFSpsUHSIq92";
-const message = document.getElementById("message");
+const WORKER_URL = "https://taqdeer-mux-api.midnightvibesnagpur.workers.dev";
 
-auth.onAuthStateChanged(user => {
-  if(user && user.uid === ADMIN_UID){
-    message.textContent = "Admin verified successfully!";
-  } else if(user) {
-    auth.signOut();
-    message.textContent = "Access denied.";
+const $ = id => document.getElementById(id);
+
+function localDate() {
+  const d = new Date();
+  const offset = d.getTimezoneOffset();
+  return new Date(d.getTime() - offset * 60000)
+    .toISOString().slice(0,10);
+}
+
+$("resultDate").value = localDate();
+
+function dateDoc() {
+  const date = $("resultDate").value;
+  if (!date) throw new Error("Please select a date.");
+  return db.collection("dailyResults").doc(date);
+}
+
+function validDigits(value) {
+  return /^[0-9]{3}$/.test(value);
+}
+
+function lastDigit(value) {
+  return String(value.split("").reduce((sum, n) => sum + Number(n), 0) % 10);
+}
+
+function updatePreview() {
+  const open = $("openDigits").value.trim();
+  const close = $("closeDigits").value.trim();
+
+  const openLast = validDigits(open) ? lastDigit(open) : "";
+  const closeLast = validDigits(close) ? lastDigit(close) : "";
+
+  $("openPreview").textContent = validDigits(open)
+    ? `OPEN: ${open} - ${openLast}`
+    : "OPEN: --- - -";
+
+  $("closePreview").textContent = validDigits(close)
+    ? `CLOSE: ${closeLast} - ${close}`
+    : "CLOSE: - - ---";
+
+  $("finalPreview").textContent =
+    validDigits(open) && validDigits(close)
+      ? `${open} - ${openLast}${closeLast} - ${close}`
+      : "--- - -- - ---";
+}
+
+$("openDigits").addEventListener("input", updatePreview);
+$("closeDigits").addEventListener("input", updatePreview);
+
+async function loadSelectedDate() {
+  $("openStatus").textContent = "";
+  $("closeStatus").textContent = "";
+
+  try {
+    const snap = await dateDoc().get();
+    const data = snap.exists ? snap.data() : {};
+
+    $("openDigits").value = data.openDigits || "";
+    $("closeDigits").value = data.closeDigits || "";
+
+    updatePreview();
+  } catch (error) {
+    $("openStatus").textContent = error.message;
   }
-});
+}
 
-document.getElementById("loginForm").addEventListener("submit", async e => {
-  e.preventDefault();
-  message.textContent = "Checking login...";
+$("resultDate").addEventListener("change", loadSelectedDate);
+
+async function saveOpenResult() {
+  const digits = $("openDigits").value.trim();
+
+  if (!validDigits(digits)) {
+    $("openStatus").textContent = "Enter exactly 3 digits.";
+    return;
+  }
+
+  $("saveOpen").disabled = true;
+  $("openStatus").textContent = "Saving...";
+
+  try {
+    const result = `${digits} - ${lastDigit(digits)}`;
+
+    await dateDoc().set({
+      openDigits: digits,
+      openResult: result,
+      updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+    }, { merge: true });
+
+    $("openStatus").textContent = "OPEN result saved successfully!";
+  } catch (error) {
+    $("openStatus").textContent = error.message;
+  }
+
+  $("saveOpen").disabled = false;
+}
+
+async function saveCloseResult() {
+  const open = $("openDigits").value.trim();
+  const close = $("closeDigits").value.trim();
+
+  if (!validDigits(open) || !validDigits(close)) {
+    $("closeStatus").textContent =
+      "Enter valid 3-digit OPEN and CLOSE results first.";
+    return;
+  }
+
+  $("saveClose").disabled = true;
+  $("closeStatus").textContent = "Saving final result...";
+
+  try {
+    const openLast = lastDigit(open);
+    const closeLast = lastDigit(close);
+
+    const closeResult = `${closeLast} - ${close}`;
+    const finalResult = `${open} - ${openLast}${closeLast} - ${close}`;
+
+    await dateDoc().set({
+      openDigits: open,
+      closeDigits: close,
+      openResult: `${open} - ${openLast}`,
+      closeResult: closeResult,
+      finalResult: finalResult,
+
+      // Monthly chart data: chart updates after CLOSE is saved.
+      chartOpenDigits: open,
+      chartMiddle: `${openLast}${closeLast}`,
+      chartCloseDigits: close,
+      chartComplete: true,
+
+      updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+    }, { merge: true });
+
+    $("closeStatus").textContent = "CLOSE and FINAL result saved!";
+    updatePreview();
+
+  } catch (error) {
+    $("closeStatus").textContent = error.message;
+  }
+
+  $("saveClose").disabled = false;
+}
+
+$("saveOpen").addEventListener("click", saveOpenResult);
+$("saveClose").addEventListener("click", saveCloseResult);
+
+async function getWorkerAuth() {
+  const user = auth.currentUser;
+
+  if (!user || user.uid !== ADMIN_UID) {
+    throw new Error("Admin login required.");
+  }
+
+  return await user.getIdToken();
+}
+
+async function uploadVideo(type) {
+  const isOpen = type === "open";
+  const fileInput = isOpen ? $("openFile") : $("closeFile");
+  const status = isOpen ? $("openVideoStatus") : $("closeVideoStatus");
+  const button = isOpen ? $("uploadOpen") : $("uploadClose");
+
+  const file = fileInput.files[0];
+
+  if (!file) {
+    status.textContent = "Please select a video first.";
+    return;
+  }
+
+  if (!file.type.startsWith("video/")) {
+    status.textContent = "Please select a valid video file.";
+    return;
+  }
+
+  button.disabled = true;
+
+  try {
+    status.textContent = "Creating secure upload...";
+
+    const token = await getWorkerAuth();
+
+    const createResponse = await fetch(`${WORKER_URL}/create-upload`, {
+      method: "POST",
+      headers: {
+        "Authorization": `Bearer ${token}`,
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({})
+    });
+
+    const createData = await createResponse.json();
+
+    if (!createResponse.ok) {
+      throw new Error(createData.error || "Could not create upload.");
+    }
+
+    status.textContent = "Uploading video to Mux...";
+
+    await new Promise((resolve, reject) => {
+      const upload = new tus.Upload(file, {
+        endpoint: createData.uploadUrl,
+        chunkSize: 8 * 1024 * 1024,
+        retryDelays: [0, 1000, 3000, 5000, 10000],
+        metadata: {
+          filename: file.name,
+          filetype: file.type
+        },
+        onError(error) {
+          reject(error);
+        },
+        onProgress(bytesUploaded, bytesTotal) {
+          const percent = Math.round(bytesUploaded / bytesTotal * 100);
+          status.textContent = `Uploading: ${percent}%`;
+        },
+        onSuccess() {
+          resolve();
+        }
+      });
+
+      upload.start();
+    });
+
+    status.textContent = "Upload complete. Mux is processing video...";
+
+    let videoData = null;
+
+    for (let i = 0; i < 120; i++) {
+      await new Promise(resolve => setTimeout(resolve, 5000));
+
+      const checkResponse = await fetch(
+        `${WORKER_URL}/upload-status?uploadId=${encodeURIComponent(createData.uploadId)}`,
+        {
+          headers: { "Authorization": `Bearer ${token}` }
+        }
+      );
+
+      const checkData = await checkResponse.json();
+
+      if (!checkResponse.ok) {
+        throw new Error(checkData.error || "Video status check failed.");
+      }
+
+      if (checkData.status === "ready") {
+        videoData = checkData;
+        break;
+      }
+
+      status.textContent =
+        `Mux processing video... Status: ${checkData.status || "Preparing"}`;
+    }
+
+    if (!videoData) {
+      throw new Error("Video is still processing. Please check again later.");
+    }
+
+    const fields = {};
+
+    fields[`${type}PlaybackId`] = videoData.playbackId;
+    fields[`${type}Video`] = videoData.playbackUrl;
+    fields[`${type}AssetId`] = videoData.assetId;
+
+    await dateDoc().set(fields, { merge: true });
+
+    status.textContent =
+      `Video ready! Playback ID automatically saved.`;
+
+    fileInput.value = "";
+
+  } catch (error) {
+    status.textContent = "Error: " + error.message;
+  }
+
+  button.disabled = false;
+}
+
+$("uploadOpen").addEventListener("click", () => uploadVideo("open"));
+$("uploadClose").addEventListener("click", () => uploadVideo("close"));
+
+$("loginForm").addEventListener("submit", async event => {
+  event.preventDefault();
+  $("message").textContent = "Checking login...";
 
   try {
     const result = await auth.signInWithEmailAndPassword(
-      document.getElementById("email").value.trim(),
-      document.getElementById("password").value
+      $("email").value.trim(),
+      $("password").value
     );
 
-    if(result.user.uid !== ADMIN_UID){
+    if (result.user.uid !== ADMIN_UID) {
       await auth.signOut();
       throw new Error("This account is not authorized.");
     }
 
-    message.textContent = "Login successful!";
+    $("message").textContent = "Login successful!";
 
-  } catch(error) {
-    message.textContent = error.message;
+  } catch (error) {
+    $("message").textContent = error.message;
   }
 });
+
+auth.onAuthStateChanged(async user => {
+  if (user && user.uid === ADMIN_UID) {
+    $("loginPanel").style.display = "none";
+    $("dashboard").style.display = "block";
+    await loadSelectedDate();
+  } else {
+    $("dashboard").style.display = "none";
+    $("loginPanel").style.display = "block";
+
+    if (user) {
+      await auth.signOut();
+      $("message").textContent = "Access denied.";
+    }
+  }
+});
+
+$("logout").addEventListener("click", () => auth.signOut());
 </script>
+
 </body>
 </html>
