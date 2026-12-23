@@ -227,11 +227,20 @@ box-shadow:0 0 12px rgba(255,48,59,.13)
 }
 
 .choice b{
-display:block;
+display:flex;
+align-items:center;
+gap:5px;
 color:var(--blue);
 font-size:10px;
 letter-spacing:1px;
 margin-bottom:5px
+}
+
+.choice b small{
+font-size:9px;
+font-weight:700;
+letter-spacing:0;
+color:#ffc0c3
 }
 
 .choice strong{font-size:19px;display:block}
@@ -321,26 +330,22 @@ border:1px solid #bd424b;
 padding:3px 1px
 }
 
-/* Date column smaller, seven day columns get more space */
-.chart th:first-child,
-.chart td:first-child{
-width:52px
-}
-
 .chart td{
-height:70px;
-padding:2px 1px;
+height:90px;
+padding:3px 2px;
 text-align:center;
+vertical-align:top;
 border:1px solid #553238;
 background:#211b1e
 }
 
-.chart td:first-child{
-background:#332126;
-color:#f5e5e6;
-font-size:8px;
-font-weight:700;
-line-height:1.55
+.day-date{
+display:block;
+text-align:left;
+padding:2px 4px 3px;
+color:#ff6972;
+font-size:10px;
+font-weight:800
 }
 
 .rb{
@@ -364,6 +369,10 @@ line-height:1
 font-size:clamp(9px,2.6vw,17px);
 font-weight:800;
 white-space:nowrap
+}
+
+.empty-day{
+background:#171316!important
 }
 
 .footer{
@@ -423,6 +432,8 @@ font-size:16px
 .choice{padding:10px 8px}
 .choice strong{font-size:16px}
 
+.choice b small{font-size:8px}
+
 .watch-hint{
 font-size:7px;
 gap:4px;
@@ -435,25 +446,19 @@ height:17px;
 font-size:7px
 }
 
-/* Mobile chart width adjustment */
-.chart th:first-child,
-.chart td:first-child{
-width:42px
-}
-
 .chart th{
 font-size:8px;
 padding:2px 0
 }
 
 .chart td{
-height:64px;
-padding:1px 0
+height:76px;
+padding:2px 1px
 }
 
-.chart td:first-child{
-font-size:7px;
-line-height:1.5
+.day-date{
+font-size:9px;
+padding:2px
 }
 
 .rb{
@@ -462,7 +467,7 @@ grid-template-columns:5px minmax(0,1fr) 5px
 }
 
 .side{font-size:6px}
-.main{font-size:clamp(9px,2.8vw,13px)}
+.main{font-size:clamp(8px,2.5vw,13px)}
 }
 </style>
 </head>
@@ -514,7 +519,7 @@ grid-template-columns:5px minmax(0,1fr) 5px
 <div class="choices">
 
 <button class="choice active" id="openCard" onclick="choose('open')">
-<b data-i18n="open">OPEN</b>
+<b><span data-i18n="open">OPEN</span><small>(11:00 AM)</small></b>
 <strong id="openResult">--- -- -</strong>
 <span class="watch-hint">
 <span class="watch-icon">▶</span>
@@ -523,7 +528,7 @@ grid-template-columns:5px minmax(0,1fr) 5px
 </button>
 
 <button class="choice" id="closeCard" onclick="choose('close')">
-<b data-i18n="close">CLOSE</b>
+<b><span data-i18n="close">CLOSE</span><small>(12:00 PM)</small></b>
 <strong id="closeResult">- -- ---</strong>
 <span class="watch-hint">
 <span class="watch-icon">▶</span>
@@ -543,17 +548,16 @@ grid-template-columns:5px minmax(0,1fr) 5px
 <section class="section">
 <div class="charttitle">
 <div>
-<h2 class="heading" data-i18n="weekly">Weekly Chart</h2>
-<p data-i18n="weeklySub">Weekly results and records</p>
+<h2 class="heading" data-i18n="monthly">Monthly Chart</h2>
+<p data-i18n="monthlySub">December 2026</p>
 </div>
-<span class="tag" data-i18n="chartTag">CHART</span>
+<span class="tag" data-i18n="chartTag">DECEMBER 2026</span>
 </div>
 
 <div class="tablewrap">
 <table class="chart">
 <thead>
 <tr>
-<th data-i18n="date">Date</th>
 <th data-day="0">Mon</th>
 <th data-day="1">Tue</th>
 <th data-day="2">Wed</th>
@@ -598,11 +602,9 @@ close:"CLOSE",
 watchOpen:"TAP TO WATCH OPEN VIDEO",
 watchClose:"TAP TO WATCH CLOSE VIDEO",
 final:"FINAL RESULT",
-weekly:"Weekly Chart",
-weeklySub:"Weekly results and records",
-chartTag:"CHART",
-date:"Date",
-footer:"TAQDEER ✦ PREMIUM EXPERIENCE",
+monthly:"Monthly Chart",
+monthlySub:"December 2026",
+chartTag:"DECEMBER 2026",
 days:["Mon","Tue","Wed","Thu","Fri","Sat","Sun"],
 openVideo:"OPEN video will appear here",
 closeVideo:"CLOSE video will appear here"
@@ -622,11 +624,9 @@ close:"क्लोज",
 watchOpen:"ओपन वीडियो देखने के लिए टैप करें",
 watchClose:"क्लोज वीडियो देखने के लिए टैप करें",
 final:"फाइनल रिजल्ट",
-weekly:"साप्ताहिक चार्ट",
-weeklySub:"साप्ताहिक रिजल्ट और रिकॉर्ड",
-chartTag:"चार्ट",
-date:"तारीख",
-footer:"TAQDEER ✦ प्रीमियम अनुभव",
+monthly:"मासिक चार्ट",
+monthlySub:"दिसंबर 2026",
+chartTag:"दिसंबर 2026",
 days:["सोम","मंगल","बुध","गुरु","शुक्र","शनि","रवि"],
 openVideo:"ओपन वीडियो यहां दिखाई देगा",
 closeVideo:"क्लोज वीडियो यहां दिखाई देगा"
@@ -721,41 +721,44 @@ document.getElementById("finalResult").textContent=TAQDEER_DATA.finalResult;
 
 choose("open");
 
-function dateText(date){
-return String(date.getDate()).padStart(2,"0")+
-"/"+
-String(date.getMonth()+1).padStart(2,"0");
-}
+/* DECEMBER 2026 MONTHLY CALENDAR */
 
 const body=document.getElementById("chartBody");
-const today=new Date();
-const monday=new Date(today);
 
-monday.setDate(today.getDate()-(today.getDay()+6)%7);
+const year=2026;
+const month=11; // December (0 = January)
 
-for(let w=11;w>=0;w--){
+const firstDay=new Date(year,month,1);
+const totalDays=new Date(year,month+1,0).getDate();
 
-let start=new Date(monday);
-start.setDate(monday.getDate()-w*7);
+const startOffset=(firstDay.getDay()+6)%7;
+const totalCells=Math.ceil((startOffset+totalDays)/7)*7;
 
-let end=new Date(start);
-end.setDate(start.getDate()+6);
+for(let i=0;i<totalCells;i++){
 
-let tr=document.createElement("tr");
-let date=document.createElement("td");
+if(i%7===0){
+var tr=document.createElement("tr");
+}
 
-date.innerHTML=dateText(start)+"<br>TO<br>"+dateText(end);
-tr.appendChild(date);
+const td=document.createElement("td");
+const dayNumber=i-startOffset+1;
 
-for(let d=0;d<7;d++){
+if(dayNumber<1 || dayNumber>totalDays){
 
-let td=document.createElement("td");
-let rb=document.createElement("div");
+td.className="empty-day";
+
+}else{
+
+const dateLabel=document.createElement("span");
+dateLabel.className="day-date";
+dateLabel.textContent=dayNumber;
+
+const rb=document.createElement("div");
 rb.className="rb";
 
-let left=document.createElement("div");
-let middle=document.createElement("div");
-let right=document.createElement("div");
+const left=document.createElement("div");
+const middle=document.createElement("div");
+const right=document.createElement("div");
 
 left.className="side";
 right.className="side";
@@ -766,11 +769,15 @@ right.innerHTML="<span>—</span><span>—</span><span>—</span>";
 middle.textContent="—";
 
 rb.append(left,middle,right);
-td.appendChild(rb);
-tr.appendChild(td);
+
+td.append(dateLabel,rb);
 }
 
+tr.appendChild(td);
+
+if(i%7===6){
 body.appendChild(tr);
+}
 }
 
 </script>
