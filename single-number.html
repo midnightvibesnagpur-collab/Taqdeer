@@ -6,6 +6,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0b0b0d">
 <title>TAQDEER | SINGLE NUMBER</title>
+
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
 <style>
@@ -422,7 +423,6 @@ font-size:7px
 .chart td:first-child{font-size:8px}
 .chart-number{font-size:13px}
 }
-
 </style>
 </head>
 
@@ -557,7 +557,6 @@ font-size:7px
 
 <div class="tablewrap">
 <table class="chart">
-
 <thead>
 <tr>
 <th data-i18n="date">Date</th>
@@ -569,9 +568,7 @@ font-size:7px
 <th>6 PM</th>
 </tr>
 </thead>
-
 <tbody id="chartBody"></tbody>
-
 </table>
 </div>
 
@@ -583,19 +580,45 @@ TAQDEER ✦ PREMIUM EXPERIENCE
 
 </div>
 
+<!-- FIREBASE SDK -->
+
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+
 <script>
 
 // ===================================
-// SINGLE NUMBER DATA
-// Videos and results will be connected later.
+// FIREBASE CONNECTION
 // ===================================
 
-const SINGLE_NUMBER_DATA = {
+const firebaseConfig = {
+  apiKey: "AIzaSyCRFy9TS05w9YfCbnDVolVil7f9ZCoyNiU",
+  authDomain: "taqdeer-5598f.firebaseapp.com",
+  projectId: "taqdeer-5598f",
+  storageBucket: "taqdeer-5598f.firebasestorage.app",
+  messagingSenderId: "994088114632",
+  appId: "1:994088114632:web:3cb43a944b9948d7d7c8fd"
+};
 
-videos:["","","","","",""],
+firebase.initializeApp(firebaseConfig);
+const singleDb = firebase.firestore();
 
-results:["-","-","-","-","-","-"]
+function getDateKey(date) {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
+}
 
+
+// ===================================
+// SINGLE NUMBER DATA
+// Separate from HOME data
+// ===================================
+
+let SINGLE_NUMBER_DATA = {
+  videos: ["", "", "", "", "", ""],
+  results: ["-", "-", "-", "-", "-", "-"]
 };
 
 
@@ -603,13 +626,13 @@ results:["-","-","-","-","-","-"]
 // TIME SLOTS
 // ===================================
 
-const TIME_SLOTS=[
-"1:00 PM",
-"2:00 PM",
-"3:00 PM",
-"4:00 PM",
-"5:00 PM",
-"6:00 PM"
+const TIME_SLOTS = [
+  "1:00 PM",
+  "2:00 PM",
+  "3:00 PM",
+  "4:00 PM",
+  "5:00 PM",
+  "6:00 PM"
 ];
 
 
@@ -617,214 +640,283 @@ const TIME_SLOTS=[
 // LANGUAGE
 // ===================================
 
-const translations={
+const translations = {
 
-en:{
-lucky:"Today's Lucky Ank",
-live:"Live Screen",
-liveTag:"LIVE",
-videoScreen:"VIDEO SCREEN",
-selectVideo:"Select a time below to view its video",
-todayResult:"TODAY'S RESULT",
-resultInfo:"TAP ANY BOX TO WATCH VIDEO",
-watch:"WATCH VIDEO",
-weekly:"Weekly Chart",
-weeklySub:"Weekly single number results",
-chartTag:"CHART",
-date:"Date",
-footer:"TAQDEER ✦ PREMIUM EXPERIENCE",
-days:["Mon","Tue","Wed","Thu","Fri","Sat","Sun"],
-placeholder:"VIDEO FOR"
+en: {
+  lucky: "Today's Lucky Ank",
+  live: "Live Screen",
+  liveTag: "LIVE",
+  videoScreen: "VIDEO SCREEN",
+  selectVideo: "Select a time below to view its video",
+  todayResult: "TODAY'S RESULT",
+  resultInfo: "TAP ANY BOX TO WATCH VIDEO",
+  watch: "WATCH VIDEO",
+  weekly: "Weekly Chart",
+  weeklySub: "Weekly single number results",
+  chartTag: "CHART",
+  date: "Date",
+  footer: "TAQDEER ✦ PREMIUM EXPERIENCE",
+  days: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+  placeholder: "VIDEO FOR"
 },
 
-hi:{
-lucky:"आज का लकी अंक",
-live:"लाइव स्क्रीन",
-liveTag:"लाइव",
-videoScreen:"वीडियो स्क्रीन",
-selectVideo:"वीडियो देखने के लिए नीचे कोई समय चुनें",
-todayResult:"आज का रिजल्ट",
-resultInfo:"वीडियो देखने के लिए किसी बॉक्स पर टैप करें",
-watch:"वीडियो देखें",
-weekly:"साप्ताहिक चार्ट",
-weeklySub:"साप्ताहिक सिंगल नंबर रिजल्ट",
-chartTag:"चार्ट",
-date:"तारीख",
-footer:"TAQDEER ✦ प्रीमियम अनुभव",
-days:["सोम","मंगल","बुध","गुरु","शुक्र","शनि","रवि"],
-placeholder:"का वीडियो"
+hi: {
+  lucky: "आज का लकी अंक",
+  live: "लाइव स्क्रीन",
+  liveTag: "लाइव",
+  videoScreen: "वीडियो स्क्रीन",
+  selectVideo: "वीडियो देखने के लिए नीचे कोई समय चुनें",
+  todayResult: "आज का रिजल्ट",
+  resultInfo: "वीडियो देखने के लिए किसी बॉक्स पर टैप करें",
+  watch: "वीडियो देखें",
+  weekly: "साप्ताहिक चार्ट",
+  weeklySub: "साप्ताहिक सिंगल नंबर रिजल्ट",
+  chartTag: "चार्ट",
+  date: "तारीख",
+  footer: "TAQDEER ✦ प्रीमियम अनुभव",
+  days: ["सोम", "मंगल", "बुध", "गुरु", "शुक्र", "शनि", "रवि"],
+  placeholder: "का वीडियो"
 }
 
 };
 
-let currentLanguage="en";
+let currentLanguage = "en";
 
-function setLanguage(language){
+function setLanguage(language) {
 
-currentLanguage=language;
+  currentLanguage = language;
+  document.documentElement.lang = language;
 
-document.documentElement.lang=language;
+  document.querySelectorAll("[data-i18n]").forEach(element => {
+    const key = element.dataset.i18n;
 
-document.querySelectorAll("[data-i18n]").forEach(element=>{
-const key=element.dataset.i18n;
-if(translations[language][key]){
-element.textContent=translations[language][key];
-}
-});
+    if (translations[language][key]) {
+      element.textContent = translations[language][key];
+    }
+  });
 
-document.getElementById("languageBtn").textContent=
-language==="en"?"हिंदी":"ENGLISH";
+  document.getElementById("languageBtn").textContent =
+    language === "en" ? "हिंदी" : "ENGLISH";
 
-try{
-localStorage.setItem("taqdeerLanguage",language);
-}catch(e){}
+  try {
+    localStorage.setItem("taqdeerLanguage", language);
+  } catch(e) {}
 
-updatePlaceholder();
-renderWeeklyChart();
-
-}
-
-function toggleLanguage(){
-setLanguage(currentLanguage==="en"?"hi":"en");
+  updatePlaceholder();
+  renderWeeklyChart();
 }
 
-try{
-if(localStorage.getItem("taqdeerLanguage")==="hi"){
-setLanguage("hi");
+function toggleLanguage() {
+  setLanguage(currentLanguage === "en" ? "hi" : "en");
 }
-}catch(e){}
+
+try {
+  if (localStorage.getItem("taqdeerLanguage") === "hi") {
+    currentLanguage = "hi";
+  }
+} catch(e) {}
 
 
 // ===================================
 // VIDEO PLAYER
 // ===================================
 
-const player=document.getElementById("player");
-const placeholder=document.getElementById("placeholder");
+const player = document.getElementById("player");
+const placeholder = document.getElementById("placeholder");
 
-let selectedIndex=0;
+let selectedIndex = 0;
 
-function updatePlaceholder(){
+function updatePlaceholder() {
 
-const time=TIME_SLOTS[selectedIndex];
+  const time = TIME_SLOTS[selectedIndex];
 
-document.getElementById("placeholderText").textContent=
-time+" "+translations[currentLanguage].placeholder;
-
+  document.getElementById("placeholderText").textContent =
+    time + " " + translations[currentLanguage].placeholder;
 }
 
-function chooseTime(index){
+function chooseTime(index) {
 
-selectedIndex=index;
+  selectedIndex = index;
 
-document.querySelectorAll(".result-card").forEach((card,i)=>{
-card.classList.toggle("active",i===index);
-});
+  document.querySelectorAll(".result-card").forEach((card, i) => {
+    card.classList.toggle("active", i === index);
+  });
 
-const video=SINGLE_NUMBER_DATA.videos[index];
+  const video = SINGLE_NUMBER_DATA.videos[index];
 
-player.pause();
+  player.pause();
 
-if(video){
+  if (video) {
 
-if(player.getAttribute("src")!==video){
-player.src=video;
-player.load();
-}
+    if (player.getAttribute("src") !== video) {
+      player.src = video;
+      player.load();
+    }
 
-player.style.display="block";
-placeholder.style.display="none";
+    player.style.display = "block";
+    placeholder.style.display = "none";
 
-}else{
+  } else {
 
-player.removeAttribute("src");
-player.load();
+    player.removeAttribute("src");
+    player.load();
 
-player.style.display="none";
-placeholder.style.display="flex";
+    player.style.display = "none";
+    placeholder.style.display = "flex";
 
-updatePlaceholder();
-
-}
-
+    updatePlaceholder();
+  }
 }
 
 
 // ===================================
-// DISPLAY TODAY'S RESULTS
+// LOAD TODAY'S DATA
+// Collection: singleNumberDailyResults
 // ===================================
 
-SINGLE_NUMBER_DATA.results.forEach((result,index)=>{
-document.getElementById("result"+index).textContent=result;
-});
+async function loadTodayData() {
 
-chooseTime(0);
+  try {
+
+    const todayKey = getDateKey(new Date());
+
+    const doc = await singleDb
+      .collection("singleNumberDailyResults")
+      .doc(todayKey)
+      .get();
+
+    const data = doc.exists ? doc.data() : {};
+
+    SINGLE_NUMBER_DATA.results = Array.from(
+      { length: 6 },
+      (_, i) => data.results?.[i] ?? "-"
+    );
+
+    SINGLE_NUMBER_DATA.videos = Array.from(
+      { length: 6 },
+      (_, i) => data.videos?.[i] ?? ""
+    );
+
+    SINGLE_NUMBER_DATA.results.forEach((result, index) => {
+
+      document.getElementById("result" + index).textContent =
+        result === "" ? "-" : result;
+
+    });
+
+    chooseTime(selectedIndex);
+
+  } catch(error) {
+
+    console.error("Single Number Firebase error:", error);
+
+  }
+}
 
 
 // ===================================
 // WEEKLY CHART
-// Current week: Monday to Sunday
+// Monday to Sunday
+// Separate Firestore collection
 // ===================================
 
-const body=document.getElementById("chartBody");
+const body = document.getElementById("chartBody");
 
-function renderWeeklyChart(){
+async function renderWeeklyChart() {
 
-body.innerHTML="";
+  body.innerHTML = "";
 
-const today=new Date();
-const currentDay=today.getDay();
+  const today = new Date();
+  const currentDay = today.getDay();
 
-const mondayOffset=currentDay===0?-6:1-currentDay;
+  const mondayOffset = currentDay === 0 ? -6 : 1 - currentDay;
 
-const monday=new Date(
-today.getFullYear(),
-today.getMonth(),
-today.getDate()+mondayOffset
-);
+  const monday = new Date(
+    today.getFullYear(),
+    today.getMonth(),
+    today.getDate() + mondayOffset
+  );
 
-for(let day=0;day<7;day++){
+  try {
 
-const date=new Date(monday);
-date.setDate(monday.getDate()+day);
+    const dates = [];
 
-const tr=document.createElement("tr");
+    for (let day = 0; day < 7; day++) {
 
-const dateCell=document.createElement("td");
+      const date = new Date(monday);
+      date.setDate(monday.getDate() + day);
 
-const dayName=translations[currentLanguage].days[day];
+      dates.push(date);
+    }
 
-const dateLabel=date.toLocaleDateString(
-currentLanguage==="hi"?"hi-IN":"en-IN",
-{day:"2-digit",month:"short"}
-);
+    const snapshots = await Promise.all(
+      dates.map(date =>
+        singleDb
+          .collection("singleNumberDailyResults")
+          .doc(getDateKey(date))
+          .get()
+      )
+    );
 
-dateCell.textContent=dayName+" "+dateLabel;
+    dates.forEach((date, day) => {
 
-tr.appendChild(dateCell);
+      const tr = document.createElement("tr");
+      const dateCell = document.createElement("td");
 
-for(let time=0;time<6;time++){
+      const dayName = translations[currentLanguage].days[day];
 
-const td=document.createElement("td");
+      const dateLabel = date.toLocaleDateString(
+        currentLanguage === "hi" ? "hi-IN" : "en-IN",
+        { day: "2-digit", month: "short" }
+      );
 
-const number=document.createElement("span");
+      dateCell.textContent = dayName + " " + dateLabel;
+      tr.appendChild(dateCell);
 
-number.className="chart-number";
-number.textContent="-";
+      const data = snapshots[day].exists
+        ? snapshots[day].data()
+        : {};
 
-td.appendChild(number);
-tr.appendChild(td);
+      const results = Array.isArray(data.results)
+        ? data.results
+        : [];
 
+      for (let time = 0; time < 6; time++) {
+
+        const td = document.createElement("td");
+        const number = document.createElement("span");
+
+        number.className = "chart-number";
+        number.textContent = results[time] || "-";
+
+        td.appendChild(number);
+        tr.appendChild(td);
+      }
+
+      body.appendChild(tr);
+
+    });
+
+  } catch(error) {
+
+    console.error("Weekly chart Firebase error:", error);
+
+    body.innerHTML =
+      '<tr><td colspan="7">Unable to load chart.</td></tr>';
+
+  }
 }
 
-body.appendChild(tr);
 
-}
+// ===================================
+// INITIALIZE PAGE
+// ===================================
 
-}
-
-renderWeeklyChart();
+setLanguage(currentLanguage);
+chooseTime(0);
+loadTodayData();
 
 </script>
+
 </body>
 </html>
