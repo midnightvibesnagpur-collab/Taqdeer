@@ -598,9 +598,26 @@ font-size:clamp(8px,2.5vw,13px);
 <footer class="footer" data-i18n="footer">TAQDEER ✦ PREMIUM EXPERIENCE</footer>
 
 </div>
-
+  
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 <script>
+// FIREBASE CONNECTION
+const firebaseConfig = {
+  apiKey: "AIzaSyCRFy9TS05w9YfCbnDVolVil7f9ZCoyNiU",
+  authDomain: "taqdeer-5598f.firebaseapp.com",
+  projectId: "taqdeer-5598f",
+  storageBucket: "taqdeer-5598f.firebasestorage.app",
+  messagingSenderId: "994088114632",
+  appId: "1:994088114632:web:3cb43a944b9948d7d7c8fd"
+};
 
+firebase.initializeApp(firebaseConfig);
+
+const db = firebase.firestore();
+
+console.log("TAQDEER Firebase Connected!");
+  
 const TAQDEER_DATA={
 openVideo:"",
 closeVideo:"",
