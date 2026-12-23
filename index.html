@@ -338,11 +338,12 @@ padding:3px 1px
 width:52px
 }
 
+/* COMPACT RESULT BOXES */
 .chart td{
-height:90px;
-padding:3px 2px;
+height:66px;
+padding:1px;
 text-align:center;
-vertical-align:top;
+vertical-align:middle;
 border:1px solid #553238;
 background:#211b1e
 }
@@ -352,25 +353,27 @@ background:#332126;
 color:#f5e5e6;
 font-size:8px;
 font-weight:700;
-line-height:1.55;
-vertical-align:middle
+line-height:1.45;
+vertical-align:middle;
+padding:2px 1px;
 }
 
 .rb{
-height:60px;
+height:46px;
 display:grid;
 grid-template-columns:7px minmax(0,1fr) 7px;
-align-items:center
+align-items:center;
 }
 
 .side{
 height:100%;
 display:flex;
 flex-direction:column;
-justify-content:space-around;
+justify-content:center;
+gap:3px;
 font-size:clamp(6px,1.5vw,9px);
 color:#d0b8bb;
-line-height:1
+line-height:1;
 }
 
 .main{
@@ -407,7 +410,11 @@ header{height:60px}
 .logo{font-size:18px}
 
 .main-nav a{padding:7px 7px;font-size:8px}
-.lang-btn{padding:6px 7px;font-size:8px}
+
+.lang-btn{
+padding:6px 13px;
+font-size:10px
+}
 
 .section{
 padding:12px;
@@ -458,23 +465,30 @@ padding:2px 0
 width:42px
 }
 
+/* MOBILE COMPACT CHART */
 .chart td{
-height:76px;
-padding:2px 1px
+height:58px;
+padding:1px;
 }
 
 .chart td:first-child{
 font-size:7px;
-line-height:1.5
+line-height:1.5;
 }
 
 .rb{
-height:56px;
-grid-template-columns:5px minmax(0,1fr) 5px
+height:40px;
+grid-template-columns:5px minmax(0,1fr) 5px;
 }
 
-.side{font-size:6px}
-.main{font-size:clamp(8px,2.5vw,13px)}
+.side{
+font-size:6px;
+gap:2px;
+}
+
+.main{
+font-size:clamp(8px,2.5vw,13px);
+}
 }
 </style>
 </head>
@@ -737,42 +751,44 @@ choose("open");
 
 const body=document.getElementById("chartBody");
 
-// Date ranges for December 2026
-const weeks=[
-{start:1,end:6},
-{start:7,end:13},
-{start:14,end:20},
-{start:21,end:27},
-{start:28,end:31}
-];
+const year=2026;
+const month=11;
+
+const totalDays=new Date(year,month+1,0).getDate();
 
 // December 1, 2026 is Tuesday.
-// Monday = 0, Tuesday = 1 ... Sunday = 6.
-const getWeekday=(day)=>{
-return (new Date(2026,11,day).getDay()+6)%7;
+// First row: 1/12 to 6/12.
+// Remaining rows: Sunday-to-Saturday calendar weeks.
+const startOffset=(new Date(year,month,1).getDay()+6)%7;
+
+const formatDate=(date)=>{
+return String(date.getDate()).padStart(2,"0")+
+"/"+
+String(date.getMonth()+1).padStart(2,"0");
 };
 
-weeks.forEach((week,index)=>{
+for(let week=0;week<5;week++){
 
 const tr=document.createElement("tr");
+
+const weekStartDay=week===0?1:week*7;
+const weekEndDay=Math.min((week+1)*7,totalDays);
+
 const dateCell=document.createElement("td");
 
 dateCell.innerHTML=
-String(week.start).padStart(2,"0")+
-"/12<br>TO<br>"+
-String(week.end).padStart(2,"0")+
-"/12";
+formatDate(new Date(year,month,weekStartDay))+
+"<br>TO<br>"+
+formatDate(new Date(year,month,weekEndDay));
 
 tr.appendChild(dateCell);
 
 for(let day=0;day<7;day++){
 
+const calendarDay=week*7+day-startOffset+1;
 const td=document.createElement("td");
 
-// Only show boxes for dates belonging to this week's range.
-const actualDay=week.start+day-getWeekday(week.start);
-
-if(actualDay>=week.start && actualDay<=week.end){
+if(calendarDay>=1 && calendarDay<=totalDays){
 
 const rb=document.createElement("div");
 rb.className="rb";
@@ -800,8 +816,7 @@ tr.appendChild(td);
 }
 
 body.appendChild(tr);
-
-});
+}
 
 </script>
 </body>
