@@ -42,33 +42,36 @@ border-bottom:1px solid var(--line)
 .logo span{color:var(--blue)}
 
 .main-nav{
- display:flex;
- align-items:center;
- gap:5px;
- padding:5px;
- border:1px solid rgba(255,48,59,.22);
- border-radius:18px;
- background:rgba(35,22,25,.88);
+display:flex;
+align-items:center;
+gap:5px;
+padding:5px;
+border:1px solid rgba(255,48,59,.22);
+border-radius:18px;
+background:rgba(35,22,25,.88);
 }
+
 .main-nav a{
- min-width:108px;
- padding:9px 17px;
- border-radius:12px;
- color:var(--muted);
- text-decoration:none;
- text-align:center;
- font-size:11px;
- font-weight:800;
- transition:.2s;
+min-width:108px;
+padding:9px 17px;
+border-radius:12px;
+color:var(--muted);
+text-decoration:none;
+text-align:center;
+font-size:11px;
+font-weight:800;
+transition:.2s;
 }
+
 .main-nav a.active{
- color:#fff;
- background:linear-gradient(135deg,#c92531,#781a23);
- box-shadow:0 3px 12px rgba(255,48,59,.22);
+color:#fff;
+background:linear-gradient(135deg,#c92531,#781a23);
+box-shadow:0 3px 12px rgba(255,48,59,.22);
 }
+
 .main-nav a:hover{
- color:#fff;
- background:#482127;
+color:#fff;
+background:#482127;
 }
 
 .lang-btn{
@@ -330,6 +333,11 @@ border:1px solid #bd424b;
 padding:3px 1px
 }
 
+.chart th:first-child,
+.chart td:first-child{
+width:52px
+}
+
 .chart td{
 height:90px;
 padding:3px 2px;
@@ -337,6 +345,15 @@ text-align:center;
 vertical-align:top;
 border:1px solid #553238;
 background:#211b1e
+}
+
+.chart td:first-child{
+background:#332126;
+color:#f5e5e6;
+font-size:8px;
+font-weight:700;
+line-height:1.55;
+vertical-align:middle
 }
 
 .day-date{
@@ -385,11 +402,11 @@ font-size:10px
 }
 
 @media(max-width:620px){
- header{gap:7px}
- .logo{font-size:20px;letter-spacing:1px}
- .main-nav{gap:2px;padding:3px;border-radius:13px}
- .main-nav a{min-width:0;padding:8px 9px;font-size:9px}
- .lang-btn{padding:6px 9px;font-size:9px}
+header{gap:7px}
+.logo{font-size:20px;letter-spacing:1px}
+.main-nav{gap:2px;padding:3px;border-radius:13px}
+.main-nav a{min-width:0;padding:8px 9px;font-size:9px}
+.lang-btn{padding:6px 9px;font-size:9px}
 }
 
 @media(max-width:420px){
@@ -400,11 +417,6 @@ header{height:60px}
 
 .main-nav a{padding:7px 7px;font-size:8px}
 .lang-btn{padding:6px 7px;font-size:8px}
-
-.lang-btn{
-padding:6px 13px;
-font-size:10px
-}
 
 .section{
 padding:12px;
@@ -431,7 +443,6 @@ font-size:16px
 
 .choice{padding:10px 8px}
 .choice strong{font-size:16px}
-
 .choice b small{font-size:8px}
 
 .watch-hint{
@@ -451,9 +462,19 @@ font-size:8px;
 padding:2px 0
 }
 
+.chart th:first-child,
+.chart td:first-child{
+width:42px
+}
+
 .chart td{
 height:76px;
 padding:2px 1px
+}
+
+.chart td:first-child{
+font-size:7px;
+line-height:1.5
 }
 
 .day-date{
@@ -558,6 +579,7 @@ grid-template-columns:5px minmax(0,1fr) 5px
 <table class="chart">
 <thead>
 <tr>
+<th data-i18n="date">Date</th>
 <th data-day="0">Mon</th>
 <th data-day="1">Tue</th>
 <th data-day="2">Wed</th>
@@ -605,9 +627,11 @@ final:"FINAL RESULT",
 monthly:"Monthly Chart",
 monthlySub:"December 2026",
 chartTag:"DECEMBER 2026",
+date:"Date",
 days:["Mon","Tue","Wed","Thu","Fri","Sat","Sun"],
 openVideo:"OPEN video will appear here",
-closeVideo:"CLOSE video will appear here"
+closeVideo:"CLOSE video will appear here",
+footer:"TAQDEER ✦ PREMIUM EXPERIENCE"
 },
 
 hi:{
@@ -627,9 +651,11 @@ final:"फाइनल रिजल्ट",
 monthly:"मासिक चार्ट",
 monthlySub:"दिसंबर 2026",
 chartTag:"दिसंबर 2026",
+date:"तारीख",
 days:["सोम","मंगल","बुध","गुरु","शुक्र","शनि","रवि"],
 openVideo:"ओपन वीडियो यहां दिखाई देगा",
-closeVideo:"क्लोज वीडियो यहां दिखाई देगा"
+closeVideo:"क्लोज वीडियो यहां दिखाई देगा",
+footer:"TAQDEER ✦ प्रीमियम अनुभव"
 }
 };
 
@@ -721,37 +747,60 @@ document.getElementById("finalResult").textContent=TAQDEER_DATA.finalResult;
 
 choose("open");
 
-/* DECEMBER 2026 MONTHLY CALENDAR */
+/* DECEMBER 2026 MONTHLY CHART */
 
 const body=document.getElementById("chartBody");
 
 const year=2026;
-const month=11; // December (0 = January)
+const month=11; // December
 
 const firstDay=new Date(year,month,1);
 const totalDays=new Date(year,month+1,0).getDate();
 
+// Monday = 0, Tuesday = 1 ... Sunday = 6
 const startOffset=(firstDay.getDay()+6)%7;
-const totalCells=Math.ceil((startOffset+totalDays)/7)*7;
 
-for(let i=0;i<totalCells;i++){
+// First Monday of the calendar, including November if needed
+const calendarStart=new Date(year,month,1-startOffset);
 
-if(i%7===0){
-var tr=document.createElement("tr");
-}
+// Five calendar weeks for December 2026
+for(let week=0;week<5;week++){
+
+const tr=document.createElement("tr");
+
+const weekStart=new Date(calendarStart);
+weekStart.setDate(calendarStart.getDate()+week*7);
+
+const weekEnd=new Date(weekStart);
+weekEnd.setDate(weekStart.getDate()+6);
+
+const dateCell=document.createElement("td");
+
+const formatDate=(date)=>{
+return String(date.getDate()).padStart(2,"0")+
+"/"+
+String(date.getMonth()+1).padStart(2,"0");
+};
+
+dateCell.innerHTML=
+formatDate(weekStart)+
+"<br>TO<br>"+
+formatDate(weekEnd);
+
+tr.appendChild(dateCell);
+
+for(let day=0;day<7;day++){
+
+const cellDate=new Date(weekStart);
+cellDate.setDate(weekStart.getDate()+day);
 
 const td=document.createElement("td");
-const dayNumber=i-startOffset+1;
 
-if(dayNumber<1 || dayNumber>totalDays){
-
-td.className="empty-day";
-
-}else{
+if(cellDate.getMonth()===month){
 
 const dateLabel=document.createElement("span");
 dateLabel.className="day-date";
-dateLabel.textContent=dayNumber;
+dateLabel.textContent=cellDate.getDate();
 
 const rb=document.createElement("div");
 rb.className="rb";
@@ -769,15 +818,16 @@ right.innerHTML="<span>—</span><span>—</span><span>—</span>";
 middle.textContent="—";
 
 rb.append(left,middle,right);
-
 td.append(dateLabel,rb);
+
+}else{
+td.className="empty-day";
 }
 
 tr.appendChild(td);
-
-if(i%7===6){
-body.appendChild(tr);
 }
+
+body.appendChild(tr);
 }
 
 </script>
