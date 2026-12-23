@@ -130,7 +130,6 @@ button:disabled{opacity:.5;cursor:not-allowed}
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/tus-js-client@4.3.1/dist/tus.min.js"></script>
 
 <script>
 const firebaseConfig = {
@@ -172,7 +171,9 @@ function validDigits(value) {
 }
 
 function lastDigit(value) {
-  return String(value.split("").reduce((sum, n) => sum + Number(n), 0) % 10);
+  return String(
+    value.split("").reduce((sum, n) => sum + Number(n), 0) % 10
+  );
 }
 
 function updatePreview() {
@@ -202,6 +203,8 @@ $("closeDigits").addEventListener("input", updatePreview);
 async function loadSelectedDate() {
   $("openStatus").textContent = "";
   $("closeStatus").textContent = "";
+  $("openVideoStatus").textContent = "";
+  $("closeVideoStatus").textContent = "";
 
   try {
     const snap = await dateDoc().get();
@@ -211,6 +214,7 @@ async function loadSelectedDate() {
     $("closeDigits").value = data.closeDigits || "";
 
     updatePreview();
+
   } catch (error) {
     $("openStatus").textContent = error.message;
   }
@@ -239,6 +243,7 @@ async function saveOpenResult() {
     }, { merge: true });
 
     $("openStatus").textContent = "OPEN result saved successfully!";
+
   } catch (error) {
     $("openStatus").textContent = error.message;
   }
@@ -273,7 +278,6 @@ async function saveCloseResult() {
       closeResult: closeResult,
       finalResult: finalResult,
 
-      // Monthly chart data: chart updates after CLOSE is saved.
       chartOpenDigits: open,
       chartMiddle: `${openLast}${closeLast}`,
       chartCloseDigits: close,
@@ -305,8 +309,10 @@ async function getWorkerAuth() {
   return await user.getIdToken();
 }
 
+/* MUX DIRECT PUT UPLOAD */
 async function uploadVideo(type) {
   const isOpen = type === "open";
+
   const fileInput = isOpen ? $("openFile") : $("closeFile");
   const status = isOpen ? $("openVideoStatus") : $("closeVideoStatus");
   const button = isOpen ? $("uploadOpen") : $("uploadClose");
@@ -326,10 +332,11 @@ async function uploadVideo(type) {
   button.disabled = true;
 
   try {
-    status.textContent = "Creating secure upload...";
+    status.textContent = "Creating secure Mux upload...";
 
     const token = await getWorkerAuth();
 
+    // STEP 1: Create a fresh Mux upload URL
     const createResponse = await fetch(`${WORKER_URL}/create-upload`, {
       method: "POST",
       headers: {
@@ -342,36 +349,34 @@ async function uploadVideo(type) {
     const createData = await createResponse.json();
 
     if (!createResponse.ok) {
-      throw new Error(createData.error || "Could not create upload.");
+      throw new Error(
+        createData.error || "Could not create Mux upload."
+      );
     }
 
+    if (!createData.uploadUrl || !createData.uploadId) {
+      throw new Error("Mux did not return a valid upload URL.");
+    }
+
+    // STEP 2: Upload file directly to Mux using PUT
     status.textContent = "Uploading video to Mux...";
 
-    await new Promise((resolve, reject) => {
-      const upload = new tus.Upload(file, {
-        endpoint: createData.uploadUrl,
-        chunkSize: 8 * 1024 * 1024,
-        retryDelays: [0, 1000, 3000, 5000, 10000],
-        metadata: {
-          filename: file.name,
-          filetype: file.type
-        },
-        onError(error) {
-          reject(error);
-        },
-        onProgress(bytesUploaded, bytesTotal) {
-          const percent = Math.round(bytesUploaded / bytesTotal * 100);
-          status.textContent = `Uploading: ${percent}%`;
-        },
-        onSuccess() {
-          resolve();
-        }
-      });
-
-      upload.start();
+    const uploadResponse = await fetch(createData.uploadUrl, {
+      method: "PUT",
+      headers: {
+        "Content-Type": file.type || "application/octet-stream"
+      },
+      body: file
     });
 
-    status.textContent = "Upload complete. Mux is processing video...";
+    if (!uploadResponse.ok) {
+      throw new Error(
+        "Mux upload failed. HTTP status: " + uploadResponse.status
+      );
+    }
+
+    // STEP 3: Check Mux processing status
+    status.textContent = "Upload complete! Mux is processing video...";
 
     let videoData = null;
 
@@ -381,14 +386,19 @@ async function uploadVideo(type) {
       const checkResponse = await fetch(
         `${WORKER_URL}/upload-status?uploadId=${encodeURIComponent(createData.uploadId)}`,
         {
-          headers: { "Authorization": `Bearer ${token}` }
+          method: "GET",
+          headers: {
+            "Authorization": `Bearer ${token}`
+          }
         }
       );
 
       const checkData = await checkResponse.json();
 
       if (!checkResponse.ok) {
-        throw new Error(checkData.error || "Video status check failed.");
+        throw new Error(
+          checkData.error || "Video status check failed."
+        );
       }
 
       if (checkData.status === "ready") {
@@ -396,14 +406,26 @@ async function uploadVideo(type) {
         break;
       }
 
+      if (
+        checkData.status === "errored" ||
+        checkData.status === "timed_out" ||
+        checkData.status === "cancelled"
+      ) {
+        throw new Error("Mux upload status: " + checkData.status);
+      }
+
       status.textContent =
-        `Mux processing video... Status: ${checkData.status || "Preparing"}`;
+        "Mux processing video... Status: " +
+        (checkData.status || "Preparing");
     }
 
     if (!videoData) {
-      throw new Error("Video is still processing. Please check again later.");
+      throw new Error(
+        "Video is still processing. Please try checking again later."
+      );
     }
 
+    // STEP 4: Save Playback ID and URL in Firestore
     const fields = {};
 
     fields[`${type}PlaybackId`] = videoData.playbackId;
@@ -413,11 +435,12 @@ async function uploadVideo(type) {
     await dateDoc().set(fields, { merge: true });
 
     status.textContent =
-      `Video ready! Playback ID automatically saved.`;
+      "Video ready! Playback ID automatically saved in Firestore.";
 
     fileInput.value = "";
 
   } catch (error) {
+    console.error("Mux upload error:", error);
     status.textContent = "Error: " + error.message;
   }
 
@@ -429,6 +452,7 @@ $("uploadClose").addEventListener("click", () => uploadVideo("close"));
 
 $("loginForm").addEventListener("submit", async event => {
   event.preventDefault();
+
   $("message").textContent = "Checking login...";
 
   try {
@@ -454,6 +478,7 @@ auth.onAuthStateChanged(async user => {
     $("loginPanel").style.display = "none";
     $("dashboard").style.display = "block";
     await loadSelectedDate();
+
   } else {
     $("dashboard").style.display = "none";
     $("loginPanel").style.display = "block";
