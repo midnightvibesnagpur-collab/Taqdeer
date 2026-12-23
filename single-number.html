@@ -584,6 +584,7 @@ TAQDEER ✦ PREMIUM EXPERIENCE
 
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.20/dist/hls.min.js"></script>
 
 <script>
 
@@ -718,16 +719,15 @@ try {
 
 
 // ===================================
-// VIDEO PLAYER
-// ===================================
+// VIDEO PLAYER - MUX HLS FIX
 
 const player = document.getElementById("player");
 const placeholder = document.getElementById("placeholder");
 
 let selectedIndex = 0;
+let hlsPlayer = null;
 
 function updatePlaceholder() {
-
   const time = TIME_SLOTS[selectedIndex];
 
   document.getElementById("placeholderText").textContent =
@@ -744,27 +744,45 @@ function chooseTime(index) {
 
   const video = SINGLE_NUMBER_DATA.videos[index];
 
+  if (hlsPlayer) {
+    hlsPlayer.destroy();
+    hlsPlayer = null;
+  }
+
   player.pause();
+  player.removeAttribute("src");
+  player.load();
 
-  if (video) {
-
-    if (player.getAttribute("src") !== video) {
-      player.src = video;
-      player.load();
-    }
-
-    player.style.display = "block";
-    placeholder.style.display = "none";
-
-  } else {
-
-    player.removeAttribute("src");
-    player.load();
-
+  if (!video) {
     player.style.display = "none";
     placeholder.style.display = "flex";
-
     updatePlaceholder();
+    return;
+  }
+
+  player.style.display = "block";
+  placeholder.style.display = "none";
+
+  if (Hls.isSupported()) {
+
+    hlsPlayer = new Hls();
+    hlsPlayer.loadSource(video);
+    hlsPlayer.attachMedia(player);
+
+    hlsPlayer.on(Hls.Events.MANIFEST_PARSED, function() {
+      player.play().catch(error => {
+        console.log("Press play to start video:", error);
+      });
+    });
+
+    hlsPlayer.on(Hls.Events.ERROR, function(event, data) {
+      console.error("HLS Error:", data);
+    });
+
+  } else if (player.canPlayType("application/vnd.apple.mpegurl")) {
+
+    player.src = video;
+
   }
 }
 
