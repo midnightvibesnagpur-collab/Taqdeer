@@ -474,25 +474,30 @@ header{height:60px}
 <div class="results">
 <div class="result-title" data-i18n="todayResult">TODAY'S RESULT</div>
 
+
 <div class="choices">
 
-<button class="choice active" id="openCard" onclick="choose('open')">
-<b><span data-i18n="open">OPEN</span><small>(11:00 AM)</small></b>
-<strong id="openResult">--- -- -</strong>
-<span class="watch-hint">
-<span class="watch-icon">▶</span>
-<span data-i18n="watchOpen">TAP TO WATCH OPEN VIDEO</span>
-</span>
-</button>
+<div class="choice active" id="openCard">
+  <b><span data-i18n="open">OPEN</span><small>(11:00 AM)</small></b>
+  <strong id="openResult">--- -- -</strong>
 
-<button class="choice" id="closeCard" onclick="choose('close')">
-<b><span data-i18n="close">CLOSE</span><small>(12:00 PM)</small></b>
-<strong id="closeResult">- -- ---</strong>
-<span class="watch-hint">
-<span class="watch-icon">▶</span>
-<span data-i18n="watchClose">TAP TO WATCH CLOSE VIDEO</span>
-</span>
-</button>
+  <div class="video-options">
+    <button class="video-option" onclick="chooseVideo('open',0)">11:00</button>
+    <button class="video-option" onclick="chooseVideo('open',1)">11:05</button>
+    <button class="video-option" onclick="chooseVideo('open',2)">11:10</button>
+  </div>
+</div>
+
+<div class="choice" id="closeCard">
+  <b><span data-i18n="close">CLOSE</span><small>(12:00 PM)</small></b>
+  <strong id="closeResult">- -- ---</strong>
+
+  <div class="video-options">
+    <button class="video-option" onclick="chooseVideo('close',0)">12:00</button>
+    <button class="video-option" onclick="chooseVideo('close',1)">12:05</button>
+    <button class="video-option" onclick="chooseVideo('close',2)">12:10</button>
+  </div>
+</div>
 
 </div>
 
@@ -556,8 +561,8 @@ const db = firebase.firestore();
 console.log("TAQDEER Firebase Connected!");
 
 const TAQDEER_DATA={
-openVideo:"",
-closeVideo:"",
+openVideos:["","",""],
+closeVideos:["","",""],
 openResult:"--- -- -",
 closeResult:"- -- ---",
 finalResult:"--- -- ---"
@@ -567,6 +572,7 @@ finalResult:"--- -- ---"
 const player=document.getElementById("player");
 const placeholder=document.getElementById("placeholder");
 let selectedVideo="open";
+let selectedVideoIndex=0;
 let hlsInstance=null;
 
 // LANGUAGE
@@ -741,14 +747,32 @@ showVideoError();
 }
 
 
-function choose(which,shouldPlay=true){
+
+function chooseVideo(which,index,shouldPlay=true){
 
 selectedVideo=which;
+selectedVideoIndex=index;
 
 document.getElementById("openCard").classList.toggle("active",which==="open");
 document.getElementById("closeCard").classList.toggle("active",which==="close");
 
-const src=which==="open"?TAQDEER_DATA.openVideo:TAQDEER_DATA.closeVideo;
+document.querySelectorAll(".video-option").forEach(button=>{
+button.classList.remove("active");
+});
+
+const buttons=document.querySelectorAll(
+which==="open" ? "#openCard .video-option" : "#closeCard .video-option"
+);
+
+if(buttons[index]){
+buttons[index].classList.add("active");
+}
+
+const videos=which==="open"
+?TAQDEER_DATA.openVideos
+:TAQDEER_DATA.closeVideos;
+
+const src=videos[index]||"";
 
 if(src){
 playVideo(src,shouldPlay);
@@ -756,9 +780,16 @@ playVideo(src,shouldPlay);
 stopCurrentVideo();
 player.style.display="none";
 placeholder.style.display="flex";
-updatePlaceholder();
+
+const times=which==="open"
+?["11:00 AM","11:05 AM","11:10 AM"]
+:["12:00 PM","12:05 PM","12:10 PM"];
+
+document.getElementById("placeholderText").textContent=
+which.toUpperCase()+" "+times[index]+" VIDEO IS NOT AVAILABLE YET";
 }
 }
+
 
 // LOAD TODAY'S RESULTS FROM FIREBASE
 async function loadDailyResults(){
@@ -782,8 +813,11 @@ TAQDEER_DATA.openResult=data.openResult||"--- -- -";
 TAQDEER_DATA.closeResult=data.closeResult||"- -- ---";
 TAQDEER_DATA.finalResult=data.finalResult||"--- -- ---";
 
-TAQDEER_DATA.openVideo=data.openVideo||"";
-TAQDEER_DATA.closeVideo=data.closeVideo||"";
+TAQDEER_DATA.openVideos=Array.isArray(data.openVideos)
+?data.openVideos.slice(0,3):["","",""];
+
+TAQDEER_DATA.closeVideos=Array.isArray(data.closeVideos)
+?data.closeVideos.slice(0,3):["","",""];
 
 }
 
@@ -792,7 +826,7 @@ document.getElementById("closeResult").textContent=TAQDEER_DATA.closeResult;
 document.getElementById("finalResult").textContent=TAQDEER_DATA.finalResult;
 
 // Select OPEN by default, but do not autoplay.
-choose("open",false);
+chooseVideo("open",0,false);
 
 console.log("Daily results loaded from Firebase!");
 
