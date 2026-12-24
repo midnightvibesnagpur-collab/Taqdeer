@@ -135,20 +135,57 @@ button:disabled{opacity:.5;cursor:not-allowed}
     </div>
 
     <div class="section">
-      <h3>4. OPEN VIDEO UPLOAD</h3>
-      <input type="file" id="openFile" accept="video/*">
-      <button id="uploadOpen">UPLOAD OPEN VIDEO</button>
-      <div class="upload-status" id="openVideoStatus"></div>
-    </div>
+      <h3>
+<div class="section">
+  <h3>4. OPEN VIDEO UPLOADS</h3>
 
-    <div class="section">
-      <h3>5. CLOSE VIDEO UPLOAD</h3>
-      <input type="file" id="closeFile" accept="video/*">
-      <button id="uploadClose">UPLOAD CLOSE VIDEO</button>
-      <div class="upload-status" id="closeVideoStatus"></div>
-    </div>
-
+  <div class="slot-box">
+    <h4>11:00 AM VIDEO</h4>
+    <input type="file" id="openFile0" accept="video/*">
+    <button type="button" onclick="uploadHomeVideo('open',0)">UPLOAD 11:00 VIDEO</button>
+    <div class="slot-status" id="openStatus0"></div>
   </div>
+
+  <div class="slot-box">
+    <h4>11:05 AM VIDEO</h4>
+    <input type="file" id="openFile1" accept="video/*">
+    <button type="button" onclick="uploadHomeVideo('open',1)">UPLOAD 11:05 VIDEO</button>
+    <div class="slot-status" id="openStatus1"></div>
+  </div>
+
+  <div class="slot-box">
+    <h4>11:10 AM VIDEO</h4>
+    <input type="file" id="openFile2" accept="video/*">
+    <button type="button" onclick="uploadHomeVideo('open',2)">UPLOAD 11:10 VIDEO</button>
+    <div class="slot-status" id="openStatus2"></div>
+  </div>
+</div>
+
+<div class="section">
+  <h3>5. CLOSE VIDEO UPLOADS</h3>
+
+  <div class="slot-box">
+    <h4>12:00 PM VIDEO</h4>
+    <input type="file" id="closeFile0" accept="video/*">
+    <button type="button" onclick="uploadHomeVideo('close',0)">UPLOAD 12:00 VIDEO</button>
+    <div class="slot-status" id="closeStatus0"></div>
+  </div>
+
+  <div class="slot-box">
+    <h4>12:05 PM VIDEO</h4>
+    <input type="file" id="closeFile1" accept="video/*">
+    <button type="button" onclick="uploadHomeVideo('close',1)">UPLOAD 12:05 VIDEO</button>
+    <div class="slot-status" id="closeStatus1"></div>
+  </div>
+
+  <div class="slot-box">
+    <h4>12:10 PM VIDEO</h4>
+    <input type="file" id="closeFile2" accept="video/*">
+    <button type="button" onclick="uploadHomeVideo('close',2)">UPLOAD 12:10 VIDEO</button>
+    <div class="slot-status" id="closeStatus2"></div>
+  </div>
+</div>
+
 
   <!-- ================= SINGLE NUMBER ================= -->
   <div id="singlePage" class="page-section">
@@ -340,14 +377,32 @@ $("closeDigits").addEventListener("input", updatePreview);
 async function loadSelectedDate() {
   $("openStatus").textContent = "";
   $("closeStatus").textContent = "";
-  $("openVideoStatus").textContent = "";
-  $("closeVideoStatus").textContent = "";
+["openStatus0","openStatus1","openStatus2",
+ "closeStatus0","closeStatus1","closeStatus2"]
+.forEach(id => {
+  $(id).textContent = "";
+});
   $("singleResultStatus").textContent = "";
 
   try {
     /* HOME DATA */
     const homeSnap = await dateDoc().get();
     const homeData = homeSnap.exists ? homeSnap.data() : {};
+    
+const openVideos = Array.isArray(homeData.openVideos)
+  ? homeData.openVideos : [];
+
+const closeVideos = Array.isArray(homeData.closeVideos)
+  ? homeData.closeVideos : [];
+
+for (let i = 0; i < 3; i++) {
+  $(`openStatus${i}`).textContent =
+    openVideos[i] ? "Video already saved for this date." : "No video uploaded yet.";
+
+  $(`closeStatus${i}`).textContent =
+    closeVideos[i] ? "Video already saved for this date." : "No video uploaded yet.";
+}
+
 
     $("openDigits").value = homeData.openDigits || "";
     $("closeDigits").value = homeData.closeDigits || "";
@@ -629,24 +684,53 @@ async function uploadToMux(file, status, button) {
 }
 
 /* HOME VIDEO UPLOAD */
-async function uploadHomeVideo(type) {
-  const isOpen = type === "open";
 
-  const fileInput = isOpen ? $("openFile") : $("closeFile");
-  const status = isOpen ? $("openVideoStatus") : $("closeVideoStatus");
-  const button = isOpen ? $("uploadOpen") : $("uploadClose");
+async function uploadHomeVideo(type,index) {
+
+  const fileInput = $(`${type}File${index}`);
+  const status = $(`${type}Status${index}`);
+  const button = status.previousElementSibling;
 
   try {
-    const videoData = await uploadToMux(fileInput.files[0], status, button);
+    const videoData = await uploadToMux(
+      fileInput.files[0],
+      status,
+      button
+    );
 
-    const fields = {};
-    fields[`${type}PlaybackId`] = videoData.playbackId;
-    fields[`${type}Video`] = videoData.playbackUrl;
-    fields[`${type}AssetId`] = videoData.assetId;
+    status.textContent = "Saving video details...";
 
-    await dateDoc().set(fields, { merge: true });
+    const snap = await dateDoc().get();
+    const existing = snap.exists ? snap.data() : {};
 
-    status.textContent = "Video ready! Saved in HOME results.";
+    const videos = Array.isArray(existing[`${type}Videos`])
+      ? [...existing[`${type}Videos`]]
+      : ["","",""];
+
+    const playbackIds = Array.isArray(existing[`${type}PlaybackIds`])
+      ? [...existing[`${type}PlaybackIds`]]
+      : ["","",""];
+
+    const assetIds = Array.isArray(existing[`${type}AssetIds`])
+      ? [...existing[`${type}AssetIds`]]
+      : ["","",""];
+
+    while (videos.length < 3) videos.push("");
+    while (playbackIds.length < 3) playbackIds.push("");
+    while (assetIds.length < 3) assetIds.push("");
+
+    videos[index] = videoData.playbackUrl;
+    playbackIds[index] = videoData.playbackId;
+    assetIds[index] = videoData.assetId;
+
+    await dateDoc().set({
+      [`${type}Videos`]: videos,
+      [`${type}PlaybackIds`]: playbackIds,
+      [`${type}AssetIds`]: assetIds,
+      updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+    }, { merge: true });
+
+    status.textContent = "Video successfully saved!";
     fileInput.value = "";
 
   } catch (error) {
@@ -655,8 +739,6 @@ async function uploadHomeVideo(type) {
   }
 }
 
-$("uploadOpen").addEventListener("click", () => uploadHomeVideo("open"));
-$("uploadClose").addEventListener("click", () => uploadHomeVideo("close"));
 
 /* SINGLE NUMBER VIDEO UPLOAD */
 async function uploadSingleVideo(slotNumber) {
