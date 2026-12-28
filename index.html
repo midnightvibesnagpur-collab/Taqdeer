@@ -808,65 +808,59 @@ which.toUpperCase()+" "+times[index]+" VIDEO IS NOT AVAILABLE YET";
 }
 
 
-// LOAD TODAY'S RESULTS FROM FIREBASE
-async function loadDailyResults(){
 
-const today=new Date();
+// LOAD DAILY RESULTS (12 PM DATE CHANGE)
+async function loadDailyResults() {
 
-const dateId=
-today.getFullYear()+"-"+
-String(today.getMonth()+1).padStart(2,"0")+"-"+
-String(today.getDate()).padStart(2,"0");
+  const today = new Date();
 
-try{
+  if (today.getHours() < 12) {
+    today.setDate(today.getDate() - 1);
+  }
 
-const doc=await db.collection("dailyResults").doc(dateId).get();
+  const dateId =
+    today.getFullYear() + "-" +
+    String(today.getMonth() + 1).padStart(2, "0") + "-" +
+    String(today.getDate()).padStart(2, "0");
 
-if(doc.exists){
+  TAQDEER_DATA.openResult = "--- -- -";
+  TAQDEER_DATA.closeResult = "- -- ---";
+  TAQDEER_DATA.finalResult = "--- -- ---";
+  TAQDEER_DATA.openVideos = ["", "", ""];
+  TAQDEER_DATA.closeVideos = ["", "", ""];
 
-const data=doc.data();
+  try {
 
-TAQDEER_DATA.openResult=data.openResult||"--- -- -";
-TAQDEER_DATA.closeResult=data.closeResult||"- -- ---";
-TAQDEER_DATA.finalResult=data.finalResult||"--- -- ---";
+    const doc = await db.collection("dailyResults").doc(dateId).get();
 
-TAQDEER_DATA.openVideos=Array.isArray(data.openVideos)
-?data.openVideos.slice(0,3):["","",""];
+    if (doc.exists) {
+      const data = doc.data();
 
-TAQDEER_DATA.closeVideos=Array.isArray(data.closeVideos)
-?data.closeVideos.slice(0,3):["","",""];
+      TAQDEER_DATA.openResult = data.openResult || "--- -- -";
+      TAQDEER_DATA.closeResult = data.closeResult || "- -- ---";
+      TAQDEER_DATA.finalResult = data.finalResult || "--- -- ---";
+
+      TAQDEER_DATA.openVideos = Array.isArray(data.openVideos)
+        ? data.openVideos.slice(0, 3) : ["", "", ""];
+
+      TAQDEER_DATA.closeVideos = Array.isArray(data.closeVideos)
+        ? data.closeVideos.slice(0, 3) : ["", "", ""];
+    }
+
+    document.getElementById("openResult").textContent = TAQDEER_DATA.openResult;
+    document.getElementById("closeResult").textContent = TAQDEER_DATA.closeResult;
+    document.getElementById("finalResult").textContent = TAQDEER_DATA.finalResult;
+
+    chooseVideo("open", 0, false);
+
+    console.log("Daily results loaded for:", dateId);
+
+  } catch (error) {
+    console.error("Firebase Error:", error);
+  }
 
 }
 
-document.getElementById("openResult").textContent=TAQDEER_DATA.openResult;
-document.getElementById("closeResult").textContent=TAQDEER_DATA.closeResult;
-document.getElementById("finalResult").textContent=TAQDEER_DATA.finalResult;
-
-// Select OPEN by default, but do not autoplay.
-chooseVideo("open",0,false);
-
-console.log("Daily results loaded from Firebase!");
-
-}catch(error){
-
-console.error("Firebase Error:",error);
-
-}
-
-}
-
-// RESTORE SAVED LANGUAGE
-try{
-const savedLanguage=localStorage.getItem("taqdeerLanguage");
-
-if(savedLanguage==="hi"){
-setLanguage("hi");
-}
-
-}catch(e){}
-
-// LOAD DATA
-loadDailyResults();
 
 
 // DECEMBER 2026 MONTHLY CHART
@@ -1019,7 +1013,33 @@ async function loadMonthlyChart() {
   }
 }
 
+// LOAD HOME PAGE RESULTS
+loadDailyResults();
 loadMonthlyChart();
+
+// AUTOMATICALLY UPDATE RESULTS AT 12 PM
+function scheduleDailyResultRefresh() {
+
+  const now = new Date();
+  const nextNoon = new Date();
+
+  nextNoon.setHours(12, 0, 0, 0);
+
+  if (now >= nextNoon) {
+    nextNoon.setDate(nextNoon.getDate() + 1);
+  }
+
+  const delay = nextNoon.getTime() - now.getTime();
+
+  setTimeout(async () => {
+    await loadDailyResults();
+    scheduleDailyResultRefresh();
+  }, delay);
+
+}
+
+scheduleDailyResultRefresh();
+
 
 </script>
 <script>
