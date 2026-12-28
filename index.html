@@ -446,10 +446,88 @@ header{height:60px}
 .side{font-size:8px;gap:4px;line-height:1.4}
 .main{font-size:clamp(11px,3vw,16px);font-weight:500}
 }
+
+/* TAQDEER INSTALL POPUP */
+#installPopup{
+position:fixed;
+inset:0;
+z-index:99999;
+background:rgba(0,0,0,.88);
+backdrop-filter:blur(8px);
+display:none;
+align-items:center;
+justify-content:center;
+padding:20px;
+}
+
+.install-box{
+width:100%;
+max-width:360px;
+padding:30px 22px;
+text-align:center;
+background:linear-gradient(145deg,#211619,#0b080a);
+border:1px solid #c92531;
+border-radius:18px;
+box-shadow:0 0 35px rgba(255,48,59,.18);
+}
+
+.install-logo{
+font-size:30px;
+font-weight:900;
+letter-spacing:2px;
+margin-bottom:18px;
+}
+
+.install-logo span{
+color:#ff303b;
+}
+
+.install-box h2{
+font-size:19px;
+font-weight:900;
+margin-bottom:10px;
+}
+
+.install-box p{
+font-size:11px;
+line-height:1.7;
+color:#aaaab2;
+margin-bottom:22px;
+}
+
+#installBtn{
+width:100%;
+padding:13px;
+border:0;
+border-radius:8px;
+background:linear-gradient(135deg,#c92531,#781a23);
+color:white;
+font-weight:800;
+font-size:12px;
+}
+
+#closeInstall{
+margin-top:13px;
+padding:8px 20px;
+border:0;
+background:transparent;
+color:#aaaab2;
+font-size:11px;
+}
 </style>
 </head>
 
 <body>
+<div id="installPopup" style="display:none;">
+  <div class="install-box">
+    <div class="install-logo">TAQ<span>DEER</span></div>
+    <h2>INSTALL TAQDEER</h2>
+    <p>Get the premium TAQDEER experience directly from your home screen.</p>
+
+    <button id="installBtn">INSTALL NOW</button>
+    <button id="closeInstall">NOT NOW</button>
+  </div>
+</div>
 <div class="container">
 
 <header>
