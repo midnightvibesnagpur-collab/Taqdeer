@@ -1,4 +1,4 @@
-
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -223,7 +223,7 @@ text-align:right
 
 .result-grid{
 display:grid;
-grid-template-columns:repeat(3,minmax(0,1fr));
+grid-template-columns:repeat(4,minmax(0,1fr));
 gap:10px
 }
 
@@ -485,7 +485,7 @@ font-size:7px
 <div class="result-grid" id="resultGrid">
 
 <button class="result-card active" onclick="chooseTime(0)">
-<span class="result-time">1:00 PM</span>
+<span class="result-time">4:00 PM</span>
 <strong class="result-number" id="result0">-</strong>
 <span class="watch-hint">
 <span class="watch-icon">▶</span>
@@ -494,7 +494,7 @@ font-size:7px
 </button>
 
 <button class="result-card" onclick="chooseTime(1)">
-<span class="result-time">2:00 PM</span>
+<span class="result-time">5:00 PM</span>
 <strong class="result-number" id="result1">-</strong>
 <span class="watch-hint">
 <span class="watch-icon">▶</span>
@@ -503,7 +503,7 @@ font-size:7px
 </button>
 
 <button class="result-card" onclick="chooseTime(2)">
-<span class="result-time">3:00 PM</span>
+<span class="result-time">6:00 PM</span>
 <strong class="result-number" id="result2">-</strong>
 <span class="watch-hint">
 <span class="watch-icon">▶</span>
@@ -512,26 +512,8 @@ font-size:7px
 </button>
 
 <button class="result-card" onclick="chooseTime(3)">
-<span class="result-time">4:00 PM</span>
+<span class="result-time">7:00 PM</span>
 <strong class="result-number" id="result3">-</strong>
-<span class="watch-hint">
-<span class="watch-icon">▶</span>
-<span data-i18n="watch">WATCH VIDEO</span>
-</span>
-</button>
-
-<button class="result-card" onclick="chooseTime(4)">
-<span class="result-time">5:00 PM</span>
-<strong class="result-number" id="result4">-</strong>
-<span class="watch-hint">
-<span class="watch-icon">▶</span>
-<span data-i18n="watch">WATCH VIDEO</span>
-</span>
-</button>
-
-<button class="result-card" onclick="chooseTime(5)">
-<span class="result-time">6:00 PM</span>
-<strong class="result-number" id="result5">-</strong>
 <span class="watch-hint">
 <span class="watch-icon">▶</span>
 <span data-i18n="watch">WATCH VIDEO</span>
@@ -560,12 +542,10 @@ font-size:7px
 <thead>
 <tr>
 <th data-i18n="date">Date</th>
-<th>1 PM</th>
-<th>2 PM</th>
-<th>3 PM</th>
 <th>4 PM</th>
 <th>5 PM</th>
 <th>6 PM</th>
+<th>7 PM</th>
 </tr>
 </thead>
 <tbody id="chartBody"></tbody>
@@ -618,8 +598,8 @@ function getDateKey(date) {
 // ===================================
 
 let SINGLE_NUMBER_DATA = {
-  videos: ["", "", "", "", "", ""],
-  results: ["-", "-", "-", "-", "-", "-"]
+  videos: ["", "", "", ""],
+  results: ["-", "-", "-", "-"]
 };
 
 
@@ -628,12 +608,10 @@ let SINGLE_NUMBER_DATA = {
 // ===================================
 
 const TIME_SLOTS = [
-  "1:00 PM",
-  "2:00 PM",
-  "3:00 PM",
   "4:00 PM",
   "5:00 PM",
-  "6:00 PM"
+  "6:00 PM",
+  "7:00 PM"
 ];
 
 
@@ -720,6 +698,7 @@ try {
 
 // ===================================
 // VIDEO PLAYER - MUX HLS FIX
+// ===================================
 
 const player = document.getElementById("player");
 const placeholder = document.getElementById("placeholder");
@@ -806,12 +785,12 @@ async function loadTodayData() {
     const data = doc.exists ? doc.data() : {};
 
     SINGLE_NUMBER_DATA.results = Array.from(
-      { length: 6 },
+      { length: 4 },
       (_, i) => data.results?.[i] ?? "-"
     );
 
     SINGLE_NUMBER_DATA.videos = Array.from(
-      { length: 6 },
+      { length: 4 },
       (_, i) => data.videos?.[i] ?? ""
     );
 
@@ -899,7 +878,7 @@ async function renderWeeklyChart() {
         ? data.results
         : [];
 
-      for (let time = 0; time < 6; time++) {
+      for (let time = 0; time < 4; time++) {
 
         const td = document.createElement("td");
         const number = document.createElement("span");
@@ -920,7 +899,7 @@ async function renderWeeklyChart() {
     console.error("Weekly chart Firebase error:", error);
 
     body.innerHTML =
-      '<tr><td colspan="7">Unable to load chart.</td></tr>';
+      '<tr><td colspan="5">Unable to load chart.</td></tr>';
 
   }
 }
@@ -938,3 +917,4 @@ loadTodayData();
 
 </body>
 </html>
+```
