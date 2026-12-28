@@ -1122,6 +1122,55 @@ scheduleDailyResultRefresh();
 
 
 </script>
+
+
+<script>
+let deferredInstallPrompt = null;
+
+const installPopup = document.getElementById("installPopup");
+const installBtn = document.getElementById("installBtn");
+const closeInstall = document.getElementById("closeInstall");
+
+function isAppInstalled() {
+  return window.matchMedia("(display-mode: standalone)").matches ||
+         window.navigator.standalone === true;
+}
+
+window.addEventListener("beforeinstallprompt", (event) => {
+  event.preventDefault();
+  deferredInstallPrompt = event;
+});
+
+window.addEventListener("load", () => {
+  if (isAppInstalled()) return;
+  if (sessionStorage.getItem("taqdeerInstallDismissed")) return;
+
+  setTimeout(() => {
+    installPopup.style.display = "flex";
+  }, 800);
+});
+
+installBtn.addEventListener("click", async () => {
+  if (deferredInstallPrompt) {
+    deferredInstallPrompt.prompt();
+    const result = await deferredInstallPrompt.userChoice;
+
+    if (result.outcome === "accepted") {
+      installPopup.style.display = "none";
+    }
+
+    deferredInstallPrompt = null;
+  } else {
+    alert("Chrome menu (3 dots) se Install app ya Add to Home screen select karein.");
+  }
+});
+
+closeInstall.addEventListener("click", () => {
+  installPopup.style.display = "none";
+  sessionStorage.setItem("taqdeerInstallDismissed", "yes");
+});
+</script>
+
 <script>
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
