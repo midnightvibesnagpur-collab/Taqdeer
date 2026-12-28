@@ -241,12 +241,10 @@ const WORKER_URL = "https://taqdeer-mux-api.midnightvibesnagpur.workers.dev";
 const $ = id => document.getElementById(id);
 
 const SINGLE_TIMES = [
-  "1:00 PM",
-  "2:00 PM",
-  "3:00 PM",
   "4:00 PM",
   "5:00 PM",
-  "6:00 PM"
+  "6:00 PM",
+  "7:00 PM"
 ];
 
 /* DATE */
@@ -526,10 +524,10 @@ async function saveSingleResults() {
     const existing = snap.exists ? snap.data() : {};
 
     const results = Array.isArray(existing.results)
-      ? [...existing.results]
-      : ["", "", "", "", "", ""];
+  ? [...existing.results]
+  : [];
 
-    while (results.length < 6) results.push("");
+while (results.length < SINGLE_TIMES.length) results.push("");
 
     let hasValue = false;
 
@@ -751,21 +749,21 @@ async function uploadSingleVideo(slotNumber) {
     const snap = await singleNumberDateDoc().get();
     const existing = snap.exists ? snap.data() : {};
 
-    const videos = Array.isArray(existing.videos)
-      ? [...existing.videos]
-      : ["", "", "", "", "", ""];
+   const videos = Array.isArray(existing.videos)
+  ? [...existing.videos]
+  : [];
 
-    const playbackIds = Array.isArray(existing.playbackIds)
-      ? [...existing.playbackIds]
-      : ["", "", "", "", "", ""];
+const playbackIds = Array.isArray(existing.playbackIds)
+  ? [...existing.playbackIds]
+  : [];
 
-    const assetIds = Array.isArray(existing.assetIds)
-      ? [...existing.assetIds]
-      : ["", "", "", "", "", ""];
+const assetIds = Array.isArray(existing.assetIds)
+  ? [...existing.assetIds]
+  : [];
 
-    while (videos.length < 6) videos.push("");
-    while (playbackIds.length < 6) playbackIds.push("");
-    while (assetIds.length < 6) assetIds.push("");
+while (videos.length < SINGLE_TIMES.length) videos.push("");
+while (playbackIds.length < SINGLE_TIMES.length) playbackIds.push("");
+while (assetIds.length < SINGLE_TIMES.length) assetIds.push("");
 
     const index = slotNumber - 1;
 
