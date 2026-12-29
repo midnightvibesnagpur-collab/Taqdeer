@@ -1124,6 +1124,7 @@ scheduleDailyResultRefresh();
 </script>
 
 
+
 <script>
 let deferredInstallPrompt = null;
 
@@ -1141,9 +1142,15 @@ window.addEventListener("beforeinstallprompt", (event) => {
   deferredInstallPrompt = event;
 });
 
+window.addEventListener("appinstalled", () => {
+  localStorage.setItem("taqdeerInstallDone", "yes");
+  installPopup.style.display = "none";
+});
+
 window.addEventListener("load", () => {
   if (isAppInstalled()) return;
-  if (sessionStorage.getItem("taqdeerInstallDismissed")) return;
+  if (localStorage.getItem("taqdeerInstallDone") === "yes") return;
+  if (localStorage.getItem("taqdeerInstallDismissed") === "yes") return;
 
   setTimeout(() => {
     installPopup.style.display = "flex";
@@ -1156,6 +1163,7 @@ installBtn.addEventListener("click", async () => {
     const result = await deferredInstallPrompt.userChoice;
 
     if (result.outcome === "accepted") {
+      localStorage.setItem("taqdeerInstallDone", "yes");
       installPopup.style.display = "none";
     }
 
@@ -1167,9 +1175,10 @@ installBtn.addEventListener("click", async () => {
 
 closeInstall.addEventListener("click", () => {
   installPopup.style.display = "none";
-  sessionStorage.setItem("taqdeerInstallDismissed", "yes");
+  localStorage.setItem("taqdeerInstallDismissed", "yes");
 });
 </script>
+
 
 <script>
 if ("serviceWorker" in navigator) {
