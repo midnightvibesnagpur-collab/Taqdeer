@@ -106,6 +106,22 @@ button:disabled{opacity:.5;cursor:not-allowed}
   <!-- ================= HOME ================= -->
   <div id="homePage" class="page-section active">
 
+<div class="section">
+  <h3>0. TODAY'S LUCKY ANK</h3>
+  <p>HOME page ke 4 Lucky Ank yahan update karein.</p>
+
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px">
+    <input id="homeLucky1" type="text" inputmode="numeric" maxlength="1" placeholder="1">
+    <input id="homeLucky2" type="text" inputmode="numeric" maxlength="1" placeholder="2">
+    <input id="homeLucky3" type="text" inputmode="numeric" maxlength="1" placeholder="3">
+    <input id="homeLucky4" type="text" inputmode="numeric" maxlength="1" placeholder="4">
+  </div>
+
+  <button type="button" id="saveHomeLucky">SAVE HOME LUCKY ANK</button>
+  <div class="status" id="homeLuckyStatus"></div>
+</div>
+
+
     <div class="section">
       <h3>1. OPEN RESULT</h3>
       <input id="openDigits" type="text" inputmode="numeric"
@@ -187,6 +203,21 @@ button:disabled{opacity:.5;cursor:not-allowed}
 </div>
   <!-- ================= SINGLE NUMBER ================= -->
   <div id="singlePage" class="page-section">
+   
+<div class="section">
+  <h3>TODAY'S LUCKY ANK</h3>
+  <p>SINGLE NUMBER page ke 4 Lucky Ank yahan update karein.</p>
+
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px">
+    <input id="singleLucky1" type="text" inputmode="numeric" maxlength="1" placeholder="1">
+    <input id="singleLucky2" type="text" inputmode="numeric" maxlength="1" placeholder="2">
+    <input id="singleLucky3" type="text" inputmode="numeric" maxlength="1" placeholder="3">
+    <input id="singleLucky4" type="text" inputmode="numeric" maxlength="1" placeholder="4">
+  </div>
+
+  <button type="button" id="saveSingleLucky">SAVE SINGLE NUMBER LUCKY ANK</button>
+  <div class="status" id="singleLuckyStatus"></div>
+</div>
 
     <div class="section">
       <h3>SINGLE NUMBER RESULTS</h3>
@@ -233,6 +264,75 @@ firebase.initializeApp(firebaseConfig);
 
 const auth = firebase.auth();
 const db = firebase.firestore();
+
+  // ===================================
+// LUCKY ANK FIREBASE SETTINGS
+// ===================================
+
+const homeLuckyRef = db.collection("siteSettings").doc("homeLuckyAnk");
+const singleLuckyRef = db.collection("siteSettings").doc("singleNumberLuckyAnk");
+
+async function loadLuckyAnk() {
+    try {
+        const homeDoc = await homeLuckyRef.get();
+        if (homeDoc.exists) {
+            const numbers = homeDoc.data().numbers || [];
+            numbers.forEach((num, i) => {
+                const input = document.getElementById(`homeLucky${i + 1}`);
+                if (input) input.value = num;
+            });
+        }
+
+        const singleDoc = await singleLuckyRef.get();
+        if (singleDoc.exists) {
+            const numbers = singleDoc.data().numbers || [];
+            numbers.forEach((num, i) => {
+                const input = document.getElementById(`singleLucky${i + 1}`);
+                if (input) input.value = num;
+            });
+        }
+    } catch (error) {
+        console.error("Lucky Ank Load Error:", error);
+    }
+}
+
+async function saveLuckyAnk(ref, prefix, statusId) {
+    const numbers = [];
+
+    for (let i = 1; i <= 4; i++) {
+        const value = document.getElementById(`${prefix}${i}`).value.trim();
+
+        if (!/^[0-9]$/.test(value)) {
+            document.getElementById(statusId).textContent =
+                "Please enter a single digit (0-9) in all four boxes.";
+            return;
+        }
+
+        numbers.push(value);
+    }
+
+    try {
+        document.getElementById(statusId).textContent = "Saving...";
+
+        await ref.set({
+            numbers: numbers,
+            updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+        }, { merge: true });
+
+        document.getElementById(statusId).textContent = "Saved successfully!";
+    } catch (error) {
+        console.error("Lucky Ank Save Error:", error);
+        document.getElementById(statusId).textContent = "Save failed: " + error.message;
+    }
+}
+
+document.getElementById("saveHomeLucky").addEventListener("click", () => {
+    saveLuckyAnk(homeLuckyRef, "homeLucky", "homeLuckyStatus");
+});
+
+document.getElementById("saveSingleLucky").addEventListener("click", () => {
+    saveLuckyAnk(singleLuckyRef, "singleLucky", "singleLuckyStatus");
+});
 
 const ADMIN_UID = "umb16uOzzTd7spQCCFSpsUHSIq92";
 const WORKER_URL = "https://taqdeer-mux-api.midnightvibesnagpur.workers.dev";
@@ -818,6 +918,7 @@ auth.onAuthStateChanged(async user => {
     $("loginPanel").style.display = "none";
     $("dashboard").style.display = "block";
     await loadSelectedDate();
+    loadLuckyAnk();
 
   } else {
     $("dashboard").style.display = "none";
