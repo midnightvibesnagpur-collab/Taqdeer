@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -446,10 +445,10 @@ font-size:7px
 <div class="lucky">
 <small data-i18n="lucky">Today's Lucky Ank</small>
 <div class="nums">
-<div class="num">2</div>
-<div class="num">5</div>
-<div class="num">8</div>
-<div class="num">9</div>
+<div class="num" id="singleLucky1">2</div>
+<div class="num" id="singleLucky2">5</div>
+<div class="num" id="singleLucky3">8</div>
+<div class="num" id="singleLucky4">9</div>
 </div>
 </div>
 </section>
@@ -583,6 +582,23 @@ const firebaseConfig = {
 
 firebase.initializeApp(firebaseConfig);
 const singleDb = firebase.firestore();
+  // SINGLE NUMBER LUCKY ANK - FIREBASE LIVE UPDATE
+singleDb.collection("siteSettings").doc("singleNumberLuckyAnk")
+  .onSnapshot((doc) => {
+    if (doc.exists) {
+      const numbers = doc.data().numbers || [];
+
+      numbers.forEach((num, index) => {
+        const element = document.getElementById(`singleLucky${index + 1}`);
+
+        if (element) {
+          element.textContent = num;
+        }
+      });
+    }
+  }, (error) => {
+    console.error("SINGLE NUMBER Lucky Ank Error:", error);
+  });
 
 function getDateKey(date) {
   const year = date.getFullYear();
