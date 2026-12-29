@@ -545,10 +545,10 @@ font-size:11px;
 <div class="lucky">
 <small data-i18n="lucky">Today's Lucky Ank</small>
 <div class="nums">
-<div class="num">2</div>
-<div class="num">5</div>
-<div class="num">8</div>
-<div class="num">9</div>
+<div class="num" id="homeLucky1">2</div>
+<div class="num" id="homeLucky2">5</div>
+<div class="num" id="homeLucky3">8</div>
+<div class="num" id="homeLucky4">9</div>
 </div>
 </div>
 </section>
@@ -654,6 +654,23 @@ const firebaseConfig = {
 
 firebase.initializeApp(firebaseConfig);
 const db = firebase.firestore();
+  // HOME LUCKY ANK - FIREBASE LIVE UPDATE
+db.collection("siteSettings").doc("homeLuckyAnk")
+  .onSnapshot((doc) => {
+    if (doc.exists) {
+      const numbers = doc.data().numbers || [];
+
+      numbers.forEach((num, index) => {
+        const element = document.getElementById(`homeLucky${index + 1}`);
+
+        if (element) {
+          element.textContent = num;
+        }
+      });
+    }
+  }, (error) => {
+    console.error("HOME Lucky Ank Error:", error);
+  });
 
 console.log("TAQDEER Firebase Connected!");
 
