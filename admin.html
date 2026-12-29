@@ -156,6 +156,10 @@ button:disabled{opacity:.5;cursor:not-allowed}
   <div class="slot-box">
     <h4>12:00 PM VIDEO</h4>
     <input type="file" id="openFile0" accept="video/*">
+    <div class="rotate-controls">
+  <button type="button" onclick="rotateHomeVideo('open',0,-90)">↺ ROTATE LEFT</button>
+  <button type="button" onclick="rotateHomeVideo('open',0,90)">↻ ROTATE RIGHT</button>
+</div>
     <button type="button" onclick="uploadHomeVideo('open',0)">UPLOAD 12:00 VIDEO</button>
     <div class="slot-status" id="openStatus0"></div>
   </div>
@@ -791,6 +795,107 @@ async function uploadToMux(file, status, button) {
   }
 }
 
+  /* HOME VIDEO ROTATION */
+
+let homeFfmpeg = null;
+
+const homeRotatedFiles = {};
+
+async function rotateHomeVideo(type, index, angle) {
+
+  const fileInput = $(`${type}File${index}`);
+  const status = $(`${type}Status${index}`);
+  const file = fileInput.files[0];
+
+  if (!file) {
+    status.textContent = "Please select a video first.";
+    return;
+  }
+
+  try {
+
+    status.textContent = "Preparing video rotation...";
+
+    if (!homeFfmpeg) {
+
+      if (!window.FFmpeg) {
+        throw new Error("Video rotation library not loaded. Refresh the page.");
+      }
+
+      const { createFFmpeg } = FFmpeg;
+
+      homeFfmpeg = createFFmpeg({
+        log: false,
+        corePath: "https://unpkg.com/@ffmpeg/core@0.11.0/dist/ffmpeg-core.js"
+      });
+
+      status.textContent = "Loading video processor...";
+
+      await homeFfmpeg.load();
+    }
+
+    const inputName = `input_${type}_${index}`;
+    const outputName = `output_${type}_${index}.mp4`;
+
+    status.textContent = "Rotating video... Please wait.";
+
+    const { fetchFile } = FFmpeg;
+
+    homeFfmpeg.FS(
+      "writeFile",
+      inputName,
+      await fetchFile(file)
+    );
+
+    const filter = angle === 90
+      ? "transpose=1"
+      : "transpose=2";
+
+    await homeFfmpeg.run(
+      "-i", inputName,
+      "-vf", filter,
+      "-c:v", "libx264",
+      "-preset", "ultrafast",
+      "-crf", "23",
+      "-pix_fmt", "yuv420p",
+      "-c:a", "aac",
+      "-b:a", "128k",
+      "-movflags", "+faststart",
+      outputName
+    );
+
+    const output = homeFfmpeg.FS(
+      "readFile",
+      outputName
+    );
+
+    const rotatedFile = new File(
+      [output.buffer],
+      `rotated_${file.name.replace(/\.[^/.]+$/, "")}.mp4`,
+      {
+        type: "video/mp4",
+        lastModified: Date.now()
+      }
+    );
+
+    homeRotatedFiles[`${type}_${index}`] = {
+  sourceFile: file,
+  file: rotatedFile
+};
+
+    status.textContent =
+      "Rotation successful! Now upload the rotated video.";
+
+  } catch (error) {
+
+    console.error("Video rotation error:", error);
+
+    status.textContent =
+      "Rotation Error: " + error.message;
+
+  }
+}
+
 /* HOME VIDEO UPLOAD */
 
 async function uploadHomeVideo(type,index) {
@@ -800,8 +905,17 @@ async function uploadHomeVideo(type,index) {
   const button = status.previousElementSibling;
 
   try {
+    const originalFile = fileInput.files[0];
+
+    const rotatedData = homeRotatedFiles[`${type}_${index}`];
+
+    const fileToUpload =
+      rotatedData && rotatedData.sourceFile === originalFile
+        ? rotatedData.file
+        : originalFile;
+
     const videoData = await uploadToMux(
-      fileInput.files[0],
+      fileToUpload,
       status,
       button
     );
@@ -841,6 +955,8 @@ async function uploadHomeVideo(type,index) {
     status.textContent = "Video successfully saved!";
     fileInput.value = "";
 
+    delete homeRotatedFiles[`${type}_${index}`];
+
   } catch (error) {
     console.error("HOME Mux upload error:", error);
     status.textContent = "Error: " + error.message;
@@ -849,32 +965,39 @@ async function uploadHomeVideo(type,index) {
 
 
 /* SINGLE NUMBER VIDEO UPLOAD */
+
 async function uploadSingleVideo(slotNumber) {
+
   const fileInput = $(`singleFile${slotNumber}`);
   const status = $(`singleVideoStatus${slotNumber}`);
   const button = $(`singleUpload${slotNumber}`);
 
   try {
-    const videoData = await uploadToMux(fileInput.files[0], status, button);
+
+    const videoData = await uploadToMux(
+      fileInput.files[0],
+      status,
+      button
+    );
 
     const snap = await singleNumberDateDoc().get();
     const existing = snap.exists ? snap.data() : {};
 
-   const videos = Array.isArray(existing.videos)
-  ? [...existing.videos]
-  : [];
+    const videos = Array.isArray(existing.videos)
+      ? [...existing.videos]
+      : [];
 
-const playbackIds = Array.isArray(existing.playbackIds)
-  ? [...existing.playbackIds]
-  : [];
+    const playbackIds = Array.isArray(existing.playbackIds)
+      ? [...existing.playbackIds]
+      : [];
 
-const assetIds = Array.isArray(existing.assetIds)
-  ? [...existing.assetIds]
-  : [];
+    const assetIds = Array.isArray(existing.assetIds)
+      ? [...existing.assetIds]
+      : [];
 
-while (videos.length < SINGLE_TIMES.length) videos.push("");
-while (playbackIds.length < SINGLE_TIMES.length) playbackIds.push("");
-while (assetIds.length < SINGLE_TIMES.length) assetIds.push("");
+    while (videos.length < SINGLE_TIMES.length) videos.push("");
+    while (playbackIds.length < SINGLE_TIMES.length) playbackIds.push("");
+    while (assetIds.length < SINGLE_TIMES.length) assetIds.push("");
 
     const index = slotNumber - 1;
 
@@ -946,5 +1069,7 @@ auth.onAuthStateChanged(async user => {
 $("logout").addEventListener("click", () => auth.signOut());
 
 </script>
+<script src="https://unpkg.com/@ffmpeg/ffmpeg@0.11.6/dist/ffmpeg.min.js"></script>
+  
 </body>
 </html>
