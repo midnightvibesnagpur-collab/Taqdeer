@@ -380,11 +380,23 @@ function showPage(page) {
 
   $("homeTab").classList.toggle("active", isHome);
   $("singleTab").classList.toggle("active", !isHome);
+
+  // Remember selected tab
+  localStorage.setItem("taqdeerAdminTab", page);
 }
 
 $("homeTab").addEventListener("click", () => showPage("home"));
 $("singleTab").addEventListener("click", () => showPage("single"));
 
+  // RESTORE LAST SELECTED TAB AFTER REFRESH
+const savedAdminTab = localStorage.getItem("taqdeerAdminTab");
+
+if (savedAdminTab === "single") {
+  showPage("single");
+} else {
+  showPage("home");
+}
+  
 /* CREATE SINGLE NUMBER INPUTS */
 function createSingleNumberInputs() {
   $("singleResultInputs").innerHTML = "";
